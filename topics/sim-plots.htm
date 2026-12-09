@@ -1,0 +1,119 @@
+<!DOCTYPE HTML>
+<html id="hs-topic-p">
+<head>
+<title>Simulation plots</title>
+<meta charset="windows-1252" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content="HelpSmith 9.9.1 (Build 24.1211)" />
+<link type="text/css" rel="stylesheet" href="../css/topics/style.css" />
+<script type="text/javascript" src="../js/jquery-3.7.1.min.js"></script>
+<style type="text/css" media="screen">
+html {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+}
+</style>
+<script type="text/javascript" src="../js/settings.js?ffc91346"></script>
+<script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
+<script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
+<script type="text/javascript">
+	var topicContext = 480;
+</script>
+<!-- Web Help Topic -->
+</head>
+<body class="page0">
+<div>
+  <table class="align-c tbl0">
+    <tr class="row0">
+      <td class="cell0">
+        <p>&nbsp;</p>
+      </td>
+      <td class="cell1">
+        <div>
+          <table class="align-c tbl1">
+            <tr class="row0">
+              <td class="cell0">
+                <p>&nbsp;</p>
+              </td>
+              <td class="cell1">
+                <div>
+                  <table class="align-c tbl2">
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps0"><span class="ts0">Navigation: </span><a href="modellingoilandgasassets.htm" class="hs1">Modelling Oil and Gas Assets</a><span class="ts0">&nbsp;&gt; </span><a href="simulation.htm" class="hs1">Reservoir simulation</a><span class="ts0">&nbsp;&gt; </span></p>
+                        <h1 class="hd0"><span class="ts1">Simulation plots</span></h1>
+                      </td>
+                      <td class="cell1">
+                        <p class="ps1"><a href="sim-history-match.htm" title="History match scoring"><img width="32" height="32" alt="" src="images/navigation%20links/previous%20bluetriangles32.png" /></a><span class="ts0">&nbsp;</span><a href="forecast-calculations.htm" title="Forecast calculations"><img width="32" height="32" alt="" src="images/navigation%20links/next%20bluetriangles32.png" /></a></p>
+                      </td>
+                    </tr>
+                  </table>
+                </div>
+              </td>
+              <td class="cell0">
+                <p>&nbsp;</p>
+              </td>
+            </tr>
+            <tr class="row0">
+              <td class="cell2">
+                <p>&nbsp;</p>
+              </td>
+              <td class="cell3">
+                <p class="ps2"><span class="ts2">&nbsp;</span></p>
+                <p><span class="ts3">S</span><span class="ts3">imulation plots</span></p>
+                <p><span class="ts4">&nbsp;</span></p>
+                <p class="ps3"><span class="ts5">1. Overview</span></p>
+                <p class="ps4"><span class="ts6">Simulation plots charts any summary vector of one or several runs: field, group and well rates, cumulatives, ratios and pressures, with the observed (history) vectors and, optionally, the actual data from Precept's database.</span></p>
+                <p class="ps3"><span class="ts5">2. Opening it</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From a scenario: &quot;Simulation chart&quot; on the main ribbon opens the scenario's latest run.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From the 3D model builder or a deck of the Simulation module: &quot;Plots&quot; on the bottom bar, or the run window while the run goes on.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From the 3D visualiser: &quot;Simulation charts&quot; on the ribbon opens the runs loaded in the viewer (the .SMSPEC beside each grid). With no model loaded, pick the runs' summaries (.SMSPEC, or Nexus .ss_wells); several can be picked at once.</span></p>
+                <p class="ps3"><span class="ts5">3. Building charts</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The tree on the left lists the vectors by Field, groups and Wells; type in the search box to filter (a well, a vector such as WOPR, or a word such as pressure).</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Drag a vector onto a chart to add it, or onto the empty area (or &quot;+ New chart&quot;) for a new chart. Drag a well to add its rates and its cumulative oil.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The first kind of vector goes on the left axis, a second kind on the right axis. Observed vectors (WOPRH, WBHPH ...) are drawn 1 px, simulated ones 2 px; a cumulative shown with its rate takes the rate's colour, dashed.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Well&quot; switches the selected chart to another well; &quot;Data&quot; shows the selected chart's values in a table, &quot;Copy all&quot; copies it for Excel.</span></p>
+                <p class="ps3"><span class="ts5">4. Actual data and tolerance</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Actual data (allocation database)&quot;: the observed vectors come from Precept's database (allocated rates, measured THP and BHP) instead of the deck. A simulated vector shown alone (WBHP without WBHPH) gets its actual data beside it, in its colour, 1 px.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">On a pressure chart, the wells' measured reservoir pressures are added: green circles at datum and green triangles at gauge depth.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Tolerance&quot;: a band around the observed data (rates ±10 %, GOR ±15 %, pressures ±5 %, water cut ±5 points).</span></p>
+                <p class="ps3"><span class="ts5">5. Several runs</span></p>
+                <p class="ps4"><span class="ts6">&quot;Add run...&quot; loads other runs (several at once). Select one or several runs in the run list (Ctrl / Shift + click), then drag a vector: it is drawn for each selected run, each run with its own line style. &quot;Run&quot; switches every chart to another run.</span></p>
+                <p class="ps3"><span class="ts5">6. Right-click and chart tools</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Right-click a series (on the chart or in the legend): &quot;Delete&quot; removes it, &quot;Format series...&quot; changes its style. Deleting a series drawn from another one (the actual data, the reservoir pressures) removes only that series; deleting the simulated vector keeps the actual data and reservoir pressures drawn from it. Drag the vector onto the chart again to bring it back.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Right-click the plot area: &quot;Duplicate chart&quot;. A double right-click copies the chart image.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Drag a chart by its title onto an empty chart to copy it there; &#x2715; removes a chart; drag a corner grip to resize it.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Save as template...&quot; keeps the charts' layout and vectors; &quot;Open a template&quot; applies it to the runs loaded; &quot;Delete template&quot; removes it.</span></p>
+                <p class="ps3"><span class="ts5">7. Save to [Simulation] SQL table</span></p>
+                <p class="ps4"><span class="ts6">With one run loaded and an asset open, &quot;Save to [Simulation] SQL table&quot; writes the run's well profiles to the Simulation table, as in History match scoring (see section 7 of History match scoring).</span></p>
+                <p class="ps2"><span class="ts2">&nbsp;</span></p>
+              </td>
+              <td class="cell2">
+                <p>&nbsp;</p>
+              </td>
+            </tr>
+            <tr class="row0">
+              <td class="cell4">
+                <p>&nbsp;</p>
+              </td>
+              <td class="cell5">
+                <p class="ps10"><span class="ts8">Copyright &copy; 2023 - Cleverfield</span></p>
+              </td>
+              <td class="cell0">
+                <p>&nbsp;</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </td>
+      <td class="cell0">
+        <p>&nbsp;</p>
+      </td>
+    </tr>
+  </table>
+</div>
+</body>
+</html>

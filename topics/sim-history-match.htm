@@ -1,0 +1,124 @@
+<!DOCTYPE HTML>
+<html id="hs-topic-p">
+<head>
+<title>History match scoring</title>
+<meta charset="windows-1252" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content="HelpSmith 9.9.1 (Build 24.1211)" />
+<link type="text/css" rel="stylesheet" href="../css/topics/style.css" />
+<script type="text/javascript" src="../js/jquery-3.7.1.min.js"></script>
+<style type="text/css" media="screen">
+html {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+}
+</style>
+<script type="text/javascript" src="../js/settings.js?ffc91346"></script>
+<script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
+<script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
+<script type="text/javascript">
+	var topicContext = 470;
+</script>
+<!-- Web Help Topic -->
+</head>
+<body class="page0">
+<div>
+  <table class="align-c tbl0">
+    <tr class="row0">
+      <td class="cell0">
+        <p>&nbsp;</p>
+      </td>
+      <td class="cell1">
+        <div>
+          <table class="align-c tbl1">
+            <tr class="row0">
+              <td class="cell0">
+                <p>&nbsp;</p>
+              </td>
+              <td class="cell1">
+                <div>
+                  <table class="align-c tbl2">
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps0"><span class="ts0">Navigation: </span><a href="modellingoilandgasassets.htm" class="hs1">Modelling Oil and Gas Assets</a><span class="ts0">&nbsp;&gt; </span><a href="simulation.htm" class="hs1">Reservoir simulation</a><span class="ts0">&nbsp;&gt; </span></p>
+                        <h1 class="hd0"><span class="ts1">History match scoring</span></h1>
+                      </td>
+                      <td class="cell1">
+                        <p class="ps1"><a href="sim-coupling.htm" title="Network - reservoir simulator coupling"><img width="32" height="32" alt="" src="images/navigation%20links/previous%20bluetriangles32.png" /></a><span class="ts0">&nbsp;</span><a href="sim-plots.htm" title="Simulation plots"><img width="32" height="32" alt="" src="images/navigation%20links/next%20bluetriangles32.png" /></a></p>
+                      </td>
+                    </tr>
+                  </table>
+                </div>
+              </td>
+              <td class="cell0">
+                <p>&nbsp;</p>
+              </td>
+            </tr>
+            <tr class="row0">
+              <td class="cell2">
+                <p>&nbsp;</p>
+              </td>
+              <td class="cell3">
+                <p class="ps2"><span class="ts2">&nbsp;</span></p>
+                <p><span class="ts3">H</span><span class="ts3">istory match scoring</span></p>
+                <p><span class="ts4">&nbsp;</span></p>
+                <p class="ps3"><span class="ts5">1. Overview</span></p>
+                <p class="ps4"><span class="ts6">The History match scoring window compares simulation runs with the measured history, for the field and well by well. Each run gets a score from 0 to 100 per well, per pattern and for the field, shown in a grid and as coloured bubbles on a map. Nothing is written to the forecast: the window only reads the runs and the history.</span></p>
+                <p class="ps3"><span class="ts5">2. Opening it</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From a scenario: &quot;History match&quot; on the main ribbon. The scenario's runs are listed; with no list kept yet, its own deterministic run is loaded.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From the 3D model builder: &quot;History match scoring&quot; on the bottom bar.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From a Material Balance scenario: &quot;History match score&quot; on the Material Balance dashboard. The runs are the forecasts saved in the database (deterministic, probabilistic and design runs), scored as rate-controlled wells.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From the 3D visualiser: &quot;HM score&quot; on the ribbon. Opened from a 3D model builder or a scenario, it opens that model's scoring. Opened from Field Monitoring or Production monitoring, it scores the deck of the run loaded in the viewer (the .DATA of the same name as the grid, else the folder's only .DATA); with no model loaded, or no deck found, you pick the .DATA.</span></p>
+                <p class="ps3"><span class="ts5">3. History from</span></p>
+                <p class="ps4"><span class="ts6">The &quot;History from&quot; list at the top chooses what the runs are compared with:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Data file (observed values)&quot;: the observed rates and pressures written in the deck (WCONHIST / WCONINJH).</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Database - &lt;asset&gt;&quot;: the asset's measured data in Precept's database: allocated rates (at the allocation's own frequency, daily or monthly) and the wells' daily THP and BHP.</span></p>
+                <p class="ps4"><span class="ts6">A deck opened in the Simulation module (no asset open) lists every asset you may open; picking one opens it. Opened from a window that already works on an asset (Production monitoring, Field Monitoring), only that asset is offered. The history match uses daily data: hourly and high-frequency data are not scored.</span></p>
+                <p class="ps3"><span class="ts5">4. The runs</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Up to 6 runs are compared. &quot;Add run...&quot; adds simulation results from any folder: an .SMSPEC (with its .UNSMRY) or an .RSM.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Each run has a name (shown in the grid and the legends), a colour (click its swatch to change it) and a show tick; × removes it from the comparison. The list is kept per scenario.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Opened from a run window, &quot;Refresh&quot; reads the run again while the simulator writes it.</span></p>
+                <p class="ps3"><span class="ts5">5. The charts</span></p>
+                <p class="ps4"><span class="ts6">For the field or the selected well: liquid, oil and gas rates, BSW, GOR, and THP with BHP. The history is drawn as dots and each shown run as a line. &quot;Show tolerance&quot; draws the tolerance band around the history; a vertical line marks the end of the history. Drag a chart corner to enlarge it over the page; &quot;Fit to form&quot; puts it back.</span></p>
+                <p class="ps4"><span class="ts6">With &quot;History from&quot; on the database, two boxes are offered on the pressure chart:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;FBHP at reservoir (BHP from THP)&quot;: the flowing BHP at reservoir depth calculated from the THP.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Reservoir pressure&quot;: the measured reservoir pressures of the wells (Reservoir pressures table), at both depths: green circles at datum and green triangles at gauge depth. The tooltip gives the well, the depth in TVDSS, the date and the pressure. The datum is the well's Datum TVDSS in the monitoring asset model; the gauge depth is the DH Gauge depth in Completions, converted to TVDSS on the well's deviation survey. A depth that is not known is shown without a number.</span></p>
+                <p class="ps3"><span class="ts5">6. How the runs are scored</span></p>
+                <p class="ps4"><span class="ts6">A run is scored on what the well's control mode leaves free, read period by period from the run's own deck (WCONHIST, WCONPROD, WCONINJH, WCONINJE):</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">a well controlled by pressure (BHP or THP): its rates and ratios;</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">a well controlled by a rate: its pressures (BHP, THP) and ratios (BSW, GOR);</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">an injector: its injection rate or its pressures.</span></p>
+                <p class="ps4"><span class="ts6">For each quantity, the score is the share of history points within the tolerance (× 100). Set the tolerances at the top: &quot;Rate ±%&quot;, &quot;GOR ±%&quot;, &quot;BSW ± pts&quot; and &quot;Pressure ±%&quot;. Points are weighted from 1 at the start of the run to 3 at the end of the history, so the recent behaviour counts more. A well's score is the average of its quantities, a pattern's the average of its wells. The grid shows one score column per run (the field first) and, for the selected run, the wells' control modes and score details. &quot;Map score by&quot; colours the map per well or per pattern.</span></p>
+                <p class="ps3"><span class="ts5">7. Save to [Simulation] SQL table</span></p>
+                <p class="ps4"><span class="ts6">&quot;Save to [Simulation] SQL table&quot; writes the selected run's well profiles (rates, ratios, injection, THP, BHP) to the Simulation table of the open asset, where Production monitoring shows them as the simulation against the actual data. Pick the wells (all, or a tick per well): each picked well's existing rows of this asset are deleted first, then the run's are written. The same button is in Simulation plots when one run is loaded.</span></p>
+                <p class="ps2"><span class="ts2">&nbsp;</span></p>
+              </td>
+              <td class="cell2">
+                <p>&nbsp;</p>
+              </td>
+            </tr>
+            <tr class="row0">
+              <td class="cell4">
+                <p>&nbsp;</p>
+              </td>
+              <td class="cell5">
+                <p class="ps10"><span class="ts8">Copyright &copy; 2023 - Cleverfield</span></p>
+              </td>
+              <td class="cell0">
+                <p>&nbsp;</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </td>
+      <td class="cell0">
+        <p>&nbsp;</p>
+      </td>
+    </tr>
+  </table>
+</div>
+</body>
+</html>

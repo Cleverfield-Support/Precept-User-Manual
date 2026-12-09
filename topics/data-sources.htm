@@ -16,11 +16,11 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?56520c2d"></script>
+<script type="text/javascript" src="../js/settings.js?ffc91346"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
-	var topicContext = 600;
+	var topicContext = 620;
 </script>
 <!-- Web Help Topic -->
 </head>
@@ -84,6 +84,8 @@ body {
                 <p class="ps4"><span class="ts6">Which assets you can open, and whether you can edit, is set in </span><a href="security.htm" class="hs0">Security / Access policy</a><span class="ts6">.</span></p>
                 <p class="ps11"><span class="ts9">2.1 Checking the connections</span></p>
                 <p class="ps4"><span class="ts6">When Precept starts, the &quot;Checking Connection status and licenses&quot; panel of the main window shows the &quot;Connection to Production database&quot;, the &quot;Connection to Precept server&quot; and the &quot;Licenses&quot;. If Precept cannot connect, most of the ribbon is hidden and the &quot;Connection Checker&quot; button is shown instead. It is a tool for your administrator; report the message you see to them. See also </span><a href="installation.htm" class="hs0">Installation</a><span class="ts6">.</span></p>
+                <p class="ps11"><span class="ts9">2.2 Process historian tags (AVEVA PI)</span></p>
+                <p class="ps4"><span class="ts6">For an asset connected to an AVEVA PI server, the administrator's connection window has &quot;Find PI tags&quot;: Precept reads the whole tag list of the server once, then finds each well's tags by the well's name in the tag name or in its PI description, so a tag is found even when its name does not show the well. The tags found are listed with the well they were matched to, checked, then written to the asset's Tag table. If none is found, ask the asset team for their tag list.</span></p>
                 <p class="ps3"><span class="ts5">3. What Precept reads, and how to load it</span></p>
                 <div class="block0">
                   <table class="tbl3">
@@ -214,6 +216,7 @@ body {
                 <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">2.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Choose what to import in the list. The grid shows the expected columns. For well tests and reservoir pressures, &quot;Asset&quot; comes first: leave it blank for the open asset (a row for another asset is refused).</span></p>
                 <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Paste the rows into the grid (Ctrl+V), or type the sheet name in &quot;Excel sheet&quot; and click &quot;Load from Excel&quot; to pick the workbook.</span></p>
                 <p class="ps6"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">4.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Check the rows, then click &quot;Save&quot;. &quot;Clear table&quot; empties the grid.</span></p>
+                <p class="ps4"><span class="ts6">Every import that replaces stored data opens on that data (well tests, producers and injectors parameters, reservoir pressures, hourly data): edit or paste over it. A pasted row with the same well and date replaces the row shown. Saving asks first, then writes the grid in one go and reloads it. Reservoir pressures save only the new or changed rows.</span></p>
                 <p class="ps4"><span class="ts6">Pay attention to what each import replaces (see the table in section 3). Some imports replace all the asset's rows of that kind. &quot;Import any data&quot; is an advanced option where the destination table name is typed in &quot;Table name&quot;; use it only as instructed by your administrator.</span></p>
                 <p class="ps3"><span class="ts5">6. Units</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Precept supports oilfield and metric units. The unit system of a scenario is the &quot;Unit&quot; setting (&quot;Oilfield&quot; or &quot;Metric&quot;) in </span><a href="settings.htm" class="hs0">Settings</a><span class="ts6">. For some assets, the units are fixed by the asset configuration.</span></p>

@@ -16,11 +16,11 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?56520c2d"></script>
+<script type="text/javascript" src="../js/settings.js?ffc91346"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
-	var topicContext = 500;
+	var topicContext = 520;
 </script>
 <!-- Web Help Topic -->
 </head>
@@ -78,7 +78,7 @@ body {
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The status list shows the well's status: &quot;Available&quot; (green), &quot;Broken Well&quot; (red) or &quot;Abandoned&quot; (dark grey). Changing it saves the new status in the asset model immediately; the status is used by the shortfall calculations and by the Asset dashboard.</span></p>
                 <p class="ps3"><span class="ts5">4. Time window</span></p>
                 <p class="ps4"><span class="ts6">The charts end on the asset's latest allocated date. They open on the last 2 years (5 years for a gas asset; the whole history if the latest data are more than a year old). Use &quot;2 years&quot;, &quot;5 years&quot; or &quot;All time&quot; to change the window. When a forecast or simulation is plotted, the time axis is extended to its last date.</span></p>
-                <p class="ps4"><span class="ts6">For assets with real-time monitoring, the &quot;Window&quot; box of the Settings panel adds a &quot;High Frequency&quot; mode next to &quot;Daily&quot;: choose the &quot;Sampling:&quot; (from 12 hrs down to 01 sec, default 05 min) and the &quot;Number days:&quot; (default 7). Precept refuses requests of more than 200,000 points; increase the sampling interval or shorten the window.</span></p>
+                <p class="ps4"><span class="ts6">For assets with real-time monitoring, the &quot;Window&quot; box of the Settings panel adds a &quot;High Frequency&quot; mode next to &quot;Daily&quot;: choose the &quot;Sampling:&quot; (from 12 hrs down to 01 sec, default 05 min) and the &quot;Number days:&quot; (default 7). When the request would exceed 50,000 points, Precept picks a coarser sampling by itself and says so; if even the coarsest sampling is too many, shorten the window. Switching back to &quot;Daily&quot; shows the last 2 years.</span></p>
                 <p class="ps3"><span class="ts5">5. The main chart and the Settings panel</span></p>
                 <p class="ps4"><span class="ts6">Click &quot;Settings&quot; to open the panel over the chart; move the mouse back onto the chart to close it. Tick what you want to see:</span></p>
                 <div class="block0">

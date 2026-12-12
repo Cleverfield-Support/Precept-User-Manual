@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Welcome - Precept Deck Keywords</title><link rel="stylesheet" href="style.css"></head>
+<title>Deck keywords</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><a class="brand" href="welcome.html"><b>Precept</b> Deck Keywords</a><span>ECLIPSE / OPM Flow keywords in Precept's decks, and what each item expects</span>
+<header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
 <nav><input id="q" type="search" placeholder="Find a keyword" aria-label="Find a keyword">
 <a href="welcome.html" data-k="" class="on" style="font-family:inherit">Welcome</a>
@@ -111,23 +111,17 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<section class="hero"><div class="eyebrow">Welcome</div>
-<h1 class="wh">The keywords behind your model</h1>
-<p class="lead">Every deck Precept builds is a plain ECLIPSE / OPM Flow file. This reference explains each keyword in it: what it does, every item it expects with its units and default, an example, and where its values come from in Precept.</p>
-<div class="howto">
-<div><b>Click a keyword</b><span>in the DATA file pane of the deck builder: its page opens here.</span></div>
-<div><b>Search</b><span>with the box on the left: type part of a name, Enter opens the first match.</span></div>
-<div><b>Read an item</b><span>each item is numbered in record order; <code>1*</code> leaves one item at its default.</span></div>
-</div></section>
-<h2>A deck, section by section</h2><p>A deck is read from top to bottom, in this order. Click a section for its keywords.</p>
-<div class="flow">
-<a class="step" href="index.html#sec-RUNSPEC"><b>RUNSPEC</b><span>The run&#x27;s dimensions, phases, units, start date and options.</span><em>19 keywords</em></a>
-<a class="step" href="index.html#sec-GRID"><b>GRID</b><span>The grid&#x27;s geometry and rock properties: porosity, permeability, net to gross, faults.</span><em>30 keywords</em></a>
-<a class="step" href="index.html#sec-PROPS"><b>PROPS</b><span>The fluid (PVT) and rock-fluid (saturation functions) properties.</span><em>10 keywords</em></a>
-<a class="step" href="index.html#sec-REGIONS"><b>REGIONS</b><span>Which table set (PVT, saturation, equilibration) each cell uses.</span><em>4 keywords</em></a>
-<a class="step" href="index.html#sec-SOLUTION"><b>SOLUTION</b><span>The initial state: pressures, contacts, bubble points, or a restart.</span><em>6 keywords</em></a>
-<a class="step" href="index.html#sec-SUMMARY"><b>SUMMARY</b><span>The time series written to the summary file.</span><em>3 keywords</em></a>
-<a class="step" href="index.html#sec-SCHEDULE"><b>SCHEDULE</b><span>Wells, their controls and the dates the run goes through.</span><em>20 keywords</em></a>
+<h1 class="wh">Deck keywords</h1>
+<p class="lead">The keywords Precept writes in its decks, with every item, unit and default. Click a keyword in the DATA file to open its page.</p>
+<div class="notice"><b>Precept simulator - version 1</b><p>Black oil only, a limited set of keywords. Not a replacement for commercial simulators: confirm important results with your usual simulator. <a href="../topics/precept-simulator.htm">Benchmark against OPM Flow</a></p></div>
+<h2>Sections</h2><div class="flow">
+<a class="step" href="index.html#sec-RUNSPEC"><b>RUNSPEC</b><em>19 keywords</em></a>
+<a class="step" href="index.html#sec-GRID"><b>GRID</b><em>30 keywords</em></a>
+<a class="step" href="index.html#sec-PROPS"><b>PROPS</b><em>10 keywords</em></a>
+<a class="step" href="index.html#sec-REGIONS"><b>REGIONS</b><em>4 keywords</em></a>
+<a class="step" href="index.html#sec-SOLUTION"><b>SOLUTION</b><em>6 keywords</em></a>
+<a class="step" href="index.html#sec-SUMMARY"><b>SUMMARY</b><em>3 keywords</em></a>
+<a class="step" href="index.html#sec-SCHEDULE"><b>SCHEDULE</b><em>20 keywords</em></a>
 </div><h2>Most used</h2><div class="cards">
 <a class="card" href="WCONPROD.html"><code>WCONPROD</code><span>Producer controls and limits</span></a>
 <a class="card" href="WCONINJE.html"><code>WCONINJE</code><span>Injector controls</span></a>
@@ -138,8 +132,6 @@
 <a class="card" href="PVTO.html"><code>PVTO</code><span>Live oil PVT table</span></a>
 <a class="card" href="SWOF.html"><code>SWOF</code><span>Water-oil relative permeability</span></a>
 </div>
-<h2>Good to know</h2><ul><li>Pressures in a deck are absolute (psia, barsa). Precept shows gauge pressures and adds 1 atm when it writes them.</li><li>Precept writes each part it generates (wells, history, prediction, constraints, VLPs) to its own include file next to the deck, named relative to the deck's folder.</li><li>63 keywords here are written by Precept; the few marked <span class="tag">read by Precept</span> come from client decks or your own events file.</li><li>New to decks? Start with <a href="index.html">Contents</a>, the "Reading a keyword" notes at its top.</li></ul>
-<p class="more">More on the deck builder in the <a href="../topics/sim-deck-builder.htm">Precept user manual</a>.</p>
 <footer>Cleverfield - Precept deck keyword reference, December 2026. Written by Cleverfield from the OPM Flow reference manual and Precept's own deck writers.</footer>
 </div></main>
 <script src="nav.js"></script>

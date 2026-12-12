@@ -16,11 +16,11 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?b3a78b24"></script>
+<script type="text/javascript" src="../js/settings.js?25b09b65"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
-	var topicContext = 440;
+	var topicContext = 460;
 </script>
 <!-- Web Help Topic -->
 </head>
@@ -47,7 +47,7 @@ body {
                         <h1 class="hd0"><span class="ts1">Simulation deck builder</span></h1>
                       </td>
                       <td class="cell1">
-                        <p class="ps1"><a href="simulation.htm" title="Reservoir simulation"><img width="32" height="32" alt="" src="images/navigation%20links/previous%20bluetriangles32.png" /></a><span class="ts0">&nbsp;</span><a href="experimental-design.htm" title="Experimental design"><img width="32" height="32" alt="" src="images/navigation%20links/next%20bluetriangles32.png" /></a></p>
+                        <p class="ps1"><a href="precept-simulator.htm" title="Precept simulator"><img width="32" height="32" alt="" src="images/navigation%20links/previous%20bluetriangles32.png" /></a><span class="ts0">&nbsp;</span><a href="experimental-design.htm" title="Experimental design"><img width="32" height="32" alt="" src="images/navigation%20links/next%20bluetriangles32.png" /></a></p>
                       </td>
                     </tr>
                   </table>
@@ -66,7 +66,7 @@ body {
                 <p><span class="ts3">S</span><span class="ts3">imulation deck builder (3D model builder)</span></p>
                 <p><span class="ts4">&nbsp;</span></p>
                 <p class="ps3"><span class="ts5">1. Overview</span></p>
-                <p class="ps12"><span class="ts10">The deck builder builds a 3D reservoir model for the selected scenario and writes it as an ECLIPSE-format simulation deck (</span><span class="ts11">.DATA</span><span class="ts10">). It runs the deck with OPM Flow, reads the results back into Precept as forecast profiles, and shows the model in 3D. The same deck is used by the coupled forecast (see </span><a href="sim-coupling.htm" class="hs2">Network - reservoir simulator coupling</a><span class="ts10">) and by the uncertainty studies (see </span><a href="experimental-design.htm" class="hs2">Experimental design</a><span class="ts10">).</span></p>
+                <p class="ps12"><span class="ts10">The deck builder builds a 3D reservoir model for the selected scenario and writes it as an ECLIPSE-format simulation deck (</span><span class="ts11">.DATA</span><span class="ts10">). It runs the deck with the Precept simulator (default) or OPM Flow, reads the results back into Precept as forecast profiles, and shows the model in 3D. The same deck is used by the coupled forecast (see </span><a href="sim-coupling.htm" class="hs2">Network - reservoir simulator coupling</a><span class="ts10">) and by the uncertainty studies (see </span><a href="experimental-design.htm" class="hs2">Experimental design</a><span class="ts10">).</span></p>
                 <p class="ps4"><span class="ts6">It works in two ways, chosen in the &quot;Model&quot; list at the top left:</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Conceptual model&quot; &mdash; Precept builds the whole deck: grid, rock and fluid properties, initial conditions, wells and SCHEDULE (sections 4 to 8).</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Existing model&quot; &mdash; you already have a model (for example from Petrel): Precept writes only its forecast part &mdash; well openings and closures, drilling dates, well controls, and the completions of new wells on your grid (section 9).</span></p>
@@ -119,7 +119,7 @@ body {
                         <p class="ps9"><span class="ts6">Run Deterministic</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Runs the deck with OPM Flow (section 7). Conceptual model only.</span></p>
+                        <p class="ps9"><span class="ts6">Runs the deck with the selected simulator (section 7). Conceptual model only.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">

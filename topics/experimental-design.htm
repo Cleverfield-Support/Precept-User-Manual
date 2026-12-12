@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?25b09b65"></script>
+<script type="text/javascript" src="../js/settings.js?9814f727"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -240,6 +240,7 @@ body {
                 <p class="ps4"><span class="ts6">Click the study's button at the bottom of the deck builder: &quot;Experimental design&quot; (conceptual model) or &quot;Generate experimental design DATA files&quot; (existing model). Precept confirms the design and the number of runs (&quot;Write the n .DATA files?&quot;), then writes them. Precept writes the runs; it does not run them &mdash; run them with OPM Flow or on your cluster, like any deck.</span></p>
                 <p class="ps11"><span class="ts9">4.1 Conceptual model</span></p>
                 <p class="ps12"><span class="ts10">The runs are written to </span><span class="ts11">&lt;Simulation folder&gt;\ed\run_001</span><span class="ts10">&nbsp;… </span><span class="ts11">run_nnn</span><span class="ts10">, one deck each (with its own grid file for an isoclines grid), and </span><span class="ts11">ed\design.csv</span><span class="ts10">&nbsp;lists each run's values and levels. The previous design's run folders are deleted first. Values are kept within physical bounds.</span></p>
+                <p class="ps4"><span class="ts6">Connection factors follow each run's permeability: the connection factors Precept computes (deviated and horizontal wells, a vertical well open part-way into a layer) are computed again in every run from that run's permeability and NTG, with each well's skin, into a COMPDAT include in the run's folder. The factors left to the simulator (1*) are computed by the simulator itself. On an existing model, every numeric connection factor of the deck is rescaled per run for its cell's permeability (skin included). See </span><a href="sim-deck-builder.htm" class="hs0">Simulation deck builder</a><span class="ts6">, 5.6 Connection factor and skin.</span></p>
                 <p class="ps11"><span class="ts9">4.2 Existing model</span></p>
                 <p class="ps4"><span class="ts6">Your deck should already contain the forecast: generate it first in the Deterministic study with &quot;Generate SCHEDULE and save DATA file&quot; (Precept warns and asks before writing the runs if it does not). The runs go to the &quot;Design folder&quot; shown in the EXISTING MODEL section (&quot;Browse...&quot; to change it; by default the deck's folder). Your deck's include files are copied into it with the same relative paths.</span></p>
                 <div class="block0">

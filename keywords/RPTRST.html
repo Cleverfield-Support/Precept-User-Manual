@@ -112,8 +112,8 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">SOLUTION and SCHEDULE sections</div><h1>RPTRST</h1><div class="sub">Restart file contents</div>
-<p>Which report steps get a restart (the pressures and saturations of every cell, read by the 3D view and by a RESTART run) and what it holds. In SOLUTION it applies from the start; in SCHEDULE it changes the frequency from that date on.</p>
+<div class="eyebrow">SCHEDULE and SOLUTION sections</div><h1>RPTRST</h1><div class="sub">Restart file contents</div>
+<p>Which report steps get a restart (the pressures and saturations of every cell, read by the 3D view and by a RESTART run) and what it holds. Usually in SCHEDULE, where it sets the frequency from its date on; in SOLUTION it applies from the start.</p>
 <div class="precept"><b>In Precept.</b> BASIC=5 FREQ=1 (monthly) in the SOLUTION section; a history longer than 5 years switches to BASIC=4 (yearly). The forecast SCHEDULE writes every report step on its start day (the restart for the forecast), monthly then, and yearly after 5 years from today. Coupled runs: BASIC=2.</div>
 <h2>Layout</h2><p>A list of mnemonics NAME=value, in any order, ended by /. Quotes are optional (&#x27;BASIC=4&#x27; or BASIC=4).</p>
 <h2>Items</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
@@ -121,12 +121,13 @@
 <tr id="item2"><td class="n">2</td><td class="nm">FREQ=n</td><td>With BASIC=3: every n-th report step. With BASIC=4 / 5: every n years / months (the Precept simulator writes every year / month).</td><td class="d">1</td></tr>
 <tr id="item3"><td class="n">3</td><td class="nm">Arrays</td><td>Extra arrays in each restart, by name: PRESSURE, SWAT, SGAS, RS ... (pressure and saturations are always there).</td><td class="d"></td></tr>
 </tbody></table></div>
-<h2>Example</h2><pre>RPTRST
-  BASIC=5  FREQ=1 /
-
--- yearly from this date on (in SCHEDULE)
+<h2>Example</h2><pre>-- in SCHEDULE: a restart once a year from here on
 RPTRST
-  BASIC=4 /</pre>
+  BASIC=4 /
+
+-- monthly
+RPTRST
+  BASIC=5  FREQ=1 /</pre>
 <h2>Notes</h2><ul><li>Fewer restarts = smaller result files and a quicker 3D view; the run time hardly changes (the DATES set the time steps).</li><li>The last report step always gets a restart in the Precept simulator. Without any RPTRST it writes one at every report step.</li><li>A forecast that restarts from a history run (RESTART + SKIPREST) needs a restart written on the forecast start day.</li></ul>
 <h2>See also</h2><p class="rel"><a href="RESTART.html">RESTART</a><a href="SKIPREST.html">SKIPREST</a><a href="DATES.html">DATES</a></p>
 <footer>Cleverfield - December 2026</footer>

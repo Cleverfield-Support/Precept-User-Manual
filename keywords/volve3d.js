@@ -30,7 +30,7 @@
     return m;
   }
 
-  fetch("volve.bin").then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+  fetch("volve.bin?" + Date.now()).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
     var dv = new DataView(buf), NI = dv.getInt32(0, true), NJ = dv.getInt32(4, true);
     var goc = dv.getFloat32(8, true), owc = dv.getFloat32(12, true);
     var N = new Float32Array(buf, 16, (NI + 1) * (NJ + 1) * 4);
@@ -86,10 +86,15 @@
     var gl = new THREE.BufferGeometry();
     gl.setAttribute("position", new THREE.Float32BufferAttribute(L, 3));
     model.add(new THREE.LineSegments(gl, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 })));
+    // the camera distance that keeps the whole model in the frame from any angle
+    // (from the vertices the surfaces use: the unused grid nodes hold no depth)
+    var box = new THREE.Box3(), pt = new THREE.Vector3();
+    for (var u = 0; u < idx.length; u++) { box.expandByPoint(pt.set(p[idx[u] * 3], p[idx[u] * 3 + 1], p[idx[u] * 3 + 2])); }
+    var sph = new THREE.Sphere(); box.getBoundingSphere(sph); radius = sph.radius; centre.copy(sph.center);
     host.classList.add("ready");
   });
 
-  var yaw = 0.7, pitch = 0.45, drag = null, idle = 0;
+  var yaw = 0.7, pitch = 0.45, drag = null, idle = 0, radius = 1, centre = new THREE.Vector3();
   host.addEventListener("pointerdown", function (ev) { drag = [ev.clientX, ev.clientY]; host.setPointerCapture(ev.pointerId); });
   host.addEventListener("pointermove", function (ev) {
     if (!drag) { return; }
@@ -104,9 +109,11 @@
     var w = host.clientWidth, h = host.clientHeight;
     if (renderer.domElement.width !== Math.round(w * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
     if (!drag && !still) { idle++; if (idle > 60) { yaw += 0.002; } }
-    var d = 3.0;
+    var half = THREE.MathUtils.degToRad(camera.fov / 2);
+    var fit = Math.min(Math.tan(half), Math.tan(half) * camera.aspect);
+    var d = radius / Math.sin(Math.atan(fit)) * 0.72;   // a flat slab: the sphere fit is too loose
     camera.position.set(d * Math.cos(pitch) * Math.sin(yaw), d * Math.sin(pitch), d * Math.cos(pitch) * Math.cos(yaw));
-    camera.lookAt(0, 0, 0);
+    camera.position.add(centre); camera.lookAt(centre);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }

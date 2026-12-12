@@ -75,7 +75,7 @@ h1.wh{font:700 40px/1.1 "Segoe UI",system-ui,sans-serif;margin:4px 0 8px;text-wr
 .model3d{margin:14px 0 0}
 .ver{color:var(--muted);font-size:15px;margin:2px 0 10px;letter-spacing:.02em}
 .disclaimer{max-width:90ch}.disclaimer p{margin:6px 0}
-#model3d{height:380px;cursor:grab;opacity:0;transition:opacity .6s}
+#model3d{height:460px;cursor:grab;opacity:0;transition:opacity .6s}
 #model3d.ready{opacity:1}#model3d:active{cursor:grabbing}
 #model3d canvas{width:100%;height:100%;display:block}
 .model3d figcaption{font-size:11.5px;color:var(--muted);text-align:right}

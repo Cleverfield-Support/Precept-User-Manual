@@ -73,6 +73,7 @@ h1.wh{font:700 40px/1.1 "Segoe UI",system-ui,sans-serif;margin:4px 0 8px;text-wr
 .card span{font-size:12.5px;color:var(--muted)}
 .more{color:var(--muted)}
 .model3d{margin:14px 0 0}
+ul.feat{margin:4px 0 0;padding-left:20px;font-size:15px}ul.feat li{margin:3px 0}
 img.slide{display:block;width:100%;max-width:1100px;margin:14px 0 22px;border:1px solid var(--line);border-radius:4px}
 .ver{color:var(--muted);font-size:15px;margin:2px 0 10px;letter-spacing:.02em}
 .disclaimer{max-width:90ch}.disclaimer p{margin:6px 0}

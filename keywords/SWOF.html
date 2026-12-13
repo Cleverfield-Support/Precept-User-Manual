@@ -114,7 +114,7 @@
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>SWOF</h1><div class="sub">Water-oil saturation functions</div>
 <p>Relative permeabilities and capillary pressure of the water-oil system versus water saturation.</p>
-<div class="precept"><b>In Precept.</b> PROPS - SCAL: Corey curves from the end points and exponents, Pcow 0, one table per rock type.</div>
+<div class="precept"><b>In Precept.</b> PROPS - SCAL: Corey curves from the end points and exponents, Pcow 0, one table per rock type. When SWOF and SGOF do not fit, a red warning shows under the gas / oil chart: click it to fit the SGOF to the SWOF. Pasting a SWOF that does not fit the SGOF offers the same.</div>
 <h2>Layout</h2><p>Rows of  Sw krw krow Pcow; one table per rock type, each ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Sw</td><td>Water saturation, increasing from the connate value</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -126,6 +126,7 @@
   0.20 0.00 1.00 0
   0.50 0.08 0.30 0
   0.80 0.40 0.00 0 /</pre>
+<h2>Notes</h2><ul><li>SWOF and SGOF must fit together: the gas can fill at most 1 - Swl (Swl = the first Sw of SWOF), so SGOF ends at Sg = 1 - Swl with krog = 0 there, and krog at Sg = 0 equals krow at Swl. OPM Flow and the Precept simulator stop on a deck where they do not.</li></ul>
 <h2>See also</h2><p class="rel"><a href="SGOF.html">SGOF</a><a href="SWFN.html">SWFN</a><a href="SOF3.html">SOF3</a><a href="SATNUM.html">SATNUM</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

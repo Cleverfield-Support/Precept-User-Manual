@@ -114,7 +114,7 @@
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>COMPDAT</h1><div class="sub">Well connections (completions)</div>
 <p>The grid cells each well is open to. One record per vertical run of cells (I, J, K1-K2).</p>
-<div class="precept"><b>In Precept.</b> SCHEDULE &gt; COMPDAT: vertical wells one record per run of layers (CF computed by the simulator, diameter 0.708 ft / 0.216 m); deviated and horizontal wells one record per cell with Precept&#x27;s CF and direction. Inactive cells are skipped.</div>
+<div class="precept"><b>In Precept.</b> SCHEDULE &gt; COMPDAT: vertical wells one record per run of layers (CF computed by the simulator); deviated and horizontal wells, and part-open layers, one record per cell with Precept&#x27;s CF and direction. Each well&#x27;s diameter (default 8.5 in: 0.708 ft / 0.216 m) and skin are set by right-clicking the well (Diameter, Skin); the well&#x27;s info box shows its skin and rw. Inactive cells are skipped.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name (or pattern with *)</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">I</td><td>I of the connection; 0 or default: the WELSPECS wellhead I</td><td class="u"></td><td class="u"></td><td class="d">wellhead I</td></tr>
@@ -124,7 +124,7 @@
 <tr id="item6"><td class="n">6</td><td class="nm">Status</td><td>OPEN, SHUT or AUTO (opened by the drilling / workover logic)</td><td class="u"></td><td class="u"></td><td class="d">OPEN</td></tr>
 <tr id="item7"><td class="n">7</td><td class="nm">Sat table</td><td>Saturation table for the connection; 0: the cell&#x27;s SATNUM</td><td class="u"></td><td class="u"></td><td class="d">0</td></tr>
 <tr id="item8"><td class="n">8</td><td class="nm">CF</td><td>Connection transmissibility factor; default: computed from the cell (Peaceman)</td><td class="u">cP.rb/day/psi</td><td class="u">cP.rm3/day/bar</td><td class="d">computed</td></tr>
-<tr id="item9"><td class="n">9</td><td class="nm">Diameter</td><td>Wellbore diameter</td><td class="u">ft</td><td class="u">m</td><td class="d"></td></tr>
+<tr id="item9"><td class="n">9</td><td class="nm">Diameter</td><td>Wellbore (hole) diameter; rw = diameter / 2 in the Peaceman CF</td><td class="u">ft</td><td class="u">m</td><td class="d"></td></tr>
 <tr id="item10"><td class="n">10</td><td class="nm">Kh</td><td>Effective permeability x thickness; default: from the cell</td><td class="u">mD.ft</td><td class="u">mD.m</td><td class="d">computed</td></tr>
 <tr id="item11"><td class="n">11</td><td class="nm">Skin</td><td>Skin factor</td><td class="u"></td><td class="u"></td><td class="d">0</td></tr>
 <tr id="item12"><td class="n">12</td><td class="nm">D-factor</td><td>Non-Darcy flow coefficient</td><td class="u">day/Mscf</td><td class="u">day/sm3</td><td class="d">0</td></tr>
@@ -135,7 +135,7 @@
   &#x27;P1&#x27;  12  8  3  7  &#x27;OPEN&#x27;  1*  1*  0.708 /
   &#x27;P2&#x27;  20 14  5  5  &#x27;OPEN&#x27;  1*  12.4  0.708  1*  0  1*  &#x27;X&#x27; /
 /</pre>
-<h2>Notes</h2><ul><li>For deviated wells Precept computes the CF (item 8) itself, by projection of the trajectory on the cell (same as OPM).</li></ul>
+<h2>Notes</h2><ul><li>For deviated wells, and for layers only partly open, Precept computes the CF (item 8) itself, by projection of the trajectory on the cell (same as OPM).</li><li>A numeric CF (item 8) makes the simulator ignore items 9-11; Precept then puts the well&#x27;s diameter and skin in its own CF.</li></ul>
 <h2>See also</h2><p class="rel"><a href="WELSPECS.html">WELSPECS</a><a href="WELOPEN.html">WELOPEN</a><a href="ACTNUM.html">ACTNUM</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

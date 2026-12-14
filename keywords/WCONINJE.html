@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WCONINJE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WCONINJE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WCONINJE</h1><div class="sub">Injection well control</div>
-<p>Sets an injector&#x27;s injected phase, control mode and targets / limits.</p>
-<div class="precept"><b>In Precept.</b> As WCONPROD. The BHP item can be the UDQ WUBHPDI (max dP above Pres); with &#x27;Reinject the produced gas&#x27; the gas injectors are put on GRUP; wells not yet drilled are SHUT before the first DATES.</div>
+<p>Sets how an injector is run: the phase it injects (water or gas), its status, the quantity it is controlled on, and its targets and limits. The well injects at its target as long as the BHP (or THP) stays below its maximum, then switches to that pressure limit.</p>
+<div class="precept"><b>In Precept.</b> Written as WCONPROD, for the injectors. When the well has a Max dP above Pres, the BHP item is the UDQ WUBHPDI; with Reinject the produced gas ticked, the gas injectors are on GRUP (the group sets their rate). A well not drilled yet is SHUT before the first DATES.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Type</td><td>Injected phase: WATER, GAS or OIL</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -128,7 +128,9 @@
 <tr id="item10"><td class="n">10</td><td class="nm">Rs / Rv</td><td>Dissolved gas in injected oil, or vaporised oil in injected gas</td><td class="u"></td><td class="u"></td><td class="d">0</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WCONINJE
+-- I1: 8000 stb/day of water, BHP at most 6000 psia
   &#x27;I1&#x27;  &#x27;WATER&#x27;  &#x27;OPEN&#x27;  &#x27;RATE&#x27;  8000  1*  6000 /
+-- G1: gas injection set by the group (GCONINJE), at most 50000 Mscf/day and 7000 psia
   &#x27;G1&#x27;  &#x27;GAS&#x27;    &#x27;OPEN&#x27;  &#x27;GRUP&#x27;  50000 1*  7000 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="WCONPROD.html">WCONPROD</a><a href="WCONINJH.html">WCONINJH</a><a href="GCONINJE.html">GCONINJE</a><a href="VFPINJ.html">VFPINJ</a></p>

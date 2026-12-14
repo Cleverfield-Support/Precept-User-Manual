@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SWFN - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>SWFN - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>SWFN<span class="tag">read by Precept</span></h1><div class="sub">Water saturation functions</div>
-<p>Water relative permeability and oil-water capillary pressure versus water saturation (used with SGFN and SOF3 instead of SWOF / SGOF).</p>
+<p>Another way to give the saturation functions: the water&#x27;s relative permeability and the oil-water capillary pressure versus Sw, on their own. Used together with SGFN (gas) and SOF3 (oil), instead of SWOF and SGOF. A deck uses one family or the other, never both.</p>
 <div class="precept"><b>In Precept.</b> Not written (Precept writes SWOF / SGOF); shown and kept in PROPS - SCAL for a client deck that uses it.</div>
 <h2>Layout</h2><p>Rows of  Sw krw Pcow; each table ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
@@ -121,6 +121,11 @@
 <tr id="item2"><td class="n">2</td><td class="nm">krw</td><td>Water relative permeability</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item3"><td class="n">3</td><td class="nm">Pcow</td><td>Oil-water capillary pressure</td><td class="u">psi</td><td class="u">bar</td><td class="d"></td></tr>
 </tbody></table></div>
+<h2>Example</h2><pre>SWFN
+-- Sw    krw   Pcow
+  0.20  0.00  0
+  0.50  0.08  0
+  1.00  1.00  0 /</pre>
 <h2>Notes</h2><ul><li>Precept simulator reads SWFN, SGFN and SOF3 together and turns them into the equivalent SWOF / SGOF tables (same results as OPM Flow).</li></ul>
 <h2>See also</h2><p class="rel"><a href="SGFN.html">SGFN</a><a href="SOF3.html">SOF3</a><a href="SWOF.html">SWOF</a></p>
 <footer>Cleverfield - December 2026</footer>

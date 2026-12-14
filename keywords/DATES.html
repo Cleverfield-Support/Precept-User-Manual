@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DATES - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>DATES - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>DATES</h1><div class="sub">Advance to dates</div>
-<p>Runs the simulation to each date listed: every date is a report step. Keywords after DATES apply from its last date.</p>
-<div class="precept"><b>In Precept.</b> History: one date per allocation period; prediction: the time step of the SCHEDULE section (monthly, quarterly, yearly).</div>
+<p>Moves the run forward in time: the simulator runs to each date listed, one after the other. Each date is a report step: the results are saved there (summary always, restart according to RPTRST). Well keywords written after a DATES take effect from its last date. The simulator takes as many time steps as it needs between two dates: the dates set when results are reported, not the time step.</p>
+<div class="precept"><b>In Precept.</b> History SCHEDULE: one date per allocation period (a day or a month). Forecast SCHEDULE: one date per forecast time step (the scenario&#x27;s monthly, quarterly or yearly step), plus the date of each control change.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Day</td><td>Day of the month</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Month</td><td>JAN FEB MAR APR MAY JUN JUL (or JLY) AUG SEP OCT NOV DEC</td><td class="d"></td></tr>
@@ -124,6 +124,13 @@
 <h2>Example</h2><pre>DATES
   1 &#x27;FEB&#x27; 2015 /
   1 &#x27;MAR&#x27; 2015 /
+/
+-- from 1 March 2015: P3 shut
+WCONPROD
+  &#x27;P3&#x27; &#x27;SHUT&#x27; /
+/
+DATES
+  1 &#x27;APR&#x27; 2015 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="TSTEP.html">TSTEP</a><a href="START.html">START</a></p>
 <footer>Cleverfield - December 2026</footer>

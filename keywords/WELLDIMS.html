@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WELLDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WELLDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>WELLDIMS</h1><div class="sub">Well dimensions</div>
-<p>Maximum numbers of wells, connections and groups.</p>
-<div class="precept"><b>In Precept.</b> At least 30 wells (wells + 10), at least 20 connections per well, 5 groups.</div>
+<p>The largest numbers of wells, connections per well and groups the run can hold, so the simulator can reserve the memory. A number too small stops the run with a message; a number too large only costs a little memory.</p>
+<div class="precept"><b>In Precept.</b> Written by Precept with room to spare: wells = the wells of the model + 10 (at least 30); connections = the most connected cells of a well + 5 (at least 20); 5 groups; wells per group = the wells number.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">NWMAXZ</td><td>Maximum number of wells</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">NCWMAX</td><td>Maximum connections (COMPDAT cells) per well</td><td class="d"></td></tr>
@@ -122,6 +122,7 @@
 <tr id="item4"><td class="n">4</td><td class="nm">NWGMAX</td><td>Maximum wells in any one group</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WELLDIMS
+-- up to 12 wells, 60 connections in any one well, 3 groups (FIELD counted), 12 wells in a group
   12 60 3 12 /</pre>
 <h2>See also</h2><p class="rel"><a href="WELSPECS.html">WELSPECS</a><a href="COMPDAT.html">COMPDAT</a></p>
 <footer>Cleverfield - December 2026</footer>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RESTART - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>RESTART - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SOLUTION section</div><h1>RESTART</h1><div class="sub">Restart from a previous run</div>
-<p>Starts the run from a report step saved by another run, instead of equilibrating.</p>
-<div class="precept"><b>In Precept.</b> A scenario that starts after the history: the history run is the restart and SKIPREST is added.</div>
+<p>Starts the run from the state (pressures, saturations, well status) saved by another run at one of its report steps, instead of computing the initial state with EQUIL. Used to run several forecasts from the end of one history run without running the history again.</p>
+<div class="precept"><b>In Precept.</b> Written when the scenario starts after the deck&#x27;s START (a forecast after the history): RESTART names the history run (&lt;DECK&gt;_HISTORY suggested) and the report step of the scenario&#x27;s start day; SKIPREST is added at the top of SCHEDULE.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Root name</td><td>The previous run&#x27;s deck name, without extension (a path allowed)</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Report step</td><td>The report step number to restart from</td><td class="d"></td></tr>
@@ -122,6 +122,7 @@
 <tr id="item4"><td class="n">4</td><td class="nm">SAVE</td><td>SAVE: restart from a SAVE file</td><td class="d">(blank)</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>RESTART
+-- start from report step 48 of the run MODEL3_HISTORY (its .UNRST must hold that step)
   &#x27;MODEL3_HISTORY&#x27; 48 /</pre>
 <h2>Notes</h2><ul><li>With SKIPREST in SCHEDULE the deck&#x27;s SCHEDULE is read from the start, skipping everything before the restart step.</li></ul>
 <h2>See also</h2><p class="rel"><a href="SKIPREST.html">SKIPREST</a><a href="RPTRST.html">RPTRST</a></p>

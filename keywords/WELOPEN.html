@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WELOPEN - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WELOPEN - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WELOPEN<span class="tag">read by Precept</span></h1><div class="sub">Open or shut wells / connections</div>
-<p>Changes the status of a well, or of some of its connections.</p>
+<p>Opens, shuts or stops a well, or some of its connections, from the current date, without restating its controls. With I, J, K given, only that connection changes: for example to shut a watered-out bottom layer.</p>
 <div class="precept"><b>In Precept.</b> Not written by Precept: add it to your Manual SCHEDULE events file (merged into the SCHEDULE at its dates). Precept itself shuts and stops wells with WCONPROD / WCONINJE records.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="d"></td></tr>
@@ -125,7 +125,10 @@
 <tr id="item7"><td class="n">7</td><td class="nm">Last completion</td><td>Last completion number</td><td class="d">all</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WELOPEN
+-- shut P3
   &#x27;P3&#x27;  &#x27;SHUT&#x27; /
+-- shut only the connection of P1 in cell (12, 8, 7)
+  &#x27;P1&#x27;  &#x27;SHUT&#x27;  12  8  7 /
 /</pre>
 <h2>Notes</h2><ul><li>OPM ignores WELOPEN STOP on a producing well (it keeps flowing): Precept stops wells with a WCONPROD / WCONINJE STOP record instead.</li><li>Precept simulator applies WELOPEN to wells and to connections by I J K (blank: all); completion numbers are not used. A well reopened keeps its last controls.</li></ul>
 <h2>See also</h2><p class="rel"><a href="WCONPROD.html">WCONPROD</a><a href="COMPDAT.html">COMPDAT</a></p>

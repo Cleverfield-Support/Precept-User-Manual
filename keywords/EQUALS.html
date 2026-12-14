@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EQUALS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>EQUALS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>EQUALS<span class="tag">read by Precept</span></h1><div class="sub">Set an array over a box</div>
-<p>Sets a grid array (PORO, PERMX, MULTZ, ACTNUM ...) to one value in a box of cells.</p>
+<p>Sets a grid array (PORO, PERMX, MULTZ, ACTNUM ...) to one value in a block of cells, without listing the cells one by one. One record per array and block; the block&#x27;s limits default to the whole grid (or to the current BOX).</p>
 <div class="precept"><b>In Precept.</b> Not written by Precept; read in client decks (Precept&#x27;s own GRID edits rewrite the arrays).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Array</td><td>Name of the array, e.g. PERMX</td><td class="d"></td></tr>
@@ -126,8 +126,11 @@
 <tr id="item8"><td class="n">8</td><td class="nm">K2</td><td>Last K</td><td class="d">NZ</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>EQUALS
-  &#x27;PERMX&#x27; 250  1 40  1 30  3 3 /
-  &#x27;PORO&#x27;  0.21 1 40  1 30  3 3 /
+-- layer 3 of a 40 x 30 grid: 250 mD and 21 % porosity
+  &#x27;PERMX&#x27; 250   1 40  1 30  3 3 /
+  &#x27;PORO&#x27;  0.21  1 40  1 30  3 3 /
+-- the whole grid: no flow between the layers
+  &#x27;MULTZ&#x27; 0 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="MULTIPLY.html">MULTIPLY</a><a href="BOX.html">BOX</a><a href="COPY.html">COPY</a></p>
 <footer>Cleverfield - December 2026</footer>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UDADIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>UDADIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,13 +112,16 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">RUNSPEC section</div><h1>UDADIMS<span class="tag">read by Precept</span></h1><div class="sub">User-defined argument dimensions</div>
-<p>Sizes for UDQ values used as arguments of other keywords (for example a WCONPROD rate set to a UDQ).</p>
+<div class="eyebrow">RUNSPEC section</div><h1>UDADIMS</h1><div class="sub">User-defined argument dimensions</div>
+<p>Sizes for UDQ values used in place of numbers in other keywords (for example a WCONPROD BHP set to a UDQ): how many such uses the run may hold.</p>
+<div class="precept"><b>In Precept.</b> Written with UDQDIMS, when the wells&#x27; BHP limit is a UDQ (Max drawdown / Max dP above Pres).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">NMUDA</td><td>Maximum keyword items that use a UDQ</td><td class="d">0</td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">(not used)</td><td>Ignored</td><td class="d"></td></tr>
 <tr id="item3"><td class="n">3</td><td class="nm">NMUDT</td><td>Total number of UDQ uses in keyword items</td><td class="d">100</td></tr>
 </tbody></table></div>
+<h2>Example</h2><pre>UDADIMS
+  10 1* 10 /</pre>
 <h2>See also</h2><p class="rel"><a href="UDQ.html">UDQ</a><a href="UDQDIMS.html">UDQDIMS</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

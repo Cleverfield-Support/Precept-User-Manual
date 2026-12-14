@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVDG - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>PVDG - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>PVDG</h1><div class="sub">Dry gas PVT</div>
-<p>Gas formation volume factor and viscosity versus pressure, for gas without vaporised oil.</p>
-<div class="precept"><b>In Precept.</b> PROPS - PVT: gas Z-factor and viscosity correlations from the gas gravity.</div>
+<p>The gas formation volume factor (Bg: reservoir volume of the gas per surface volume) and viscosity versus pressure, for a dry gas (no oil vaporised in it). Bg falls quickly as pressure rises: the gas is compressed.</p>
+<div class="precept"><b>In Precept.</b> PROPS - PVT section: computed from the Gas gravity and Reservoir temp (Z-factor and gas viscosity correlations), on the same pressures as PVTO.</div>
 <h2>Layout</h2><p>Rows of  P  Bg  mu  with P increasing; each table ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Pressure</td><td>Gas pressure</td><td class="u">psia</td><td class="u">barsa</td><td class="d"></td></tr>
@@ -122,6 +122,7 @@
 <tr id="item3"><td class="n">3</td><td class="nm">Viscosity</td><td>Gas viscosity</td><td class="u">cP</td><td class="u">cP</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>PVDG
+-- P (psia)  Bg (rb/Mscf)  viscosity (cP)
    400  7.10  0.0130
   1500  1.95  0.0165
   5000  0.68  0.0280 /</pre>

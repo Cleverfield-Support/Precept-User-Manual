@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIMENS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>DIMENS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,14 +113,15 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>DIMENS</h1><div class="sub">Grid dimensions</div>
-<p>The number of cells in each direction of a Cartesian or corner-point grid.</p>
-<div class="precept"><b>In Precept.</b> From the GRID section: the box / crest grid&#x27;s cell counts, or the imported grid&#x27;s.</div>
+<p>The size of the grid in cells: NX cells along X (I), NY along Y (J), NZ layers of cells (K). The total number of cells is NX x NY x NZ, and every grid array (PORO, PERMX, ACTNUM ...) must have exactly that many values. Inactive cells (ACTNUM 0) are counted too.</p>
+<div class="precept"><b>In Precept.</b> Precept writes it from the grid built in the GRID section: NX and NY from the grid method&#x27;s cell counts (Box model, Isoclines map, Depth from colours, Crest from MB) or from the imported grid file; NZ is the sum of the Cells in Z column of the layer table.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">NX</td><td>Number of cells in the X (I) direction</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">NY</td><td>Number of cells in the Y (J) direction</td><td class="d"></td></tr>
 <tr id="item3"><td class="n">3</td><td class="nm">NZ</td><td>Number of cells in the Z (K) direction, the layers</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>DIMENS
+-- 40 cells along X, 30 along Y, 12 layers: 14400 cells
   40 30 12 /</pre>
 <h2>See also</h2><p class="rel"><a href="SPECGRID.html">SPECGRID</a></p>
 <footer>Cleverfield - December 2026</footer>

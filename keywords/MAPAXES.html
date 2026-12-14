@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAPAXES - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>MAPAXES - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>MAPAXES</h1><div class="sub">Map axes</div>
-<p>Places the grid on the map: three points in map coordinates, a point on the Y axis, the origin, a point on the X axis.</p>
-<div class="precept"><b>In Precept.</b> Copied from an imported grid file.</div>
+<p>Places the grid on the map: it gives, in map coordinates (for example UTM), the grid&#x27;s origin and one point on each of its axes, so the grid&#x27;s own X and Y can be turned and shifted onto the map. Three points: one on the Y axis, the origin, one on the X axis.</p>
+<div class="precept"><b>In Precept.</b> Copied from an imported grid file (GRID section, Import grid file).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">X1</td><td>X of a point on the Y axis</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Y1</td><td>Y of that point</td><td class="d"></td></tr>
@@ -124,7 +124,8 @@
 <tr id="item6"><td class="n">6</td><td class="nm">Y3</td><td>Y of that point</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>MAPAXES
-  0 100  0 0  100 0 /</pre>
+-- origin at (452000, 6781000), axes not turned
+  452000 6782000   452000 6781000   453000 6781000 /</pre>
 <h2>See also</h2><p class="rel"><a href="MAPUNITS.html">MAPUNITS</a><a href="GRIDUNIT.html">GRIDUNIT</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

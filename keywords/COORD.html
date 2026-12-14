@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COORD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>COORD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,9 +113,17 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>COORD</h1><div class="sub">Pillar coordinates</div>
-<p>The coordinate lines (pillars) of a corner-point grid: for each of the (NX+1) x (NY+1) pillars, X Y Z of its top point then X Y Z of its bottom point.</p>
-<div class="precept"><b>In Precept.</b> Written for the box and crest grids built in the GRID section, and kept from an imported grid.</div>
-<h2>Layout</h2><p>6 x (NX+1) x (NY+1) values, I fastest then J, ended by /.</p>
+<p>The pillars of a corner-point grid: the lines the cell corners sit on. There is one pillar at each corner of the map grid, so (NX+1) x (NY+1) pillars; each is given by two points, its top (X, Y, Z) and its bottom (X, Y, Z). A vertical pillar has the same X and Y at both ends. ZCORN then says at which depth along its pillar each cell corner lies.</p>
+<div class="precept"><b>In Precept.</b> Written in &lt;deck&gt;_GRID.GRDECL for the Isoclines map, Depth from colours and Crest from MB grids: vertical pillars on the cell size typed in the GRID section. An imported grid keeps the file&#x27;s pillars.</div>
+<h2>Layout</h2><p>6 values per pillar (top X Y Z, bottom X Y Z), (NX+1) x (NY+1) pillars, the first row of pillars (I = 1 ... NX+1) first, then the next rows; ended by /.</p>
+<h2>Example</h2><pre>COORD
+-- a grid of 2 x 1 cells: 3 x 2 = 6 vertical pillars, 500 ft apart
+     0   0 7000      0   0 9000
+   500   0 7000    500   0 9000
+  1000   0 7000   1000   0 9000
+     0 500 7000      0 500 9000
+   500 500 7000    500 500 9000
+  1000 500 7000   1000 500 9000 /</pre>
 <h2>Notes</h2><ul><li>Units: ft (FIELD) or m (METRIC); with GRIDUNIT the map units.</li></ul>
 <h2>See also</h2><p class="rel"><a href="ZCORN.html">ZCORN</a><a href="SPECGRID.html">SPECGRID</a><a href="GRIDUNIT.html">GRIDUNIT</a></p>
 <footer>Cleverfield - December 2026</footer>

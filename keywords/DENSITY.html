@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DENSITY - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>DENSITY - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,14 +113,15 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>DENSITY</h1><div class="sub">Surface densities</div>
-<p>Densities of oil, water and gas at surface (stock-tank) conditions.</p>
-<div class="precept"><b>In Precept.</b> From the API gravity, the salinity and the gas gravity.</div>
+<p>The densities of oil, water and gas at surface (stock-tank) conditions. With Bo, Bw, Bg and Rs they give each phase&#x27;s density in the reservoir, which sets the pressure gradients: the initial pressure versus depth (EQUIL) and the hydrostatic head in the wells.</p>
+<div class="precept"><b>In Precept.</b> PROPS - PVT section: oil from Oil gravity (°API), water from Water salinity, gas from Gas gravity.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Oil</td><td>Oil density</td><td class="u">lb/ft3</td><td class="u">kg/m3</td><td class="d">37.457 lb/ft3 / 600 kg/m3</td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Water</td><td>Water density</td><td class="u">lb/ft3</td><td class="u">kg/m3</td><td class="d">62.366 / 999.014</td></tr>
 <tr id="item3"><td class="n">3</td><td class="nm">Gas</td><td>Gas density</td><td class="u">lb/ft3</td><td class="u">kg/m3</td><td class="d">0.0468 / 1</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>DENSITY
+-- oil (35 °API)  water  gas (lb/ft3)
   52.8 63.4 0.057 /</pre>
 <h2>See also</h2><p class="rel"><a href="PVTO.html">PVTO</a><a href="PVTW.html">PVTW</a></p>
 <footer>Cleverfield - December 2026</footer>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WELSPECS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WELSPECS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WELSPECS</h1><div class="sub">Well specification</div>
-<p>Introduces each well: its group, wellhead cell and the depth its bottom-hole pressure refers to. Must come before any other keyword on the well.</p>
-<div class="precept"><b>In Precept.</b> SCHEDULE &gt; COMPDAT (Generate COMPDAT): group G1, the wellhead cell, item 5 the DH gauge depth (TVDSS) or 1*, item 6 OIL / WATER / GAS. Short deck names map to Precept&#x27;s well names in the file header.</div>
+<p>Introduces each well to the simulator: its name, the group it belongs to, the grid column of its wellhead (I, J) and the depth its bottom-hole pressure is reported at. A well must be in WELSPECS before COMPDAT, WCONPROD or any other keyword can use it. One record per well; the keyword ends with an empty /.</p>
+<div class="precept"><b>In Precept.</b> Written with COMPDAT when you generate the wells (SCHEDULE section, COMPDAT): every well in group G1, its wellhead cell from where it is placed on the map, the BHP depth at its downhole gauge (TVDSS; defaulted with 1* when the well has none), and OIL, WATER or GAS from its type. Deck names are 8 characters at most: the file header lists which deck name is which Precept well.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name, up to 8 characters</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Group</td><td>Group the well belongs to</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -131,6 +131,7 @@
 <tr id="item13"><td class="n">13</td><td class="nm">FIP region</td><td>Region for reservoir-volume rates; 0: the field&#x27;s average pressure</td><td class="u"></td><td class="u"></td><td class="d">0</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WELSPECS
+-- well  group   I   J  BHP depth  phase
   &#x27;P1&#x27;  &#x27;FIELD&#x27;  12  8  8150  &#x27;OIL&#x27; /
   &#x27;I1&#x27;  &#x27;FIELD&#x27;  30 22  8500  &#x27;WATER&#x27; /
 /</pre>

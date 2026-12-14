@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EQLDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>EQLDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>EQLDIMS</h1><div class="sub">Equilibration dimensions</div>
-<p>Sizes for the equilibration (EQUIL) data.</p>
-<div class="precept"><b>In Precept.</b> Defaulted (/) with one region; otherwise NTEQUL = the compartments of the SOLUTION section.</div>
+<p>How many equilibration regions the deck has: one EQUIL record (datum pressure and contacts) per region, and EQLNUM to say which cells belong to which. Two fault blocks with different contacts need 2 here.</p>
+<div class="precept"><b>In Precept.</b> Written by Precept: just / with one region; otherwise item 1 = the number of compartments in the SOLUTION section (the parts of the grid closed by sealing faults, each with its own pressure and contacts).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">NTEQUL</td><td>Number of equilibration regions (EQLNUM)</td><td class="d">1</td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">NDPRVD</td><td>Maximum depth nodes used to compute the initial pressure profile</td><td class="d">100</td></tr>
@@ -123,6 +123,7 @@
 <tr id="item5"><td class="n">5</td><td class="nm">NSTRVD</td><td>Maximum rows in tracer versus depth tables</td><td class="d">20</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>EQLDIMS
+-- two regions, each with its own contacts
   2 /</pre>
 <h2>See also</h2><p class="rel"><a href="EQUIL.html">EQUIL</a><a href="EQLNUM.html">EQLNUM</a></p>
 <footer>Cleverfield - December 2026</footer>

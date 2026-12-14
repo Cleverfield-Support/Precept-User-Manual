@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VFPINJ - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>VFPINJ - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>VFPINJ</h1><div class="sub">Injection lift curves (VFP table)</div>
-<p>Bottom-hole pressure as a function of injection rate and tubing-head pressure, for an injector on THP control.</p>
-<div class="precept"><b>In Precept.</b> From the injector VLPs: WAT or GAS.</div>
+<p>The lift curves of an injector&#x27;s tubing: the bottom-hole pressure reached when injecting a rate at a given tubing-head pressure. Used for an injector on THP control.</p>
+<div class="precept"><b>In Precept.</b> From the injectors&#x27; VLPs (Set Well Geometry &gt; VLP): WAT for a water injector, GAS for a gas injector.</div>
 <h2>Layout</h2><p>Record 1: the 6 items above. Record 2: flow values. Record 3: THP values. Then one record per THP: its index, then one BHP per flow value.</p>
 <h2>Items</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Table</td><td>Table number</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -124,6 +124,13 @@
 <tr id="item5"><td class="n">5</td><td class="nm">Units</td><td>FIELD or METRIC</td><td class="u"></td><td class="u"></td><td class="d">the deck&#x27;s</td></tr>
 <tr id="item6"><td class="n">6</td><td class="nm">Tabulated</td><td>BHP</td><td class="u"></td><td class="u"></td><td class="d">BHP</td></tr>
 </tbody></table></div>
+<h2>Example</h2><pre>VFPINJ
+-- table 2, BHP at 8500 ft, water, in field units
+  2  8500  &#x27;WAT&#x27;  &#x27;THP&#x27;  &#x27;FIELD&#x27;  &#x27;BHP&#x27; /
+  1000 5000 10000 /
+  500 1500 /
+  1  3950 3880 3700 /
+  2  4950 4880 4700 /</pre>
 <h2>See also</h2><p class="rel"><a href="VFPPROD.html">VFPPROD</a><a href="VFPIDIMS.html">VFPIDIMS</a><a href="WCONINJE.html">WCONINJE</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

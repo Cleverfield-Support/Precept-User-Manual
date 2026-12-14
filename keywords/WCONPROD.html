@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WCONPROD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WCONPROD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WCONPROD</h1><div class="sub">Production well control</div>
-<p>Sets a producer&#x27;s control mode and its targets / limits for the prediction. The well runs on the control mode&#x27;s target while all the other limits are honoured; a limit reached becomes the control.</p>
-<div class="precept"><b>In Precept.</b> Forecast SCHEDULE (Well control, Shutdowns, Time-varying constraints, Conversions), the Simulation module&#x27;s prediction controls, history periods on THP control, and coupled runs. The BHP item can be the UDQ WUBHPDD (max drawdown).</div>
+<p>Sets how a producer is run in the prediction: its status, the quantity it is controlled on (its control mode) and its targets and limits. The well produces at the target of its control mode as long as every other limit holds; when another limit is reached (the BHP falls to its minimum, for example), the well switches to that limit. A new WCONPROD record for the same well later in the SCHEDULE replaces the previous one from its date.</p>
+<div class="precept"><b>In Precept.</b> Written in the Forecast SCHEDULE (SCHEDULE section): each well&#x27;s control at the forecast start from Well control, then a new record at each change from Planned shutdowns, Time-varying well control and constraints and Well conversions. Also written by the history periods on THP control and by coupled runs (each step&#x27;s THP from the network). When the well has a Max drawdown, the BHP item is the UDQ WUBHPDD.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Status</td><td>OPEN, STOP, SHUT or AUTO</td><td class="u"></td><td class="u"></td><td class="d">OPEN</td></tr>
@@ -130,7 +130,9 @@
 <tr id="item12"><td class="n">12</td><td class="nm">Lift</td><td>Artificial lift quantity (the ALQ value of the VFP table)</td><td class="u"></td><td class="u"></td><td class="d">0</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WCONPROD
+-- P1: 3000 stb/day of oil while its BHP stays above 1500 psia
   &#x27;P1&#x27;  &#x27;OPEN&#x27;  &#x27;ORAT&#x27;  3000  4*  1500 /
+-- P2: on THP 250 psia through VFP table 1, BHP at least 1200 psia
   &#x27;P2&#x27;  &#x27;OPEN&#x27;  &#x27;THP&#x27;   5*  1200  250  1 /
 /</pre>
 <h2>Notes</h2><ul><li>Pressures in the deck are absolute (psia / barsa); Precept shows and stores gauge pressures and adds 1 atm when it writes them.</li></ul>

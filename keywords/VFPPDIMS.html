@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VFPPDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>VFPPDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>VFPPDIMS</h1><div class="sub">Production VFP table dimensions</div>
-<p>Sizes of the production lift curves (VFPPROD).</p>
-<div class="precept"><b>In Precept.</b> Always written, sized from the VLP files (at least 20 values per axis and 20 tables).</div>
+<p>The largest sizes of the producers&#x27; lift curves (VFPPROD): how many rates, THPs, water fractions, gas fractions and lift values a table can have, and how many tables. OPM Flow does not need it, ECLIPSE does.</p>
+<div class="precept"><b>In Precept.</b> Always written: each size is read from the VLP files the deck INCLUDEs (the wells&#x27; VLPs, Set Well Geometry &gt; VLP), at least 20 per axis and 20 tables.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">MXMFLO</td><td>Maximum flow-rate values per table</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">MXMTHP</td><td>Maximum THP values</td><td class="d"></td></tr>
@@ -124,6 +124,7 @@
 <tr id="item6"><td class="n">6</td><td class="nm">NMMVFT</td><td>Maximum number of VFPPROD tables</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>VFPPDIMS
+-- 20 rates, 10 THPs, 10 water cuts, 10 GORs, 1 lift value, 5 tables
   20 10 10 10 1 5 /</pre>
 <h2>See also</h2><p class="rel"><a href="VFPPROD.html">VFPPROD</a></p>
 <footer>Cleverfield - December 2026</footer>

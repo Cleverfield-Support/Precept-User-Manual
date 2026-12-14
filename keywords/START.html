@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>START - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>START - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>START</h1><div class="sub">Start date of the run</div>
-<p>The date at time zero: the initial state is reported at this date and the first DATES must be after it.</p>
-<div class="precept"><b>In Precept.</b> The model&#x27;s start date (conceptual model) or the first allocation date / scenario start (scenario decks).</div>
+<p>The calendar date of time zero. The initial state (pressures and fluids in place from EQUIL) is at this date; the SCHEDULE then moves forward from it with DATES (each later than the one before) or TSTEP. The summary file counts its days from START.</p>
+<div class="precept"><b>In Precept.</b> A model of the Simulation module: the start date typed in the RUNSPEC section. A deck built for a Forecast scenario: the first day of the production allocation history (so the history SCHEDULE can run from it), or the scenario&#x27;s start date when there is no history.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Day</td><td>Day of the month, 1 to 31</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Month</td><td>JAN FEB MAR APR MAY JUN JUL (or JLY) AUG SEP OCT NOV DEC</td><td class="d"></td></tr>

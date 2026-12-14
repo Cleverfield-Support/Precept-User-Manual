@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GRIDUNIT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>GRIDUNIT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,14 +113,16 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>GRIDUNIT</h1><div class="sub">Grid units</div>
-<p>The units of the grid coordinates, when they differ from the deck&#x27;s units.</p>
-<div class="precept"><b>In Precept.</b> Copied from an imported grid file, or written for a grid converted to the other unit system.</div>
+<p>The units of the grid&#x27;s coordinates (COORD, ZCORN), when they are not the deck&#x27;s own units, and whether they are map coordinates (placed with MAPAXES) or counted from the grid&#x27;s own origin. Usually written by the geomodelling software that exported the grid.</p>
+<div class="precept"><b>In Precept.</b> Copied from an imported grid file (GRID section, Import grid file) when Precept writes its own grid from it; never written otherwise.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Units</td><td>FEET, METRES (or CM)</td><td class="d">METRES</td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">MAP</td><td>MAP: the coordinates are relative to the map origin given by MAPAXES; blank: relative to the grid origin</td><td class="d">(blank)</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>GRIDUNIT
-  &#x27;METRES&#x27; &#x27; &#x27; /</pre>
+-- the coordinates are in metres, in map coordinates
+  &#x27;METRES&#x27; &#x27;MAP&#x27; /</pre>
+<h2>See also</h2><p class="rel"><a href="MAPAXES.html">MAPAXES</a><a href="MAPUNITS.html">MAPUNITS</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>
 <script src="nav.js"></script>

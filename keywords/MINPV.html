@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MINPV - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>MINPV - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,12 +113,15 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>MINPV<span class="tag">read by Precept</span></h1><div class="sub">Minimum pore volume</div>
-<p>Cells with a pore volume below this value are made inactive.</p>
+<p>Makes inactive every cell whose pore volume is below this value. Very small cells (thin slivers of a corner-point grid, cells of almost no porosity) hold little fluid but force the simulator to take tiny time steps; removing them speeds the run up.</p>
+<div class="precept"><b>In Precept.</b> Not written by Precept; read in client decks.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Pore volume</td><td>Threshold</td><td class="u">rb</td><td class="u">rm3</td><td class="d">1e-6</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>MINPV
+-- cells holding less than 500 reservoir barrels of pore volume are inactive
   500 /</pre>
+<h2>See also</h2><p class="rel"><a href="ACTNUM.html">ACTNUM</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>
 <script src="nav.js"></script>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MULTFLT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>MULTFLT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,15 +113,16 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>MULTFLT</h1><div class="sub">Fault transmissibility multipliers</div>
-<p>Multiplies the transmissibility across a named fault: 0 seals it, 1 leaves it open.</p>
-<div class="precept"><b>In Precept.</b> The fault&#x27;s transmissibility in the faults table.</div>
+<p>Sets how much flow crosses a fault named in FAULTS: the transmissibility of each of its faces is multiplied by this number. 0 seals the fault, 0.1 leaves it leaky (a tenth of the flow), 1 has no effect.</p>
+<div class="precept"><b>In Precept.</b> The Trans. mult. column of the fault table (GRID section). A sealing fault (0) also splits the grid into compartments, each with its own pressure and contacts in the SOLUTION section.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Name</td><td>Fault name from FAULTS (wildcard * allowed at the end)</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Multiplier</td><td>Transmissibility multiplier</td><td class="d">1</td></tr>
 <tr id="item3"><td class="n">3</td><td class="nm">Diffusivity multiplier</td><td>Multiplier on diffusivity</td><td class="d">1</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>MULTFLT
-  &#x27;F1&#x27; 0.01 /
+  &#x27;F1&#x27; 0 /
+  &#x27;F2&#x27; 0.1 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="FAULTS.html">FAULTS</a></p>
 <footer>Cleverfield - December 2026</footer>

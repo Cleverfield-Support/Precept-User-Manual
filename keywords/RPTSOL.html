@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RPTSOL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>RPTSOL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SOLUTION section</div><h1>RPTSOL</h1><div class="sub">Initial-state report</div>
-<p>What the run report prints about the initial state (mnemonics such as FIP=2, FIPRESV, RESTART=2).</p>
-<div class="precept"><b>In Precept.</b> &#x27;FIP=1&#x27;.</div>
+<p>What the run report (&lt;deck&gt;.PRT) prints about the initial state, as a list of mnemonics: FIP=1 the fluids in place of the field, FIP=2 also per FIPNUM region, FIPRESV the reservoir volumes, RESTART=2 a restart of the initial state.</p>
+<div class="precept"><b>In Precept.</b> Always &#x27;FIP=1&#x27;: the STOIIP, OGIP and water in place at time 0, which Precept reads back from the .PRT.</div>
 <h2>Layout</h2><p>A list of mnemonics, ended by /.</p>
 <h2>Example</h2><pre>RPTSOL
   &#x27;FIP=1&#x27; /</pre>

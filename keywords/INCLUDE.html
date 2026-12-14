@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INCLUDE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>INCLUDE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,12 +113,13 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">Any section</div><h1>INCLUDE</h1><div class="sub">Include a file</div>
-<p>Reads another file at this point of the deck, as if its text were here.</p>
+<p>Reads another file at this point of the deck, as if its text were written here. Big or generated parts of a deck (the grid, the wells, the history) are kept in their own files this way, and the deck stays short.</p>
 <div class="precept"><b>In Precept.</b> Precept writes each part it generates (wells, history, prediction, constraints, VFPs) to an include file next to the deck, named relative to the deck&#x27;s folder.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">File</td><td>File name, in quotes; a path relative to the deck&#x27;s folder (or a full path)</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>INCLUDE
+-- a file in the INCLUDE folder beside the deck
   &#x27;INCLUDE/MODEL3_SCHEDULE.SCH&#x27; /</pre>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SOF3 - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>SOF3 - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>SOF3<span class="tag">read by Precept</span></h1><div class="sub">Oil saturation functions (three phases)</div>
-<p>Oil relative permeability versus oil saturation, in oil-water and in oil-gas-connate water systems.</p>
+<p>The oil&#x27;s relative permeability versus the oil saturation So, used with SWFN and SGFN: krow when the oil flows with water, krog when it flows with gas and connate water. The simulator combines the two when the three phases are present.</p>
 <div class="precept"><b>In Precept.</b> As SWFN.</div>
 <h2>Layout</h2><p>Rows of  So krow krog; each table ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
@@ -121,6 +121,12 @@
 <tr id="item2"><td class="n">2</td><td class="nm">krow</td><td>Oil relative permeability with water</td><td class="d"></td></tr>
 <tr id="item3"><td class="n">3</td><td class="nm">krog</td><td>Oil relative permeability with gas and connate water</td><td class="d"></td></tr>
 </tbody></table></div>
+<h2>Example</h2><pre>SOF3
+-- So    krow  krog
+  0.00  0.00  0.00
+  0.20  0.00  0.00
+  0.50  0.30  0.05
+  0.80  1.00  1.00 /</pre>
 <h2>See also</h2><p class="rel"><a href="SWFN.html">SWFN</a><a href="SGFN.html">SGFN</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WELTARG - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WELTARG - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WELTARG<span class="tag">read by Precept</span></h1><div class="sub">Change a well target</div>
-<p>Changes one target or limit of a well without restating its whole WCONPROD / WCONINJE record.</p>
+<p>Changes one target or limit of a well from the current date, without restating its whole WCONPROD / WCONINJE record: the other items stay as they were.</p>
 <div class="precept"><b>In Precept.</b> Not written by Precept: add it to your Manual SCHEDULE events file (merged into the SCHEDULE at its dates). Precept&#x27;s Time-varying constraints restate the whole WCONPROD / WCONINJE record instead.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="d"></td></tr>
@@ -121,7 +121,9 @@
 <tr id="item3"><td class="n">3</td><td class="nm">Value</td><td>The new value, in that quantity&#x27;s units</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WELTARG
-  &#x27;P1&#x27;  &#x27;BHP&#x27;  1200 /
+-- lower P1&#x27;s minimum BHP to 1200 psia and cut its oil target to 2000 stb/day
+  &#x27;P1&#x27;  &#x27;BHP&#x27;   1200 /
+  &#x27;P1&#x27;  &#x27;ORAT&#x27;  2000 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="WCONPROD.html">WCONPROD</a><a href="WCONINJE.html">WCONINJE</a></p>
 <footer>Cleverfield - December 2026</footer>

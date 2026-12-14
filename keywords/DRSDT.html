@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DRSDT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>DRSDT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>DRSDT</h1><div class="sub">Maximum rate of gas re-solution</div>
-<p>Limits how fast free gas can dissolve back into the oil. 0: no re-solution (the GOR of an oil cell can only fall).</p>
-<div class="precept"><b>In Precept.</b> Always DRSDT 0 at the top of the SCHEDULE.</div>
+<p>Limits how fast free gas can dissolve back into the oil when the pressure rises. 0: none at all, the oil of a cell never takes gas back, so its Rs can only stay or fall. Without DRSDT, gas injected into undersaturated oil dissolves at once.</p>
+<div class="precept"><b>In Precept.</b> Always DRSDT 0 at the top of the SCHEDULE: injected gas stays free and does not dissolve into the oil, which keeps the oil within its PVT table.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Max rate</td><td>Maximum rate of increase of Rs</td><td class="u">Mscf/stb/day</td><td class="u">sm3/sm3/day</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Option</td><td>ALL: every cell; FREE: only cells with free gas</td><td class="u"></td><td class="u"></td><td class="d">ALL</td></tr>

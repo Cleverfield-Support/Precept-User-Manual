@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GCONPROD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>GCONPROD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>GCONPROD</h1><div class="sub">Group production control</div>
-<p>Production targets and limits for a group (FIELD). Wells under it share the target by guide rates.</p>
-<div class="precept"><b>In Precept.</b> &lt;deck&gt;_CONSTRAINTS.INC, from &#x27;Field production limits&#x27;: the control is the first limit set of ORAT, LRAT, WRAT, GRAT; action RATE; unset limits 1*.</div>
+<p>Production targets and limits for a group of wells (FIELD for the whole field), such as the processing capacity of a platform. With a control mode, the group produces that target and shares it among its wells by guide rates (by default each well&#x27;s potential); the other rates are limits: when one is exceeded, the action (item 7) is applied, RATE cutting the wells back.</p>
+<div class="precept"><b>In Precept.</b> Written in &lt;deck&gt;_CONSTRAINTS.INC from Field production limits (SCHEDULE section, Forecast SCHEDULE): the control mode is the first limit you set of oil, liquid, water, gas; the others are limits; action RATE; limits left blank are written 1*.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Group</td><td>Group name (FIELD for the field)</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Control</td><td>NONE, ORAT, WRAT, GRAT, LRAT, RESV, PRBL or FLD</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -132,6 +132,7 @@
 <tr id="item14"><td class="n">14</td><td class="nm">Reservoir rate</td><td>Reservoir volume rate target</td><td class="u">rb/day</td><td class="u">rm3/day</td><td class="d">no limit</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>GCONPROD
+-- field: 20000 stb/day of oil, at most 15000 stb/day of water and 40000 Mscf/day of gas, rates cut back when a limit is hit
   &#x27;FIELD&#x27;  &#x27;ORAT&#x27;  20000  15000  40000  1*  &#x27;RATE&#x27; /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="GCONINJE.html">GCONINJE</a><a href="WCONPROD.html">WCONPROD</a></p>

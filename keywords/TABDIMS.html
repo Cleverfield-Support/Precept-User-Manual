@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TABDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>TABDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>TABDIMS</h1><div class="sub">Table dimensions</div>
-<p>Sizes of the saturation and PVT tables, so the simulator can reserve memory.</p>
-<div class="precept"><b>In Precept.</b> Defaulted (/) with one rock type and one PVT set; otherwise NTSFUN = the rock types, NTPVT = the PVT sets.</div>
+<p>Tells the simulator how many saturation tables (rock types) and PVT tables the deck has, and their largest number of rows, so it can reserve the memory. A deck with two rock types needs NTSFUN = 2 here, two SWOF / SGOF tables in PROPS, and SATNUM to say which cells use which.</p>
+<div class="precept"><b>In Precept.</b> Written by Precept: just / (all defaults) when PROPS has one rock type (SCAL) and one PVT set; otherwise item 1 = the number of rock types in PROPS - SCAL and item 2 = the number of PVT sets in PROPS - PVT.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">NTSFUN</td><td>Number of saturation table sets (SATNUM regions)</td><td class="d">1</td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">NTPVT</td><td>Number of PVT table sets (PVTNUM regions)</td><td class="d">1</td></tr>
@@ -126,7 +126,11 @@
 <tr id="item8"><td class="n">8</td><td class="nm">NTENDP</td><td>Maximum depth nodes in end-point versus depth tables</td><td class="d">1</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>TABDIMS
-  1 1 40 50 /</pre>
+-- 2 rock types, 1 PVT table, up to 40 rows in a saturation table, 50 in a PVT table
+  2 1 40 50 /
+-- all defaults (1 rock type, 1 PVT table)
+TABDIMS
+/</pre>
 <h2>See also</h2><p class="rel"><a href="SATNUM.html">SATNUM</a><a href="PVTNUM.html">PVTNUM</a><a href="FIPNUM.html">FIPNUM</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WECON - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WECON - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WECON<span class="tag">read by Precept</span></h1><div class="sub">Well economic limits</div>
-<p>Minimum rates and maximum ratios: when one is broken the workover action is applied.</p>
+<p>A well&#x27;s economic limits: minimum oil and gas rates, maximum water cut, GOR and water-gas ratio. After each time step the simulator checks them; when one is broken it applies the workover (item 7): shut the well, or close its worst connection.</p>
 <div class="precept"><b>In Precept.</b> Not written by Precept: add it to your Manual SCHEDULE events file (merged into the SCHEDULE at its dates).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -128,6 +128,7 @@
 <tr id="item10"><td class="n">10</td><td class="nm">Quantity</td><td>RATE or POTN: the rate limits tested on rates or potentials</td><td class="u"></td><td class="u"></td><td class="d">RATE</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WECON
+-- every producer: shut when its oil rate falls below 50 stb/day or its water cut passes 95 %
   &#x27;P*&#x27;  50  1*  0.95  1*  1*  &#x27;WELL&#x27; /
 /</pre>
 <h2>Notes</h2><ul><li>Checked after each time step on the well&#x27;s rates. A rate under its minimum shuts the well (or stops it when WELSPECS item 8 says STOP). A ratio over its maximum applies the workover: NONE nothing, WELL the well shut, CON its worst connection closed, +CON that one and all below it; the well shuts when its last connection closes.</li><li>Precept simulator reads items 1-8 and the minimum liquid rate (item 14); End run YES stops the run after the step. OPM Flow does not support +CON nor End run.</li></ul>

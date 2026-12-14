@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SATNUM - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>SATNUM - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">REGIONS section</div><h1>SATNUM</h1><div class="sub">Saturation table set (rock type) per cell</div>
-<p>The saturation table set (rock type) number of each cell, from 1 to the number declared in RUNSPEC.</p>
-<div class="precept"><b>In Precept.</b> From the rock types of PROPS - SCAL.</div>
+<p>The saturation table set (rock type) number of each cell, from 1 to the number declared in RUNSPEC (TABDIMS, EQLDIMS). A cell with SATNUM 2 reads the second table of SWOF and SGOF: a sand and a shaly sand can have different relative permeabilities.</p>
+<div class="precept"><b>In Precept.</b> Written when PROPS - SCAL has more than one rock type: each layer&#x27;s number comes from the Rock type of each layer table (PROPS - SCAL).</div>
 <h2>Layout</h2><p>One whole number per cell: NX x NY x NZ values in the order shown below, ended by /.</p>
 <h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
           I=1  I=2  I=3               I=1  I=2  I=3

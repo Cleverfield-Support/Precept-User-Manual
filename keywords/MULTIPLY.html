@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MULTIPLY - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>MULTIPLY - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>MULTIPLY</h1><div class="sub">Multiply an array over a box</div>
-<p>Multiplies a grid array by a factor in a box of cells.</p>
-<div class="precept"><b>In Precept.</b> Client decks in probabilistic runs: &#x27;PROP&#x27; factor with the whole grid, at the end of GRID.</div>
+<p>Multiplies a grid array already given (PORO, PERMX ...) by a factor, in a block of cells or in the whole grid. Useful to test a sensitivity without rewriting the array.</p>
+<div class="precept"><b>In Precept.</b> Written in the probabilistic runs of an existing model: each run&#x27;s deck gets a MULTIPLY block at the end of its GRID section, with that run&#x27;s sampled factors on PERMX, PERMY, PERMZ, NTG or PORO for the whole grid.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Array</td><td>Name of the array</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Factor</td><td>Multiplier</td><td class="d"></td></tr>
@@ -126,7 +126,10 @@
 <tr id="item8"><td class="n">8</td><td class="nm">K2</td><td>Last K</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>MULTIPLY
-  &#x27;PERMX&#x27; 1.5  1 40 1 30 1 12 /
+-- 50 % more permeability in the whole grid of 40 x 30 x 12
+  &#x27;PERMX&#x27; 1.5  1 40  1 30  1 12 /
+-- the top two layers&#x27; porosity cut by 10 %
+  &#x27;PORO&#x27;  0.9  1 40  1 30  1 2 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="EQUALS.html">EQUALS</a><a href="BOX.html">BOX</a></p>
 <footer>Cleverfield - December 2026</footer>

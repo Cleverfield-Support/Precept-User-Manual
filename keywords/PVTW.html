@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVTW - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>PVTW - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>PVTW</h1><div class="sub">Water PVT</div>
-<p>Water properties at a reference pressure; Bw and viscosity vary with pressure through the compressibility and viscosibility.</p>
-<div class="precept"><b>In Precept.</b> PROPS - PVT: salinity and temperature correlations; Cw takes the &#x27;Water compressibility x&#x27; tuning.</div>
+<p>The water&#x27;s formation volume factor (Bw), compressibility and viscosity, given at one reference pressure. The simulator works out Bw at other pressures from the compressibility (the water shrinks as pressure rises), and the viscosity from the viscosibility.</p>
+<div class="precept"><b>In Precept.</b> PROPS - PVT section: from Water salinity (ppm) and Reservoir temp, at the initial reservoir pressure; the Water compressibility x tuning factor scales Cw.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Pref</td><td>Reference pressure</td><td class="u">psia</td><td class="u">barsa</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Bw</td><td>Water formation volume factor at Pref</td><td class="u">rb/stb</td><td class="u">rm3/sm3</td><td class="d"></td></tr>
@@ -123,6 +123,7 @@
 <tr id="item5"><td class="n">5</td><td class="nm">Viscosibility</td><td>Pressure derivative of viscosity divided by viscosity</td><td class="u">1/psi</td><td class="u">1/bar</td><td class="d">0</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>PVTW
+-- Pref (psia)  Bw (rb/stb)  Cw (1/psi)  viscosity (cP)  viscosibility
   3000 1.012 3.0E-06 0.45 0 /</pre>
 <h2>See also</h2><p class="rel"><a href="PVTO.html">PVTO</a><a href="DENSITY.html">DENSITY</a></p>
 <footer>Cleverfield - December 2026</footer>

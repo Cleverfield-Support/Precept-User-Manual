@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNIFOUT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>UNIFOUT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>UNIFOUT</h1><div class="sub">Unified output files</div>
-<p>Results are written to unified files (.UNSMRY, .UNRST). No data.</p>
-<div class="precept"><b>In Precept.</b> Always written: Precept reads the unified summary and restart files.</div>
+<p>Results are written to one file per kind for the whole run: &lt;name&gt;.UNSMRY (the summary vectors) and &lt;name&gt;.UNRST (the restarts: pressures and saturations of every cell), instead of one file per report step. No data.</p>
+<div class="precept"><b>In Precept.</b> Always written: Precept&#x27;s plots, the 3D view and a forecast restart read the unified files.</div>
 <h2>Data</h2><p>None: the keyword alone on its line, no slash.</p>
 <h2>Example</h2><pre>UNIFOUT</pre>
 <h2>See also</h2><p class="rel"><a href="UNIFIN.html">UNIFIN</a></p>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WCONINJH - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WCONINJH - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WCONINJH</h1><div class="sub">Observed injection (history matching)</div>
-<p>Gives an injector&#x27;s observed injection rate and pressures for a history period.</p>
-<div class="precept"><b>In Precept.</b> History SCHEDULE window (injectors).</div>
+<p>Gives an injector&#x27;s observed injection rate and pressures for a history period. The well injects the observed rate (or is held at the observed BHP with control BHP); the values are saved as WWIRH, WGIRH, WBHPH ... for comparison.</p>
+<div class="precept"><b>In Precept.</b> History SCHEDULE window (SCHEDULE section), for the injectors: the injection allocation of each date.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Type</td><td>WATER, GAS or OIL</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -128,6 +128,7 @@
 <tr id="item10"><td class="n">10</td><td class="nm">Control</td><td>RATE or BHP</td><td class="u"></td><td class="u"></td><td class="d">RATE</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WCONINJH
+-- I1 injected 7600 stb/day of water, observed BHP 4100 psia
   &#x27;I1&#x27;  &#x27;WATER&#x27;  &#x27;OPEN&#x27;  7600  4100 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="WCONHIST.html">WCONHIST</a><a href="WCONINJE.html">WCONINJE</a></p>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GCONINJE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>GCONINJE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>GCONINJE</h1><div class="sub">Group injection control</div>
-<p>Injection targets for a group: a surface or reservoir rate, a reinjection fraction of the produced gas (REIN) or a voidage replacement (VREP).</p>
-<div class="precept"><b>In Precept.</b> &lt;deck&gt;_CONSTRAINTS.INC, from &#x27;Reinject the produced gas&#x27; (shown with a gas injector): &#x27;FIELD&#x27; &#x27;GAS&#x27; &#x27;REIN&#x27; 1* 1* fraction; the gas injectors on GRUP.</div>
+<p>Injection targets for a group of wells: a surface rate, a reservoir rate, a fraction of the gas (or water) the group produces, reinjected (REIN), or a voidage replacement (VREP: injecting the reservoir volume the production takes out, to hold the pressure). The group&#x27;s injectors on GRUP control share the target.</p>
+<div class="precept"><b>In Precept.</b> Written in &lt;deck&gt;_CONSTRAINTS.INC from Reinject the produced gas (SCHEDULE section, Forecast SCHEDULE, shown when the model has a gas injector): &#x27;FIELD&#x27; &#x27;GAS&#x27; &#x27;REIN&#x27; with the fraction you type; the gas injectors are then on GRUP.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Group</td><td>Group name</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Phase</td><td>WATER, GAS or OIL</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -130,7 +130,10 @@
 <tr id="item12"><td class="n">12</td><td class="nm">VREP group</td><td>Group whose voidage is replaced</td><td class="u"></td><td class="u"></td><td class="d">this group</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>GCONINJE
+-- reinject 85 % of the field&#x27;s produced gas
   &#x27;FIELD&#x27;  &#x27;GAS&#x27;  &#x27;REIN&#x27;  2*  0.85 /
+-- or: water injection replacing the voidage one for one
+  &#x27;FIELD&#x27;  &#x27;WATER&#x27;  &#x27;VREP&#x27;  3*  1.0 /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="GCONPROD.html">GCONPROD</a><a href="WCONINJE.html">WCONINJE</a></p>
 <footer>Cleverfield - December 2026</footer>

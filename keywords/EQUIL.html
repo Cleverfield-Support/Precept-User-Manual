@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EQUIL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>EQUIL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SOLUTION section</div><h1>EQUIL</h1><div class="sub">Equilibration data</div>
-<p>Initial pressures and contacts, one record per equilibration region: the simulator builds hydrostatic initial pressures and saturations from them.</p>
-<div class="precept"><b>In Precept.</b> From the SOLUTION section: datum, initial pressure and contacts, one record per compartment.</div>
+<p>The initial state of the reservoir: a pressure at a datum depth, and the depths of the gas-oil and oil-water contacts. From them the simulator computes the pressure of every cell (going up and down from the datum with each phase&#x27;s density) and its fluids: gas above the GOC, oil between the contacts, water below the OWC. One record per equilibration region (EQLNUM). A contact placed above the top of the reservoir (GOC) or below its base (OWC) means that phase has no zone.</p>
+<div class="precept"><b>In Precept.</b> SOLUTION section: Datum depth (TVDSS), Initial pressure at datum, Gas-oil contact GOC and Oil-water contact OWC; with several compartments, one row each in the compartment table, one EQUIL record each. Item 7 is 1: the bubble point comes from PBVD. Pressures are typed in gauge and written in absolute (+ 1 atm).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Datum depth</td><td>Depth of the datum</td><td class="u">ft</td><td class="u">m</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Pressure at datum</td><td>Pressure at the datum depth</td><td class="u">psia</td><td class="u">barsa</td><td class="d"></td></tr>
@@ -128,6 +128,7 @@
 </tbody></table></div>
 <h2>Example</h2><pre>EQUIL
 -- datum   P      OWC    Pc  GOC    Pc  PBVD RVVD N
+-- 3600 psia at 8200 ft, gas cap down to 7900 ft, oil down to 8600 ft
    8200  3600   8600   0   7900   0   1    0    0 /</pre>
 <h2>See also</h2><p class="rel"><a href="PBVD.html">PBVD</a><a href="EQLNUM.html">EQLNUM</a><a href="EQLDIMS.html">EQLDIMS</a></p>
 <footer>Cleverfield - December 2026</footer>

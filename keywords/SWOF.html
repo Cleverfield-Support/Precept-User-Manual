@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SWOF - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>SWOF - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>SWOF</h1><div class="sub">Water-oil saturation functions</div>
-<p>Relative permeabilities and capillary pressure of the water-oil system versus water saturation.</p>
-<div class="precept"><b>In Precept.</b> PROPS - SCAL: Corey curves from the end points and exponents, Pcow 0, one table per rock type. When SWOF and SGOF do not fit, a red warning shows under the gas / oil chart: click it to fit the SGOF to the SWOF. Pasting a SWOF that does not fit the SGOF offers the same.</div>
+<p>How easily water and oil flow when both are in the rock, versus the water saturation Sw. Relative permeability is the fraction of the rock&#x27;s permeability a phase gets: 1 = it flows as if alone, 0 = it does not flow. The first row is the connate water (Swl, water that never moves, krw 0); the last rows reach the residual oil (oil that stays behind, krow 0). The capillary pressure Pcow sets the water-oil transition zone above the contact.</p>
+<div class="precept"><b>In Precept.</b> PROPS - SCAL section, Water / oil (SWOF) table: the points you type, paste from Excel or drag on the chart (Sw, Krw, Kro), one table per rock type (Rock type list); Pcow is written 0. Each layer&#x27;s rock type is set in the Rock type of each layer table. When SWOF and SGOF do not fit, a red warning shows under the gas / oil chart: click it to fit the SGOF to the SWOF. Pasting a SWOF that does not fit the SGOF offers the same.</div>
 <h2>Layout</h2><p>Rows of  Sw krw krow Pcow; one table per rock type, each ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Sw</td><td>Water saturation, increasing from the connate value</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -123,9 +123,12 @@
 <tr id="item4"><td class="n">4</td><td class="nm">Pcow</td><td>Oil-water capillary pressure Po - Pw</td><td class="u">psi</td><td class="u">bar</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>SWOF
-  0.20 0.00 1.00 0
-  0.50 0.08 0.30 0
-  0.80 0.40 0.00 0 /</pre>
+-- Sw    krw   krow  Pcow
+-- connate water 0.20, residual oil 0.20 (so krow = 0 at Sw = 0.80)
+  0.20  0.00  1.00  0
+  0.50  0.08  0.30  0
+  0.80  0.40  0.00  0
+  1.00  1.00  0.00  0 /</pre>
 <h2>Notes</h2><ul><li>SWOF and SGOF must fit together: the gas can fill at most 1 - Swl (Swl = the first Sw of SWOF), so SGOF ends at Sg = 1 - Swl with krog = 0 there, and krog at Sg = 0 equals krow at Swl. OPM Flow and Precept simulator stop on a deck where they do not.</li></ul>
 <h2>See also</h2><p class="rel"><a href="SGOF.html">SGOF</a><a href="SWFN.html">SWFN</a><a href="SOF3.html">SOF3</a><a href="SATNUM.html">SATNUM</a></p>
 <footer>Cleverfield - December 2026</footer>

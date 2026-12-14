@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VFPPROD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>VFPPROD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>VFPPROD</h1><div class="sub">Production lift curves (VFP table)</div>
-<p>Bottom-hole pressure as a function of flow rate, tubing-head pressure, water fraction, gas fraction and artificial lift, for a producer on THP control (or to report its THP).</p>
+<p>The lift curves of a producer&#x27;s tubing: the bottom-hole pressure needed to deliver a rate at a given tubing-head pressure, water cut, GOR and gas lift. The simulator uses it for a well on THP control (to find the BHP, hence the rate, that matches the THP) and to report a well&#x27;s THP.</p>
 <div class="precept"><b>In Precept.</b> From the well VLPs (Set Well Geometry &gt; VLP, Prosper exports or Precept&#x27;s own): datum = deepest completion, LIQ (oil wells) or GAS, WCT / WGR, GOR / OGR, ALQ GRAT (gas lift). The table number is picked per well in the History SCHEDULE window.</div>
 <h2>Layout</h2><p>Record 1: the 9 items above. Record 2: flow values. Record 3: THP values. Record 4: WFR values. Record 5: GFR values. Record 6: ALQ values. Then one record per THP / WFR / GFR / ALQ combination: its four indices, then one BHP per flow value. Each record ends with /.</p>
 <h2>Items</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ROCK - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>ROCK - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,13 +113,14 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>ROCK</h1><div class="sub">Rock compressibility</div>
-<p>Pore volume changes with pressure: PV = PVref x (1 + Cr (P - Pref) + ...).</p>
-<div class="precept"><b>In Precept.</b> Crest-from-MB grids only: Pi and the formation compressibility of the material balance.</div>
+<p>The rock&#x27;s compressibility: the pore volume grows a little as pressure rises and shrinks as it falls (PV = PVref x (1 + Cr (P - Pref)) roughly). As the reservoir depletes, the pores shrink and push some fluid out: a drive that matters most in undersaturated oil. Without ROCK the pore volume does not change.</p>
+<div class="precept"><b>In Precept.</b> Written for a Crest from MB grid: the initial pressure and the formation compressibility of the material balance model. Not written for the other grid methods: add it by hand in PROPS if you need it.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Pref</td><td>Reference pressure</td><td class="u">psia</td><td class="u">barsa</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Cr</td><td>Rock compressibility</td><td class="u">1/psi</td><td class="u">1/bar</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>ROCK
+-- Pref 3000 psia, Cr 4e-6 1/psi
   3000 4.0E-06 /</pre>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

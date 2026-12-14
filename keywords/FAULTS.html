@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FAULTS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>FAULTS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>FAULTS</h1><div class="sub">Fault definition</div>
-<p>Names the cell faces that form a fault, so a multiplier (MULTFLT) can be applied to them. One record per stretch of faces.</p>
-<div class="precept"><b>In Precept.</b> From the faults drawn on the 3D view (GRID section).</div>
+<p>Gives a fault a name and says which cell faces it follows. On its own it changes nothing: MULTFLT then sets how much flow crosses it (0 sealing). One record per straight stretch of faces; a fault that turns takes several records with the same name.</p>
+<div class="precept"><b>In Precept.</b> From the faults drawn on the map in the GRID section (fault table: Fault, Trans. mult., Throw, Down side, Faces): each fault&#x27;s cell faces, in every layer. An imported grid&#x27;s own faults are kept.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Name</td><td>Fault name, up to 8 characters</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">IX1</td><td>First I</td><td class="d"></td></tr>
@@ -126,7 +126,11 @@
 <tr id="item8"><td class="n">8</td><td class="nm">Face</td><td>X, Y or Z: the face on the + side of the cells; X-, Y-, Z-: the - side</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>FAULTS
+-- F1 runs north-south between columns 12 and 13, rows 1 to 30, all 12 layers
   &#x27;F1&#x27;  12 12  1 30  1 12  &#x27;X&#x27; /
+-- F2 turns: first along X between rows 8 and 9, then along Y
+  &#x27;F2&#x27;   1 10  8  8  1 12  &#x27;Y&#x27; /
+  &#x27;F2&#x27;  10 10  9 20  1 12  &#x27;X&#x27; /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="MULTFLT.html">MULTFLT</a></p>
 <footer>Cleverfield - December 2026</footer>

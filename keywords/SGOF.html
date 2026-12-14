@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SGOF - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>SGOF - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>SGOF</h1><div class="sub">Gas-oil saturation functions</div>
-<p>Relative permeabilities and capillary pressure of the gas-oil system versus gas saturation (with connate water).</p>
-<div class="precept"><b>In Precept.</b> PROPS - SCAL, Pcog 0; a row at Sg = 0 is added when the curve starts above 0. A red warning under the gas / oil chart when it does not fit the SWOF: click it to fit.</div>
+<p>How easily gas and oil flow when both are in the rock (with the connate water), versus the gas saturation Sg. Gas does not flow until it reaches the critical gas saturation (krg 0 up to it); oil stops flowing at the residual oil to gas (krog 0).</p>
+<div class="precept"><b>In Precept.</b> PROPS - SCAL section, Gas / oil (SGOF) table (Sg, Krg, Kro), one table per rock type; Pcog is written 0. A row at Sg = 0 is added when the curve starts above 0 (otherwise every cell would start with free gas). A red warning under the gas / oil chart when it does not fit the SWOF: click it to fit.</div>
 <h2>Layout</h2><p>Rows of  Sg krg krog Pcog; each table ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Sg</td><td>Gas saturation, from 0</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -123,9 +123,12 @@
 <tr id="item4"><td class="n">4</td><td class="nm">Pcog</td><td>Gas-oil capillary pressure Pg - Po</td><td class="u">psi</td><td class="u">bar</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>SGOF
-  0.00 0.00 1.00 0
-  0.40 0.30 0.05 0
-  0.80 0.80 0.00 0 /</pre>
+-- Sg    krg   krog  Pcog
+-- critical gas 0.05; the table ends at 1 - Swl = 0.80 (Swl 0.20 in SWOF)
+  0.00  0.00  1.00  0
+  0.05  0.00  0.85  0
+  0.40  0.30  0.05  0
+  0.80  0.80  0.00  0 /</pre>
 <h2>Notes</h2><ul><li>Its last Sg is 1 - Swl of the SWOF, with krog = 0; its krog at Sg = 0 is the SWOF&#x27;s krow at Swl (see SWOF).</li></ul>
 <h2>See also</h2><p class="rel"><a href="SWOF.html">SWOF</a><a href="SGFN.html">SGFN</a></p>
 <footer>Cleverfield - December 2026</footer>

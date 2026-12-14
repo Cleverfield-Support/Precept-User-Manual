@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TSTEP - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>TSTEP - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,10 +113,11 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>TSTEP</h1><div class="sub">Advance by time steps</div>
-<p>Runs the simulation by the given lengths of time, each a report step.</p>
-<div class="precept"><b>In Precept.</b> Only in the Simulation module&#x27;s example controls (N*365).</div>
+<p>Moves the run forward by lengths of time, in days, instead of to dates: each length ends a report step. TSTEP 3*30 runs 30 days three times.</p>
+<div class="precept"><b>In Precept.</b> Written only in a Simulation module model&#x27;s prediction (one step per year, N*365); Precept&#x27;s other SCHEDULEs use DATES.</div>
 <h2>Layout</h2><p>A list of step lengths in days (repeat counts allowed, e.g. 12*30.4), ended by /.</p>
 <h2>Example</h2><pre>TSTEP
+-- twelve steps of about a month
   12*30.4 /</pre>
 <h2>See also</h2><p class="rel"><a href="DATES.html">DATES</a></p>
 <footer>Cleverfield - December 2026</footer>

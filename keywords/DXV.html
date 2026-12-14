@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DXV - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>DXV - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,12 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>DXV<span class="tag">read by Precept</span></h1><div class="sub">Cell sizes along X</div>
-<p>One size per column (or layer), the same for the whole grid along X.</p>
-<h2>Layout</h2><p>NX values in ft or m, ended by /.</p>
+<p>A shorter form of DX: one size per column of cells (I = 1 ... NX), the same in every row and layer, instead of one value per cell. Used for a grid of box-shaped cells (with TOPS).</p>
+<div class="precept"><b>In Precept.</b> Not written by Precept (its Box model writes DX); read in client decks.</div>
+<h2>Layout</h2><p>NX values in ft (FIELD) or m (METRIC), ended by /.</p>
+<h2>Example</h2><pre>DXV
+-- 3 columns: 300, 500 and 700 ft long
+  300 500 700 /</pre>
 <h2>See also</h2><p class="rel"><a href="DX.html">DX</a><a href="DY.html">DY</a><a href="DZ.html">DZ</a><a href="TOPS.html">TOPS</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

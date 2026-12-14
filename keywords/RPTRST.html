@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RPTRST - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>RPTRST - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -114,7 +114,7 @@
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE and SOLUTION sections</div><h1>RPTRST</h1><div class="sub">Restart file contents</div>
 <p>Which report steps get a restart (the pressures and saturations of every cell, read by the 3D view and by a RESTART run) and what it holds. Usually in SCHEDULE, where it sets the frequency from its date on; in SOLUTION it applies from the start.</p>
-<div class="precept"><b>In Precept.</b> BASIC=5 FREQ=1 (monthly) in the SOLUTION section; a history longer than 5 years switches to BASIC=4 (yearly). The forecast SCHEDULE writes every report step on its start day (the restart for the forecast), monthly then, and yearly after 5 years from today. Coupled runs: BASIC=2.</div>
+<div class="precept"><b>In Precept.</b> BASIC=5 FREQ=1 (monthly) at the top of the SCHEDULE section; a history longer than 5 years switches to BASIC=4 (yearly). The forecast SCHEDULE writes every report step on its start day (the restart for the forecast), monthly then, and yearly after 5 years from today. Coupled runs: BASIC=2.</div>
 <h2>Layout</h2><p>A list of mnemonics NAME=value, in any order, ended by /. Quotes are optional (&#x27;BASIC=4&#x27; or BASIC=4).</p>
 <h2>Items</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">BASIC=n</td><td>How often a restart is written. 0: never. 1 or 2: at every report step (every DATES / TSTEP). 3: every FREQ-th report step. 4: at the first report step of each year. 5: at the first report step of each month.</td><td class="d">0</td></tr>

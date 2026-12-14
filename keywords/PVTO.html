@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVTO - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>PVTO - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>PVTO</h1><div class="sub">Live oil PVT</div>
-<p>The oil&#x27;s formation volume factor and viscosity, for oil with dissolved gas. One record per solution GOR: the first row is the saturated oil (bubble point), the next rows the undersaturated oil at higher pressures.</p>
-<div class="precept"><b>In Precept.</b> Generated in PROPS - PVT from the black-oil correlation (API, gas gravity, Rs, temperature) and the PVT match tuning; one table per PVT set.</div>
+<p>The oil&#x27;s formation volume factor (Bo) and viscosity, for oil with gas dissolved in it. The table is made of records, one per solution GOR (Rs). The first row of a record is the oil at its bubble point: the pressure at which oil holding that much gas starts to release it. The next rows of the same record are the same oil compressed above its bubble point (undersaturated): Rs stays the same, Bo falls a little, the viscosity rises. Read down the first rows of all the records, the table gives Rs and Bo along the bubble-point curve.</p>
+<div class="precept"><b>In Precept.</b> PROPS - PVT section, black-oil correlation: Precept computes the table from Oil gravity (°API), Gas gravity, Solution GOR Rs, Reservoir temp and the chosen Pb, Rs, Bo correlation (Standing, Glaso ...), between Pressure min and Pressure max; the PVT match tuning factors (Bo x, GOR / Pb x, Oil viscosity x) then scale it. Set Pressure max above the initial reservoir pressure. A second PVT set (a compartment with another fluid) adds a second table.</div>
 <h2>Layout</h2><p>Each Rs record: Rs  Pb  Bo  mu, then optional undersaturated rows  P  Bo  mu, ended by /. The last Rs record must have undersaturated rows. One table per PVT set, each ended by an empty /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Rs</td><td>Dissolved gas-oil ratio of the record (first row only)</td><td class="u">Mscf/stb</td><td class="u">sm3/sm3</td><td class="d"></td></tr>
@@ -123,11 +123,15 @@
 <tr id="item4"><td class="n">4</td><td class="nm">Viscosity</td><td>Oil viscosity</td><td class="u">cP</td><td class="u">cP</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>PVTO
+-- Rs (Mscf/stb)  P (psia)  Bo (rb/stb)  viscosity (cP)
+-- oil with 0.10 Mscf/stb of gas: bubble point 400 psia
   0.10   400  1.080  1.95 /
+-- oil with 0.35 Mscf/stb: bubble point 1500 psia, then compressed to 3000 and 5000 psia
   0.35  1500  1.180  1.20
         3000  1.165  1.32
         5000  1.150  1.48 /
 /</pre>
+<h2>Notes</h2><ul><li>The saturated rows (the first row of each record) should reach above the highest pressure of the run, initial reservoir pressure included: a cell holding free gas at a pressure above the last bubble point has no table to read. Precept simulator then holds Rs at the table&#x27;s last value and says so in the run log.</li></ul>
 <h2>See also</h2><p class="rel"><a href="PVDG.html">PVDG</a><a href="PVTW.html">PVTW</a><a href="DENSITY.html">DENSITY</a><a href="PVTNUM.html">PVTNUM</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

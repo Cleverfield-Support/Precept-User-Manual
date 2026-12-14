@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WEFAC - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WEFAC - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WEFAC<span class="tag">read by Precept</span></h1><div class="sub">Well efficiency factor</div>
-<p>The fraction of time a well is on (uptime): rates are averaged over the step and cumulatives scaled by the factor.</p>
+<p>The fraction of time a well is on (its uptime), for example 0.95 for 5 % of downtime. The well flows at its full rate when on, but its cumulatives, the field&#x27;s rates and what the reservoir loses are scaled by the factor, so the volumes match a well that stops now and then.</p>
 <div class="precept"><b>In Precept.</b> Not written by Precept: add it to your Manual SCHEDULE events file (merged into the SCHEDULE at its dates).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="d"></td></tr>
@@ -121,7 +121,9 @@
 <tr id="item3"><td class="n">3</td><td class="nm">Network</td><td>YES: use it in the network calculation</td><td class="d">YES</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WEFAC
+-- P1 on 95 % of the time, every injector 90 %
   &#x27;P1&#x27; 0.95 /
+  &#x27;I*&#x27; 0.90 /
 /</pre>
 <h2>Notes</h2><ul><li>A well&#x27;s own rates (WOPR ...) are its rates when it flows; the reservoir, its cumulatives and the field rates get them times the factor. Group limits and gas reinjection use the factored rates. Precept simulator matches OPM Flow.</li></ul>
 <footer>Cleverfield - December 2026</footer>

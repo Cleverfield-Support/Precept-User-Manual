@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UDQDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>UDQDIMS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">RUNSPEC section</div><h1>UDQDIMS</h1><div class="sub">User-defined quantity dimensions</div>
-<p>Sizes for UDQ: how many user quantities of each kind the run may define.</p>
-<div class="precept"><b>In Precept.</b> Only with a UDQ in the SCHEDULE (max drawdown limits).</div>
+<p>How many user-defined quantities (UDQ, in SCHEDULE) of each kind the run may define: field, group, well ... Needed before any UDQ is used.</p>
+<div class="precept"><b>In Precept.</b> Written only when the SCHEDULE has a UDQ: when a producer has a Max drawdown, or an injector a Max dP above Pres, in the network constraints.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">MXFUNS</td><td>Maximum functions in a UDQ expression</td><td class="d">16</td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">MXITEMS</td><td>Maximum items in a UDQ expression</td><td class="d">16</td></tr>
@@ -127,6 +127,9 @@
 <tr id="item9"><td class="n">9</td><td class="nm">MXUDA</td><td>Maximum aquifer quantities</td><td class="d">0</td></tr>
 <tr id="item10"><td class="n">10</td><td class="nm">RESTART</td><td>Y: reset the random seed on restart</td><td class="d">N</td></tr>
 </tbody></table></div>
+<h2>Example</h2><pre>UDQDIMS
+-- up to 50 functions and 25 items per expression, 0 connection, 2 field, 0 group, 0 region, 0 segment, 5 well quantities
+  50 25 0 2 0 0 0 5 /</pre>
 <h2>See also</h2><p class="rel"><a href="UDQ.html">UDQ</a><a href="UDADIMS.html">UDADIMS</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

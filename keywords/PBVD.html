@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PBVD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>PBVD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,14 +113,15 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SOLUTION section</div><h1>PBVD</h1><div class="sub">Bubble point versus depth</div>
-<p>The initial bubble-point pressure versus depth, one table per equilibration region (used when EQUIL item 7 &gt; 0).</p>
-<div class="precept"><b>In Precept.</b> Two rows (10 above the top, 10 below the bottom) at the compartment&#x27;s PVT set bubble point.</div>
+<p>The initial bubble-point pressure of the oil versus depth, one table per equilibration region (used when EQUIL item 7 &gt; 0). The simulator gives each oil cell the Rs that matches this bubble point. A constant bubble point (the same at every depth) is the usual case; a bubble point falling with depth describes a compositional gradient.</p>
+<div class="precept"><b>In Precept.</b> Written by Precept: two rows, 10 ft (or m) above the top of the grid and 10 below its base, both at the bubble point of the compartment&#x27;s PVT set (PROPS - PVT). One table per compartment.</div>
 <h2>Layout</h2><p>Rows of  depth Pb; at least two rows; each table ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Depth</td><td>Depth</td><td class="u">ft</td><td class="u">m</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Pb</td><td>Bubble-point pressure</td><td class="u">psia</td><td class="u">barsa</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>PBVD
+-- the same bubble point, 2900 psia, from 7000 to 9000 ft
   7000 2900
   9000 2900 /</pre>
 <h2>See also</h2><p class="rel"><a href="EQUIL.html">EQUIL</a><a href="RSVD.html">RSVD</a></p>

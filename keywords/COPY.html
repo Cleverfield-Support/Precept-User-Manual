@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COPY - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>COPY - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>COPY<span class="tag">read by Precept</span></h1><div class="sub">Copy an array</div>
-<p>Copies one grid array into another, in a box of cells.</p>
+<p>Copies the values of one grid array into another, in a block of cells or in the whole grid: for example PERMY = PERMX.</p>
 <div class="precept"><b>In Precept.</b> Not written by Precept; read in client decks.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">From</td><td>Source array</td><td class="d"></td></tr>
@@ -126,7 +126,9 @@
 <tr id="item8"><td class="n">8</td><td class="nm">K2</td><td>Last K</td><td class="d"></td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>COPY
+-- PERMY and PERMZ the same as PERMX, in the whole grid
   &#x27;PERMX&#x27; &#x27;PERMY&#x27; /
+  &#x27;PERMX&#x27; &#x27;PERMZ&#x27; /
 /</pre>
 <h2>See also</h2><p class="rel"><a href="EQUALS.html">EQUALS</a><a href="MULTIPLY.html">MULTIPLY</a></p>
 <footer>Cleverfield - December 2026</footer>

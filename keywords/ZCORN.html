@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZCORN - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>ZCORN - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,9 +112,18 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID section</div><h1>ZCORN<span class="tag">read by Precept</span></h1><div class="sub">Corner depths</div>
-<p>The depth of the eight corners of every cell of a corner-point grid.</p>
-<h2>Layout</h2><p>8 x NX x NY x NZ values: for each layer, the top corners then the bottom corners, two per cell in I, ended by /.</p>
+<div class="eyebrow">GRID section</div><h1>ZCORN</h1><div class="sub">Corner depths</div>
+<p>The depth of the eight corners of every cell of a corner-point grid (four on its top face, four on its base). Giving each cell its own corners lets a cell&#x27;s top sit lower than its neighbour&#x27;s (a fault throw) and lets the layers follow the shape of the structure.</p>
+<div class="precept"><b>In Precept.</b> Written in &lt;deck&gt;_GRID.GRDECL with COORD: the top of the first layer from the map (isoclines, colours or the crest shape), each layer below from the layer table&#x27;s thicknesses; fault throws move the cells on a fault&#x27;s down side down.</div>
+<h2>Layout</h2><p>8 x NX x NY x NZ depths, ended by /. Layer by layer from the top: first the top faces of the layer&#x27;s cells, then their bases. Within a face, row by row (J = 1 ... NY); each row gives first the corners on its low-J side, then those on its high-J side, and each of these lines has two depths per cell along I (its low-I corner, then its high-I corner).</p>
+<h2>Example</h2><pre>ZCORN
+-- one cell (1 x 1 x 1), its top 7000 ft on the west side and 7010 ft on the east side, 50 ft thick
+-- top face: low-J side (west east), high-J side (west east)
+  7000 7010
+  7000 7010
+-- base
+  7050 7060
+  7050 7060 /</pre>
 <h2>Notes</h2><ul><li>Depths in ft or m, positive downward.</li></ul>
 <h2>See also</h2><p class="rel"><a href="COORD.html">COORD</a><a href="SPECGRID.html">SPECGRID</a></p>
 <footer>Cleverfield - December 2026</footer>

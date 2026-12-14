@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WCONHIST - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>WCONHIST - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,8 +113,8 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>WCONHIST</h1><div class="sub">Observed production (history matching)</div>
-<p>Gives a producer&#x27;s observed rates and pressures for a history period. The well is controlled on the observed rate of the control mode; the other observed values are stored for comparison (WOPRH, WBHPH ...).</p>
-<div class="precept"><b>In Precept.</b> History SCHEDULE window, per control period: &#x27;well&#x27; OPEN mode ORAT WRAT GRAT VFP 1* THP BHP from the allocation database; shut wells SHUT LRAT 0 0 0; RATE is written as LRAT.</div>
+<p>Gives a producer&#x27;s observed rates and pressures for a history period, to run the model on the real production (history matching). The simulator makes the well produce the observed rate of its control mode (oil, liquid, reservoir volume ...); the other observed values are not imposed but saved in the summary file (WOPRH, WWPRH, WBHPH ...) to compare with what the model gives. The values hold until the next WCONHIST of the well.</p>
+<div class="precept"><b>In Precept.</b> History SCHEDULE window (SCHEDULE section): for each well and each control period you set on its chart, the control mode, and the rates and pressures of the production allocation for every date. A shut well is written SHUT LRAT 0 0 0; the mode RATE is written as LRAT.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name or pattern</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Status</td><td>OPEN, STOP or SHUT</td><td class="u"></td><td class="u"></td><td class="d">OPEN</td></tr>
@@ -130,6 +130,7 @@
 <tr id="item12"><td class="n">12</td><td class="nm">NGL rate</td><td>Observed NGL rate</td><td class="u">stb/day</td><td class="u">sm3/day</td><td class="d">0</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>WCONHIST
+-- P1 on liquid rate: 2850 stb/day oil + 420 water, 1950 Mscf/day gas, VFP table 1, observed BHP 2210 psia
   &#x27;P1&#x27;  &#x27;OPEN&#x27;  &#x27;LRAT&#x27;  2850  420  1950  1  1*  1*  2210 /
 /</pre>
 <h2>Notes</h2><ul><li>With monthly allocation the rates are the month&#x27;s averages and the BHP the average of the daily readings of that month.</li></ul>

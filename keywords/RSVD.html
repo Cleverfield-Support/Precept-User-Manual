@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RSVD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>RSVD - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,13 +113,16 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SOLUTION section</div><h1>RSVD<span class="tag">read by Precept</span></h1><div class="sub">Solution GOR versus depth</div>
-<p>The initial dissolved GOR versus depth, one table per equilibration region (EQUIL item 7 &gt; 0).</p>
+<p>The initial solution GOR (Rs) of the oil versus depth, one table per equilibration region (EQUIL item 7 &gt; 0). The other way to give what PBVD gives.</p>
 <div class="precept"><b>In Precept.</b> Not written: Precept uses PBVD.</div>
 <h2>Layout</h2><p>Rows of  depth Rs; each table ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Depth</td><td>Depth</td><td class="u">ft</td><td class="u">m</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Rs</td><td>Dissolved gas-oil ratio</td><td class="u">Mscf/stb</td><td class="u">sm3/sm3</td><td class="d"></td></tr>
 </tbody></table></div>
+<h2>Example</h2><pre>RSVD
+  7000 0.55
+  9000 0.55 /</pre>
 <h2>See also</h2><p class="rel"><a href="PBVD.html">PBVD</a><a href="EQUIL.html">EQUIL</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

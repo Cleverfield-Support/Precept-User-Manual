@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INIT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>INIT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,8 +112,9 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID section</div><h1>INIT<span class="tag">read by Precept</span></h1><div class="sub">Write the initial file</div>
-<p>Writes the .INIT file (porosity, permeability, pore volumes, transmissibilities ...), read by post-processors and by Precept&#x27;s 3D view. No data.</p>
+<div class="eyebrow">GRID section</div><h1>INIT</h1><div class="sub">Write the initial file</div>
+<p>Asks the simulator to write the &lt;deck&gt;.INIT file: the static value of every cell (porosity, permeabilities, net to gross, pore volume, transmissibilities, region numbers ...). No data.</p>
+<div class="precept"><b>In Precept.</b> Always written at the top of the GRID section: Precept&#x27;s 3D view shows PORO, PERMX ... from it, and the probabilistic runs of an existing model read it to rescale the connection factors.</div>
 <h2>Data</h2><p>None: the keyword alone on its line, no slash.</p>
 <h2>Example</h2><pre>INIT</pre>
 <footer>Cleverfield - December 2026</footer>

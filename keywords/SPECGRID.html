@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SPECGRID - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>SPECGRID - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,8 +112,9 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID section</div><h1>SPECGRID<span class="tag">read by Precept</span></h1><div class="sub">Corner-point grid specification</div>
-<p>Dimensions of a corner-point grid given by COORD and ZCORN.</p>
+<div class="eyebrow">GRID section</div><h1>SPECGRID</h1><div class="sub">Corner-point grid specification</div>
+<p>Starts a corner-point grid: its size in cells, as DIMENS. A corner-point grid places each cell by its eight corners (COORD and ZCORN), so the cells can follow a dome, dip, and shift across faults, unlike the box-shaped cells of DX / DY / DZ / TOPS.</p>
+<div class="precept"><b>In Precept.</b> Written in &lt;deck&gt;_GRID.GRDECL (INCLUDEd from the GRID section) for the Isoclines map, Depth from colours and Crest from MB grids, and for an imported grid re-layered from the layer table.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">NX</td><td>Cells in X</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">NY</td><td>Cells in Y</td><td class="d"></td></tr>
@@ -122,6 +123,7 @@
 <tr id="item5"><td class="n">5</td><td class="nm">Type</td><td>F: Cartesian coordinates, T: cylindrical</td><td class="d">F</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>SPECGRID
+-- 40 x 30 cells, 12 layers, 1 reservoir, Cartesian
   40 30 12 1 F /</pre>
 <h2>See also</h2><p class="rel"><a href="COORD.html">COORD</a><a href="ZCORN.html">ZCORN</a><a href="DIMENS.html">DIMENS</a></p>
 <footer>Cleverfield - December 2026</footer>

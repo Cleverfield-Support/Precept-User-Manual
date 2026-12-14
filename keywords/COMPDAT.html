@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COMPDAT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>COMPDAT - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>COMPDAT</h1><div class="sub">Well connections (completions)</div>
-<p>The grid cells each well is open to. One record per vertical run of cells (I, J, K1-K2).</p>
+<p>The grid cells each well is open to, its connections (perforations). Fluid flows between a cell and the well through the connection factor (CF), worked out from the cell&#x27;s permeability and thickness, the wellbore diameter and the skin. One record per vertical run of cells in one column (I, J, from layer K1 to K2); a deviated well takes one record per cell it crosses. A well can have several records, given in order from its top.</p>
 <div class="precept"><b>In Precept.</b> SCHEDULE &gt; COMPDAT: vertical wells one record per run of layers (CF computed by the simulator); deviated and horizontal wells, and part-open layers, one record per cell with Precept&#x27;s CF and direction. Each well&#x27;s diameter (default 8.5 in: 0.708 ft / 0.216 m) and skin are set by right-clicking the well (Diameter, Skin); the well&#x27;s info box shows its skin and rw. Inactive cells are skipped.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Well</td><td>Well name (or pattern with *)</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>
@@ -132,8 +132,11 @@
 <tr id="item14"><td class="n">14</td><td class="nm">r0</td><td>Pressure equivalent radius; default: Peaceman&#x27;s</td><td class="u">ft</td><td class="u">m</td><td class="d">computed</td></tr>
 </tbody></table></div>
 <h2>Example</h2><pre>COMPDAT
+-- P1 vertical, open in layers 3 to 7 of column (12, 8), hole 8.5 in (0.708 ft), CF computed by the simulator
   &#x27;P1&#x27;  12  8  3  7  &#x27;OPEN&#x27;  1*  1*  0.708 /
+-- P2 horizontal along X: one record per cell, its CF given
   &#x27;P2&#x27;  20 14  5  5  &#x27;OPEN&#x27;  1*  12.4  0.708  1*  0  1*  &#x27;X&#x27; /
+  &#x27;P2&#x27;  21 14  5  5  &#x27;OPEN&#x27;  1*  12.9  0.708  1*  0  1*  &#x27;X&#x27; /
 /</pre>
 <h2>Notes</h2><ul><li>For deviated wells, and for layers only partly open, Precept computes the CF (item 8) itself, by projection of the trajectory on the cell (same as OPM).</li><li>A numeric CF (item 8) makes the simulator ignore items 9-11; Precept then puts the well&#x27;s diameter and skin in its own CF.</li></ul>
 <h2>See also</h2><p class="rel"><a href="WELSPECS.html">WELSPECS</a><a href="WELOPEN.html">WELOPEN</a><a href="ACTNUM.html">ACTNUM</a></p>

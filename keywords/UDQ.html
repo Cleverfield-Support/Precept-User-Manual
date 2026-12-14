@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UDQ - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
+<title>UDQ - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141558"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,7 +113,7 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">SCHEDULE section</div><h1>UDQ</h1><div class="sub">User-defined quantities</div>
-<p>Defines quantities computed from summary vectors (field, group or well), usable in reports and as targets.</p>
+<p>Defines user quantities computed from summary vectors (field, group or well values) as the run goes, for example a well&#x27;s drawdown limit. A UDQ can be reported like a summary vector, and used in place of a number in WCONPROD, WCONINJE or GCONPROD.</p>
 <div class="precept"><b>In Precept.</b> Network constraints &#x27;Max drawdown&#x27; and &#x27;Max dP above Pres&#x27;: WUBHPDD = max(WBP9 - max drawdown, min BHP) is the producers&#x27; BHP limit, WUBHPDI = min(WBP9 + max dP, max BHP) the injectors&#x27;.</div>
 <h2>Layout</h2><p>Records: DEFINE &lt;name&gt; &lt;expression&gt; / ; ASSIGN &lt;name&gt; &lt;value&gt; / ; UNITS &lt;name&gt; &lt;unit&gt; / ; UPDATE &lt;name&gt; ON|OFF|NEXT /. Names start with F, G, W ... then U (e.g. FUVRR). The keyword ends with an empty /.</p>
 <h2>Example</h2><pre>UDQ

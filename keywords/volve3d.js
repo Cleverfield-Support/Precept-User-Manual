@@ -70,7 +70,7 @@
     if (!drag && !still) { idle++; if (idle > 60) { yaw += 0.002; } }
     var half = THREE.MathUtils.degToRad(camera.fov / 2);
     var fit = Math.min(Math.tan(half), Math.tan(half) * camera.aspect);
-    var d = radius / Math.sin(Math.atan(fit)) * 0.75;   // a flat model: the sphere fit is too loose
+    var d = radius / Math.sin(Math.atan(fit)) * 0.62;   // a flat model: the sphere fit is too loose (a lower box, user 2026-12-14: same size, less space)
     camera.position.set(d * Math.cos(pitch) * Math.sin(yaw), d * Math.sin(pitch), d * Math.cos(pitch) * Math.cos(yaw));
     camera.position.add(centre); camera.lookAt(centre);
     renderer.render(scene, camera);

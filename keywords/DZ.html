@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DZ - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
+<title>DZ - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,9 +112,18 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID section</div><h1>DZ<span class="tag">read by Precept</span></h1><div class="sub">Cell size Z</div>
-<p>The cell thickness of every cell (block-centred grid).</p>
-<h2>Layout</h2><p>NX x NY x NZ values in ft or m, ended by /.</p>
+<div class="eyebrow">GRID section</div><h1>DZ</h1><div class="sub">Cell size Z</div>
+<p>The thickness of each cell, in ft (FIELD) or m (METRIC), for a grid of box-shaped cells (a block-centred grid). A corner-point grid gives its cell shapes with COORD and ZCORN instead.</p>
+<div class="precept"><b>In Precept.</b> Written for the Box model grid (GRID section): each layer&#x27;s thickness comes from the Thick. column of the layer table, split into equal cells when its Cells in Z column is more than 1.</div>
+<h2>Layout</h2><p>One value per cell: NX x NY x NZ values in the order shown below, ended by /.</p>
+<h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
+          I=1  I=2  I=3               I=1  I=2  I=3
+  J = 1     1    2    3       J = 1     7    8    9
+  J = 2     4    5    6       J = 2    10   11   12</pre><p>A repeat count shortens the list: <code>6*0.21</code> stands for six values of 0.21 in a row. So <code>6*0.21 6*0.15</code> gives 0.21 to every cell of the top layer and 0.15 to every cell of the second one.</p>
+<h2>Example</h2><pre>DZ
+-- 3 x 2 cells, 2 layers: the top layer 30 ft thick, the second 50 ft
+  6*30  6*50 /</pre>
+<h2>Notes</h2><ul><li>DX, DY, DZ and TOPS go together and describe a grid of box-shaped cells: DX and DY give each cell&#x27;s length and width, DZ its thickness, TOPS the depth of the top layer. The cells are placed side by side in the order of the values: along a row, each cell starts where the one before it ends, so a cell&#x27;s distance from the grid&#x27;s edge is the sum of the sizes before it.</li><li>When every row has the same widths, DZV is shorter: one value per column (or row, or layer).</li></ul>
 <h2>See also</h2><p class="rel"><a href="DXV.html">DXV</a><a href="DYV.html">DYV</a><a href="DZV.html">DZV</a><a href="TOPS.html">TOPS</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

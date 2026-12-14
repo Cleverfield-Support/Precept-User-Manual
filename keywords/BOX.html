@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BOX - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
+<title>BOX - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,22 +112,34 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID section</div><h1>BOX<span class="tag">read by Precept</span></h1><div class="sub">Set the current box</div>
-<p>Restricts the following array keywords to a box of cells, until ENDBOX.</p>
+<div class="eyebrow">GRID section</div><h1>BOX<span class="tag">read by Precept</span></h1><div class="sub">Work on part of the grid</div>
+<p>Limits the grid arrays that follow (PORO, PERMX, NTG, ACTNUM, MULTZ ...) to a block of cells, the box, so part of the grid can be given its own values without listing every cell of the model. After BOX, each array lists values for the cells of the box only, in the usual order (I first, then J, then K, inside the box). The cells outside the box keep the values they already had. ENDBOX brings back the whole grid.</p>
+<div class="precept"><b>In Precept.</b> Not written by Precept (its decks give every array for the whole grid). Read in client decks: the values set inside a box are applied to those cells.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
-<tr id="item1"><td class="n">1</td><td class="nm">I1</td><td>First I</td><td class="d"></td></tr>
-<tr id="item2"><td class="n">2</td><td class="nm">I2</td><td>Last I</td><td class="d"></td></tr>
-<tr id="item3"><td class="n">3</td><td class="nm">J1</td><td>First J</td><td class="d"></td></tr>
-<tr id="item4"><td class="n">4</td><td class="nm">J2</td><td>Last J</td><td class="d"></td></tr>
-<tr id="item5"><td class="n">5</td><td class="nm">K1</td><td>First K</td><td class="d"></td></tr>
-<tr id="item6"><td class="n">6</td><td class="nm">K2</td><td>Last K</td><td class="d"></td></tr>
+<tr id="item1"><td class="n">1</td><td class="nm">I1</td><td>First cell of the box along I (1 to NX)</td><td class="d"></td></tr>
+<tr id="item2"><td class="n">2</td><td class="nm">I2</td><td>Last cell along I</td><td class="d"></td></tr>
+<tr id="item3"><td class="n">3</td><td class="nm">J1</td><td>First cell along J (1 to NY)</td><td class="d"></td></tr>
+<tr id="item4"><td class="n">4</td><td class="nm">J2</td><td>Last cell along J</td><td class="d"></td></tr>
+<tr id="item5"><td class="n">5</td><td class="nm">K1</td><td>First layer of the box (1 to NZ)</td><td class="d"></td></tr>
+<tr id="item6"><td class="n">6</td><td class="nm">K2</td><td>Last layer</td><td class="d"></td></tr>
 </tbody></table></div>
-<h2>Example</h2><pre>BOX
-  1 40 1 30 5 5 /
+<h2>Example</h2><pre>-- a grid of 40 x 30 cells and 12 layers: PORO and PERMX given for the whole grid first
+PORO
+  14400*0.22 /
 PERMX
-  1200*80 /
-ENDBOX</pre>
-<h2>See also</h2><p class="rel"><a href="ENDBOX.html">ENDBOX</a><a href="EQUALS.html">EQUALS</a></p>
+  14400*300 /
+-- then a tight streak in layer 5 only: a box of 40 x 30 x 1 = 1200 cells
+BOX
+-- I1 I2   J1 J2   K1 K2
+    1  40    1  30    5  5 /
+PORO
+  1200*0.08 /
+PERMX
+  1200*2 /
+ENDBOX
+-- back to the whole grid: the next arrays have 14400 values again</pre>
+<h2>Notes</h2><ul><li>The number of values after BOX must be the number of cells of the box: (I2 - I1 + 1) x (J2 - J1 + 1) x (K2 - K1 + 1). A wrong count stops the run.</li><li>A second BOX replaces the first; there is no need to close the first one.</li><li>EQUALS, MULTIPLY and COPY can take a box on their own record instead (items I1 to K2), without BOX / ENDBOX.</li></ul>
+<h2>See also</h2><p class="rel"><a href="ENDBOX.html">ENDBOX</a><a href="EQUALS.html">EQUALS</a><a href="MULTIPLY.html">MULTIPLY</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>
 <script src="nav.js"></script>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MULTPV - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
+<title>MULTPV - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -114,8 +114,15 @@
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>MULTPV</h1><div class="sub">Pore volume multiplier</div>
 <p>Multiplies the pore volume of cells, for example to give the outer cells the volume of an aquifer.</p>
-<div class="precept"><b>In Precept.</b> Crest-from-MB grids: the outer ring of cells carries the aquifer&#x27;s volume (no AQUFETP: the aquifer is always in cells).</div>
-<h2>Layout</h2><p>NX x NY x NZ values, ended by /.</p>
+<div class="precept"><b>In Precept.</b> Crest from MB grids (GRID section): the water cells around and under the reservoir carry the aquifer&#x27;s volume from the material balance, so the aquifer is in the grid itself (Precept does not use AQUFETP).</div>
+<h2>Layout</h2><p>One value per cell: NX x NY x NZ values in the order shown below, ended by /. 1 changes nothing, 10 gives the cell ten times its pore volume.</p>
+<h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
+          I=1  I=2  I=3               I=1  I=2  I=3
+  J = 1     1    2    3       J = 1     7    8    9
+  J = 2     4    5    6       J = 2    10   11   12</pre><p>A repeat count shortens the list: <code>6*0.21</code> stands for six values of 0.21 in a row. So <code>6*0.21 6*0.15</code> gives 0.21 to every cell of the top layer and 0.15 to every cell of the second one.</p>
+<h2>Example</h2><pre>MULTPV
+-- 3 x 2 cells, 2 layers: the last cell of the second layer holds 500 times its volume (an aquifer)
+  11*1  500 /</pre>
 <h2>See also</h2><p class="rel"><a href="PORO.html">PORO</a><a href="ACTNUM.html">ACTNUM</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

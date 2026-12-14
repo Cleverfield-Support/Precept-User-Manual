@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOPS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
+<title>TOPS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,9 +112,18 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID section</div><h1>TOPS<span class="tag">read by Precept</span></h1><div class="sub">Top depths</div>
-<p>The depth of the top face of cells (block-centred grid). Usually given for the first layer only; the layers below follow from DZ.</p>
-<h2>Layout</h2><p>NX x NY values (top layer) or NX x NY x NZ, ft or m, ended by /.</p>
+<div class="eyebrow">GRID section</div><h1>TOPS</h1><div class="sub">Top depths</div>
+<p>The depth of the top face of each cell, for a grid of box-shaped cells (block-centred grid). It is usually given for the top layer only: each layer below then starts at the base of the one above (its top plus its DZ).</p>
+<div class="precept"><b>In Precept.</b> Written for the Box model grid: the same top depth for every cell of the top layer.</div>
+<h2>Layout</h2><p>One value per cell of the top layer (NX x NY values), or one per cell of the whole grid (NX x NY x NZ), in ft or m, in the order shown below, ended by /.</p>
+<h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
+          I=1  I=2  I=3               I=1  I=2  I=3
+  J = 1     1    2    3       J = 1     7    8    9
+  J = 2     4    5    6       J = 2    10   11   12</pre><p>A repeat count shortens the list: <code>6*0.21</code> stands for six values of 0.21 in a row. So <code>6*0.21 6*0.15</code> gives 0.21 to every cell of the top layer and 0.15 to every cell of the second one.</p>
+<h2>Example</h2><pre>TOPS
+-- 3 x 2 cells: the top layer only, deepening along I
+  8000 8010 8020
+  8000 8010 8020 /</pre>
 <h2>See also</h2><p class="rel"><a href="DZ.html">DZ</a><a href="DZV.html">DZV</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

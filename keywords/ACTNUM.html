@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACTNUM - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
+<title>ACTNUM - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -115,9 +115,20 @@
 <div class="eyebrow">GRID section</div><h1>ACTNUM</h1><div class="sub">Active cells</div>
 <p>Says which cells are part of the model. A cell set to 1 is active: it holds oil, gas or water, and fluids flow through it. A cell set to 0 is inactive: it is left out of the model, holds no fluid, is not counted in the volumes in place, and nothing flows through it.</p>
 <div class="precept"><b>In Precept.</b> Precept writes ACTNUM itself when it builds the grid: there is nothing to type. A cell is made inactive in these cases:<br>- its layer is unticked in the Active column of the layer table (GRID section), for example a shale that should not flow;<br>- Isoclines map: it lies outside the outermost isocline, when &quot;Inactive outside the outer isocline&quot; is ticked;<br>- Depth from colours: it lies on a part of the map with no colour of the bar, when &quot;Inactive off the map&#x27;s colours&quot; is ticked;<br>- Crest from MB: it is one of the deepest water cells, beyond the aquifer volume of the material balance, so the model holds the aquifer&#x27;s water and no more.<br>A grid imported from a file keeps the file&#x27;s own ACTNUM. Precept never places a well connection (COMPDAT) in an inactive cell.</div>
-<h2>Layout</h2><p>One value (0 or 1) per cell, NX x NY x NZ values, I changing fastest, then J, then K. A repeat count shortens the list: 120*0 is 120 inactive cells in a row. The list ends with /. Without ACTNUM, every cell is active.</p>
+<h2>Layout</h2><p>One value (0 or 1) per cell: NX x NY x NZ values in the order shown below, ended by /. Without ACTNUM, every cell is active.</p>
+<h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
+          I=1  I=2  I=3               I=1  I=2  I=3
+  J = 1     1    2    3       J = 1     7    8    9
+  J = 2     4    5    6       J = 2    10   11   12</pre><p>A repeat count shortens the list: <code>6*0.21</code> stands for six values of 0.21 in a row. So <code>6*0.21 6*0.15</code> gives 0.21 to every cell of the top layer and 0.15 to every cell of the second one.</p>
 <h2>Example</h2><pre>ACTNUM
-  250*1  30*0  220*1 /</pre>
+-- 3 x 2 cells, 2 layers: the top layer active, the cell I = 3, J = 2 of the second layer inactive
+  1 1 1
+  1 1 1
+  1 1 1
+  1 1 0 /
+-- the same with repeat counts
+ACTNUM
+  11*1 0 /</pre>
 <h2>See also</h2><p class="rel"><a href="PORO.html">PORO</a><a href="COMPDAT.html">COMPDAT</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

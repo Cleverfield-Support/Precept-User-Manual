@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ENDBOX - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
+<title>ENDBOX - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -112,9 +112,15 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID section</div><h1>ENDBOX<span class="tag">read by Precept</span></h1><div class="sub">End the current box</div>
-<p>Back to the whole grid after a BOX. No data.</p>
+<div class="eyebrow">GRID section</div><h1>ENDBOX<span class="tag">read by Precept</span></h1><div class="sub">Back to the whole grid</div>
+<p>Ends the box set by BOX: the grid arrays that follow cover the whole grid again (NX x NY x NZ values). No data.</p>
+<div class="precept"><b>In Precept.</b> Not written by Precept; read in client decks, as BOX.</div>
 <h2>Data</h2><p>None: the keyword alone on its line, no slash.</p>
+<h2>Example</h2><pre>BOX
+  1 40  1 30  5 5 /
+PERMX
+  1200*2 /
+ENDBOX</pre>
 <h2>See also</h2><p class="rel"><a href="BOX.html">BOX</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

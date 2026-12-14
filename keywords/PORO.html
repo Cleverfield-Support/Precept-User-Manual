@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PORO - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
+<title>PORO - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141552"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,9 +113,22 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>PORO</h1><div class="sub">Porosity</div>
-<p>Porosity of every cell, a fraction.</p>
-<div class="precept"><b>In Precept.</b> From the GRID section&#x27;s layer table (porosity per layer), or the imported grid.</div>
-<h2>Layout</h2><p>NX x NY x NZ values, 0 to 1, ended by /.</p>
+<p>The porosity of each cell: the fraction of the cell&#x27;s volume that is pore space, from 0 to 1 (0.21 = 21 %).</p>
+<div class="precept"><b>In Precept.</b> You type one porosity per layer in the Poro column of the layer table (GRID section); every cell of that layer gets it. With a grid imported from a file, the porosities come from the file.</div>
+<h2>Layout</h2><p>One value per cell: NX x NY x NZ values in the order shown below, ended by /.</p>
+<h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
+          I=1  I=2  I=3               I=1  I=2  I=3
+  J = 1     1    2    3       J = 1     7    8    9
+  J = 2     4    5    6       J = 2    10   11   12</pre><p>A repeat count shortens the list: <code>6*0.21</code> stands for six values of 0.21 in a row. So <code>6*0.21 6*0.15</code> gives 0.21 to every cell of the top layer and 0.15 to every cell of the second one.</p>
+<h2>Example</h2><pre>PORO
+-- 3 x 2 cells, 2 layers: the top layer (row J = 1, then row J = 2), then the second layer
+  0.21 0.22 0.20
+  0.19 0.21 0.23
+  0.15 0.16 0.14
+  0.15 0.17 0.16 /
+-- one porosity per layer, as Precept writes it: 6 cells at 0.21, then 6 at 0.15
+PORO
+  6*0.21  6*0.15 /</pre>
 <h2>See also</h2><p class="rel"><a href="NTG.html">NTG</a><a href="PERMX.html">PERMX</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

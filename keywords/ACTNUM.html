@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACTNUM - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612140823"></head>
+<title>ACTNUM - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612141550"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -113,9 +113,11 @@
 </nav>
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>ACTNUM</h1><div class="sub">Active cells</div>
-<p>1 for an active cell, 0 for an inactive cell that takes no part in the flow.</p>
-<div class="precept"><b>In Precept.</b> Run-length coded: unticked layers and the cells outside the isoclines / crest outline are inactive. COMPDAT is never written in an inactive cell.</div>
-<h2>Layout</h2><p>NX x NY x NZ integers (I fastest), repeat counts allowed (e.g. 120*0), ended by /.</p>
+<p>Says which cells are part of the model. A cell set to 1 is active: it holds oil, gas or water, and fluids flow through it. A cell set to 0 is inactive: it is left out of the model, holds no fluid, is not counted in the volumes in place, and nothing flows through it.</p>
+<div class="precept"><b>In Precept.</b> Precept writes ACTNUM itself when it builds the grid: there is nothing to type. A cell is made inactive in these cases:<br>- its layer is unticked in the Active column of the layer table (GRID section), for example a shale that should not flow;<br>- Isoclines map: it lies outside the outermost isocline, when &quot;Inactive outside the outer isocline&quot; is ticked;<br>- Depth from colours: it lies on a part of the map with no colour of the bar, when &quot;Inactive off the map&#x27;s colours&quot; is ticked;<br>- Crest from MB: it is one of the deepest water cells, beyond the aquifer volume of the material balance, so the model holds the aquifer&#x27;s water and no more.<br>A grid imported from a file keeps the file&#x27;s own ACTNUM. Precept never places a well connection (COMPDAT) in an inactive cell.</div>
+<h2>Layout</h2><p>One value (0 or 1) per cell, NX x NY x NZ values, I changing fastest, then J, then K. A repeat count shortens the list: 120*0 is 120 inactive cells in a row. The list ends with /. Without ACTNUM, every cell is active.</p>
+<h2>Example</h2><pre>ACTNUM
+  250*1  30*0  220*1 /</pre>
 <h2>See also</h2><p class="rel"><a href="PORO.html">PORO</a><a href="COMPDAT.html">COMPDAT</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

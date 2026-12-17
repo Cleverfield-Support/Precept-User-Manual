@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?9814f727"></script>
+<script type="text/javascript" src="../js/settings.js?3f3185f0"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -67,11 +67,11 @@ body {
                 <p><span class="ts4">&nbsp;</span></p>
                 <p class="ps3"><span class="ts5">1. Overview</span></p>
                 <p class="ps4"><span class="ts6">The Precept simulator is Precept's own reservoir simulator. It runs the decks Precept builds (ECLIPSE format) inside Precept: nothing to install, no WSL, no licence server. Since December 2026 it is the default simulator; OPM Flow stays available.</span></p>
-                <p class="ps4"><span class="ts6">It is a fully implicit, three-phase black-oil simulator (oil, water, gas, with gas dissolved in the oil), and it writes the same result files as ECLIPSE and OPM Flow, so Simulation plots, History match scoring, Load results and the 3D visualiser read its runs the same way.</span></p>
+                <p class="ps4"><span class="ts6">It is a fully implicit, three-phase black-oil simulator (oil, water, gas, with gas dissolved in the oil), and it writes the same result files as ECLIPSE and OPM Flow, so Simulation plots, History match scoring and the 3D visualiser read its runs the same way.</span></p>
                 <p class="ps3"><span class="ts5">2. Version 1 - read this first</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">This is a first version: black oil only, and it reads a limited set of keywords - those Precept writes in its decks (section 6).</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">This is a first version: black oil only, and a limited set of keywords. It covers the keywords Precept writes and many of those found in field decks (section 7).</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">It is not meant to replace the established commercial simulators. Always confirm important results by re-running the deck with your usual simulator (ECLIPSE, Intersect, OPM Flow ...).</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">It has been benchmarked against OPM Flow on reference and field decks: see the comparison at the end of this page (section 8).</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">It has been benchmarked against OPM Flow on reference and field decks: see the comparison at the end of this page (section 9).</span></p>
                 <p class="ps3"><span class="ts5">3. Choosing the simulator</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A scenario: Settings &gt; Simulator. &quot;Precept&quot; is the default; pick &quot;OPM Flow&quot; to run with OPM Flow (needs WSL and flow, see Simulation deck builder, section 3.1).</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A deck of the Simulation module (no scenario): the deck builder's Run settings &gt; Simulator. The choice is saved with the deck.</span></p>
@@ -83,7 +83,13 @@ body {
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">At the end: &quot;Simulation finished in ...&quot;, &quot;Simulation stopped.&quot; or an error with its message in the log and the .PRT.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Experimental design, probabilistic runs and &quot;Optimise wells&quot; run several decks at once, the PC's threads shared between them (&quot;runs at once&quot; in Run settings). See </span><a href="experimental-design.htm" class="hs0">Experimental design</a><span class="ts6">.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A coupled forecast runs each pass with the Precept simulator in Precept itself. See </span><a href="sim-coupling.htm" class="hs0">Network - reservoir simulator coupling</a><span class="ts6">.</span></p>
-                <p class="ps3"><span class="ts5">5. What it models</span></p>
+                <p class="ps3"><span class="ts5">5. Sending a run report without your data</span></p>
+                <p class="ps4"><span class="ts6">When a run stops, takes very small time steps or gives a strange result, its report (.PRT) usually shows why. If you cannot share field data, send an anonymous copy:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">In the deck builder, open &quot;PRT&quot; at the bottom of the deck sections. The report of the last run is shown.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Click &quot;Make PRT file anonymous&quot;. Precept writes a copy beside the report, named &lt;name&gt;_anonymous.PRT, and offers to attach it to an email to support@cleverfield.fr.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Read the copy before you send it.</span></p>
+                <p class="ps4"><span class="ts6">The copy has no model or well names, no dates, and no volumes, rates, pressures or depths. It keeps what is needed to find the problem: the grid size, the time steps and why they were cut, the iterations, and how each well is controlled. Pressures are given in % of the first field pressure, and rates in % of the highest rate of the well. The button works on the reports of the Precept simulator only.</span></p>
+                <p class="ps3"><span class="ts5">6. What it models</span></p>
                 <div class="block0">
                   <table class="tbl3">
                     <tr class="row0">
@@ -99,7 +105,7 @@ body {
                         <p class="ps9"><span class="ts6">Fluids</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Black oil, three phases, live oil (PVTO), dry gas (PVDG), water (PVTW), surface densities. A cell switches between free gas and undersaturated oil as gas appears or dissolves. DRSDT 0 stops gas from dissolving back.</span></p>
+                        <p class="ps9"><span class="ts6">Black oil, three phases, live oil (PVTO), dry gas (PVDG), water (PVTW), surface densities, with one set per PVT region (PVTNUM). A cell switches between free gas and undersaturated oil as gas appears or dissolves. DRSDT 0 stops gas from dissolving back.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -107,7 +113,7 @@ body {
                         <p class="ps9"><span class="ts6">Rock-fluid</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">SWOF / SGOF per rock type (SATNUM), three-phase oil relative permeability with the ECLIPSE default model, capillary pressure, rock compressibility (ROCK).</span></p>
+                        <p class="ps9"><span class="ts6">SWOF / SGOF or SWFN / SGFN / SOF3 tables per rock type (SATNUM), three-phase oil relative permeability with the ECLIPSE default model, capillary pressure, rock compressibility (ROCK). End points given cell by cell (ENDSCALE with SWL, SWCR, SOWCR, KRW ..., two- or three-point with SCALECRS).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -115,7 +121,7 @@ body {
                         <p class="ps9"><span class="ts6">Grid</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Corner-point (COORD / ZCORN) or block-centred (DX / DY / DZ / TOPS), ACTNUM, PORO, PERMX / Y / Z, NTG, MULTPV, MULTX / Y / Z, faults with MULTFLT, MINPV, PINCH, and EQUALS / COPY / MULTIPLY / ADD over a BOX.</span></p>
+                        <p class="ps9"><span class="ts6">Corner-point (COORD / ZCORN) or block-centred (DX / DY / DZ / TOPS), ACTNUM, PORO, PERMX / Y / Z, NTG, MULTPV, transmissibility multipliers on both sides of a cell, faults with MULTFLT, MINPV, PINCH, operations over a BOX or a region (EQUALS, COPY, MULTIPLY, ADD, EQUALREG, MULTIREG ...), and changes in EDIT (PORV, TRANX / Y / Z).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -123,7 +129,7 @@ body {
                         <p class="ps9"><span class="ts6">Initial state</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">EQUIL per equilibration region (EQLNUM), bubble point (PBVD) or Rs (RSVD) versus depth, SWATINIT, or a RESTART from a previous run.</span></p>
+                        <p class="ps9"><span class="ts6">EQUIL per equilibration region (EQLNUM), threshold pressures between regions (THPRES), bubble point (PBVD) or Rs (RSVD) versus depth, SWATINIT, or a RESTART from a previous run.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -131,7 +137,7 @@ body {
                         <p class="ps9"><span class="ts6">Wells</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">WELSPECS / COMPDAT (connection factor given or computed), producers on rate, BHP or THP (VFP tables) limits, injectors on rate, BHP, THP or group control, history (WCONHIST / WCONINJH), WELTARG, WPIMULT, crossflow. A STOPped well reports its shut-in pressure (build-up), a SHUT well does not flow at all.</span></p>
+                        <p class="ps9"><span class="ts6">WELSPECS / COMPDAT (connection factor given or computed), producers on rate, BHP or THP (VFP tables) limits, injectors on rate, BHP, THP or group control, history (WCONHIST / WCONINJH), WELTARG, WPIMULT, WELOPEN, WEFAC, economic limits (WECON) with re-opening tests (WTEST), crossflow. A STOPped well reports its shut-in pressure (build-up), a SHUT well does not flow at all.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -139,7 +145,7 @@ body {
                         <p class="ps9"><span class="ts6">Field</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">GCONPROD field production limits (wells cut back pro rata), GCONINJE REIN (the produced gas reinjected by the GRUP injectors), UDQ (drawdown limits).</span></p>
+                        <p class="ps9"><span class="ts6">GCONPROD field production limits (wells cut back pro rata), GCONINJE REIN (the produced gas reinjected by the GRUP injectors), UDQ (the drawdown and dP above Pres controls). FIELD and METRIC decks.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -160,19 +166,19 @@ body {
                     </tr>
                   </table>
                 </div>
-                <p class="ps3"><span class="ts5">6. Keywords it reads</span></p>
-                <p class="ps4"><span class="ts6">The keywords of the decks Precept builds: RUNSPEC (DIMENS, FIELD, START ...), GRID, PROPS (DENSITY, PVTW, ROCK, PVDG, PVTO, SWOF, SGOF), REGIONS (PVTNUM, SATNUM, EQLNUM), SOLUTION (EQUIL, PBVD, RSVD, SWATINIT, RESTART) and SCHEDULE (DATES, TSTEP, WELSPECS, COMPDAT, WCONPROD, WCONINJE, WCONHIST, WCONINJH, WELTARG, WPIMULT, GCONPROD, GCONINJE, UDQ, DRSDT, VFPPROD, VFPINJ, INCLUDE). Every one of them, item by item, is in the </span><a href="https://cleverfield-support.github.io/Precept-User-Manual/keywords/welcome.html" class="hs0">Precept Deck Keywords reference</a><span class="ts6">.</span></p>
-                <p class="ps4"><span class="ts6">Other keywords are skipped without a message: for example WELOPEN, WTEST, WECON, GRUPTREE, multisegment wells, TUNING and the analytical aquifers (AQUFETP, AQUCT ...). A few unsupported options are written once in the run log (GCONPROD RESV, GCONINJE modes other than REIN, WCONHIST RESV, an unknown UDQ quantity).</span></p>
-                <p class="ps3"><span class="ts5">7. Limitations</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">FIELD units only: a METRIC deck stops with &quot;Only FIELD units for now&quot; - run it with OPM Flow.</span></p>
+                <p class="ps3"><span class="ts5">7. Keywords it reads</span></p>
+                <p class="ps4"><span class="ts6">The keywords of the decks Precept builds, and those many field decks need: end points per cell, region operations, edited pore volumes and transmissibilities, threshold pressures, WELOPEN, WEFAC, WECON, WTEST, UDQ and others. Every one of them, item by item, is in the </span><a href="https://cleverfield-support.github.io/Precept-User-Manual/keywords/welcome.html" class="hs0">Precept Deck Keywords reference</a><span class="ts6">.</span></p>
+                <p class="ps4"><span class="ts6">A keyword the simulator does not use is listed under the deck and in the run report, and the run goes on without it: for example the group tree (GRUPTREE), multisegment wells, TUNING or the analytical aquifers (AQUFETP, AQUCT). Check this list before you compare the results of a field deck. The same applies to a few options: GCONPROD RESV, GCONINJE modes other than REIN, WELOPEN on single completions, or an unknown UDQ quantity.</span></p>
+                <p class="ps3"><span class="ts5">8. Limitations</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">FIELD or METRIC units. A deck in LAB or PVT-M units does not run.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Black oil only: no vaporised oil (VAPOIL / PVTG), no dead-oil tables (PVDO / PVCDO), no compositional, thermal, polymer, solvent or CO2 storage options.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Saturation functions as SWOF / SGOF only (not SWFN / SGFN / SOF3), no end-point scaling or hysteresis.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Relative permeability hysteresis and end points that depend on depth or direction are not modelled.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Aquifers as grid cells only (as Precept builds them), no analytical aquifers.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">No group tree: field limits and reinjection apply to the whole field.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The SUMMARY section is not read: a fixed set of field and well vectors is always written.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Its restart file holds no group data: OPM Flow cannot restart from a Precept run.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Write repeated time steps without a space: TSTEP 20*365, not 20 * 365.</span></p>
-                <p class="ps3"><span class="ts5">8. Precept simulator compared with OPM Flow</span></p>
+                <p class="ps3"><span class="ts5">9. Precept simulator compared with OPM Flow</span></p>
                 <p class="ps4"><span class="ts6">The same decks were run with both simulators (December 2026, OPM Flow 2025.10). Differences are those of the results the plots show.</span></p>
                 <div class="block0">
                   <table class="tbl3">
@@ -284,7 +290,7 @@ body {
                         <p class="ps9"><span class="ts6">Keywords</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Those Precept writes (section 6)</span></p>
+                        <p class="ps9"><span class="ts6">Those Precept writes and many of those in field decks (section 7)</span></p>
                       </td>
                       <td class="cell0">
                         <p class="ps9"><span class="ts6">Most of the ECLIPSE 100 / 300 keywords</span></p>
@@ -295,7 +301,7 @@ body {
                         <p class="ps9"><span class="ts6">Units</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">FIELD</span></p>
+                        <p class="ps9"><span class="ts6">FIELD, METRIC</span></p>
                       </td>
                       <td class="cell0">
                         <p class="ps9"><span class="ts6">FIELD, METRIC, LAB</span></p>
@@ -306,10 +312,10 @@ body {
                         <p class="ps9"><span class="ts6">Wells and groups</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Standard wells, field-level limits and reinjection</span></p>
+                        <p class="ps9"><span class="ts6">Standard wells, field-level limits and reinjection, economic limits, well tests</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Multisegment wells, group trees, networks, economic limits, well tests</span></p>
+                        <p class="ps9"><span class="ts6">Multisegment wells, group trees, networks</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -317,7 +323,7 @@ body {
                         <p class="ps9"><span class="ts6">Results in Precept</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">The same files: plots, HM scoring, 3D, Load results</span></p>
+                        <p class="ps9"><span class="ts6">The same files: plots, history match scoring, 3D</span></p>
                       </td>
                       <td class="cell0">
                         <p class="ps9"><span class="ts6">The same</span></p>

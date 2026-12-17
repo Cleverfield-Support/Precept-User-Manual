@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?9814f727"></script>
+<script type="text/javascript" src="../js/settings.js?3f3185f0"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -94,7 +94,7 @@ body {
                 <p class="ps4"><span class="ts6">The drop-down at the top of the &quot;Potentials&quot; box sets how the well potentials (unconstrained deliverability at every time step) are generated:</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Decline curves&quot;: from the decline curves of each well, see </span><a href="dca.htm" class="hs0">Decline curves: Production and Injection potentials</a><span class="ts6">.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Material Balance&quot;: from reservoir tanks, inflow (IPR) and lift curves (VLP), see </span><a href="material-balance.htm" class="hs0">Material Balance</a><span class="ts6">.</span></p>
-                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulation&quot;: the network forecast runs with a reservoir simulator in the loop, see </span><a href="sim-coupling.htm" class="hs0">Simulation coupling</a><span class="ts6">. It needs a deterministic run, oilfield units and a simulation deck built with the 3D model builder.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulation&quot;: the wells come from the 3D simulation model of the scenario, built or loaded in the 3D model builder. It needs a deterministic run. The &quot;Full coupling&quot; box chooses how: unticked (the default), the deck is run once and its profiles become the wells' decline curves; ticked, the simulator runs at each time step with the network (oilfield units). See </span><a href="sim-coupling.htm" class="hs0">Simulation coupling</a><span class="ts6">.</span></p>
                 <p class="ps4"><span class="ts6">The method changes the constraint types offered in &quot;Constraints vs time&quot; (see </span><a href="constraintsvstime.htm" class="hs0">Constraints changes vs time</a><span class="ts6">).</span></p>
                 <p class="ps11"><span class="ts9">3.2 Forecast domain</span></p>
                 <p class="ps4"><span class="ts6">The second drop-down offers &quot;Forecast in Cum domain&quot; (default) and &quot;Forecast viewer&quot;.</span></p>
@@ -261,7 +261,7 @@ body {
                 <p class="ps4"><span class="ts6">&quot;Calculate Economics&quot; switches on the economics. &quot;Value at start of forecast&quot; holds &quot;Initial Oil price (USD/bbl):&quot;, &quot;Initial Gas price (USD/mscf/d):&quot;, &quot;Hydrocarbon Price yearly Inflation (%):&quot;, &quot;General yearly inflation (%):&quot; and &quot;Initial CAPEX (USD):&quot;. See </span><a href="economical-screener.htm" class="hs0">Economical screener</a><span class="ts6">.</span></p>
                 <p class="ps3"><span class="ts5">10. Pre / Post Processing</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Pre/Post processor for GAP&quot;: shows the &quot;GAP&quot; group on the main ribbon and adds GAP-specific constraint types.</span></p>
-                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;3D Simulation model&quot;: shows the &quot;3D Modelling&quot; group on the main ribbon. The drop-down next to it selects the simulator the deck is written for: &quot;ECLIPSE 100&quot; (default), &quot;ECLIPSE 300&quot; or &quot;Intersect IX&quot;. See </span><a href="sim-coupling.htm" class="hs0">Simulation coupling</a><span class="ts6">.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;3D Simulation model&quot;: shows the &quot;3D Modelling&quot; group on the main ribbon. The drop-down next to it selects the simulator: &quot;Precept&quot; (default, see </span><a href="precept-simulator.htm" class="hs0">Precept simulator</a><span class="ts6">), &quot;OPM Flow&quot;, &quot;ECLIPSE 100&quot;, &quot;ECLIPSE 300&quot; or &quot;Intersect IX&quot;.</span></p>
                 <p class="ps2"><span class="ts2">&nbsp;</span></p>
               </td>
               <td class="cell2">

@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?9814f727"></script>
+<script type="text/javascript" src="../js/settings.js?3f3185f0"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -126,6 +126,9 @@ body {
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">its spread puts Min and Max at the 1 % and 99 % points (standard deviation = (Max &minus; Min) / 4.65);</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">a parameter whose deterministic value is 0 stays at 0.</span></p>
                 <p class="ps4"><span class="ts6">This is the basis of material-balance history matching &mdash; see </span><a href="material-balance.htm" class="hs0">Material Balance</a><span class="ts6">, sections 9 and 10, for the workflow and the Material Balance dashboard.</span></p>
+                <p class="ps11"><span class="ts9">6.1 GeoX trials (Material Balance)</span></p>
+                <p class="ps4"><span class="ts6">If the prospect was evaluated in GeoX, the runs can use its trials instead of Precept's distributions. In &quot;Probabilistic distributions&quot;, choose &quot;Material Balance&quot;, tick &quot;GeoX trials&quot; and click &quot;Import GeoX trials...&quot;. Each run then takes one complete trial of the file, so the links GeoX made between the parameters are kept. The trials explorer shows the whole file, the trials the runs use and how they are sampled.</span></p>
+                <p class="ps4"><span class="ts6">&quot;Help me pick mid case&quot;, in the explorer, gives the values to type in a deterministic case. The trials are ranked on the recoverable oil when the file has it, else on STOIIP (&quot;Rank the trials on&quot;). Precept keeps those around the P50 and shows the one closest to the middle of the file on the other parameters, with each parameter's own P50 and percentile beside it. A real trial is better than the P50 of every parameter taken together, because those P50s do not form a case of the file.</span></p>
                 <p class="ps3"><span class="ts5">7. Number of runs</span></p>
                 <p class="ps4"><span class="ts6">Click &quot;Settings&quot; in the &quot;Forecast&quot; group of the main ribbon and enter &quot;Number of runs:&quot; in the &quot;Probabilistic&quot; box, then click &quot;Save Settings&quot;. Use at least 10 runs: the results charts only shade the runs by rank from 10 runs. More runs give a smoother distribution, but each run is a complete forecast, so the time grows with the number of runs.</span></p>
                 <p class="ps7"><img width="198" height="82" alt="" src="images/image(184).png" /></p>

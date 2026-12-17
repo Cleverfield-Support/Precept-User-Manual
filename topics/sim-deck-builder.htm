@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?9814f727"></script>
+<script type="text/javascript" src="../js/settings.js?3f3185f0"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -67,18 +67,19 @@ body {
                 <p><span class="ts4">&nbsp;</span></p>
                 <p class="ps3"><span class="ts5">1. Overview</span></p>
                 <p class="ps12"><span class="ts10">The deck builder builds a 3D reservoir model for the selected scenario and writes it as an ECLIPSE-format simulation deck (</span><span class="ts11">.DATA</span><span class="ts10">). It runs the deck with the Precept simulator (default) or OPM Flow, reads the results back into Precept as forecast profiles, and shows the model in 3D. The same deck is used by the coupled forecast (see </span><a href="sim-coupling.htm" class="hs2">Network - reservoir simulator coupling</a><span class="ts10">) and by the uncertainty studies (see </span><a href="experimental-design.htm" class="hs2">Experimental design</a><span class="ts10">).</span></p>
-                <p class="ps4"><span class="ts6">It works in two ways, chosen in the &quot;Model&quot; list at the top left:</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Conceptual model&quot; &mdash; Precept builds the whole deck: grid, rock and fluid properties, initial conditions, wells and SCHEDULE (sections 4 to 8).</span></p>
-                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Existing model&quot; &mdash; you already have a model (for example from Petrel): Precept writes only its forecast part &mdash; well openings and closures, drilling dates, well controls, and the completions of new wells on your grid (section 9).</span></p>
+                <p class="ps4"><span class="ts6">The model of a scenario comes from one of two places:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Built in Precept (a conceptual model): grid, rock and fluid properties, initial conditions, wells and SCHEDULE (sections 4 to 8). This is what a new scenario starts with.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Loaded from a DATA file you already have, for example from Petrel, with &quot;Start from scratch&quot; (section 9). Once it is loaded you work on it the same way: you can keep everything and only add the wells and the forecast, or also change its relative permeabilities, contacts and other properties.</span></p>
                 <p class="ps3"><span class="ts5">2. Opening the deck builder</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">1.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">In </span><a href="settings.htm" class="hs0">Settings</a><span class="ts6">, &quot;Pre / Post Processing&quot; box, tick &quot;3D Simulation model&quot;. This shows the &quot;3D Modelling&quot; group on the main ribbon. The list under the tick box (&quot;ECLIPSE 100&quot;, &quot;ECLIPSE 300&quot;, &quot;Intersect IX&quot;) sets the format of the forecast written for an existing model.</span></p>
+                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">1.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">In </span><a href="settings.htm" class="hs0">Settings</a><span class="ts6">, &quot;Pre / Post Processing&quot; box, tick &quot;3D Simulation model&quot;. This shows the &quot;3D Modelling&quot; group on the main ribbon. The list under the tick box is the simulator: &quot;Precept&quot; (default), &quot;OPM Flow&quot;, &quot;ECLIPSE 100&quot;, &quot;ECLIPSE 300&quot; or &quot;Intersect IX&quot;.</span></p>
                 <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">2.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Select the scenario in the main window.</span></p>
                 <p class="ps6"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Click &quot;3D model builder&quot; in the &quot;3D Modelling&quot; group. The window &quot;Reservoir Simulation - Deck Builder&quot; opens full screen.</span></p>
-                <p class="ps4"><span class="ts6">The same group has &quot;Eclipse Well Control&quot; (each well's control mode and targets written in the SCHEDULE &mdash; the same editor as &quot;Well control&quot; in the SCHEDULE section) and &quot;3D model visualization&quot; (the 3D viewer on the scenario's latest simulation results, see </span><a href="visualiser-3d.htm" class="hs0">3D visualiser</a><span class="ts6">).</span></p>
+                <p class="ps6"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">4.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Without a scenario: the Simulation module of the welcome window offers &quot;Open an existing Deck&quot; (a .DATA as it is: edit, run, plot, study) and &quot;Create a new model&quot; (a model built in Precept, kept in its own folder).</span></p>
+                <p class="ps4"><span class="ts6">The same group has &quot;Well control&quot; (each well's control mode and targets written in the SCHEDULE &mdash; the same window as in the SCHEDULE section) and &quot;3D model visualization&quot; (the 3D viewer on the scenario's latest simulation results, see </span><a href="visualiser-3d.htm" class="hs0">3D visualiser</a><span class="ts6">).</span></p>
                 <p class="ps3"><span class="ts5">3. The window</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Left: &quot;Model&quot; (&quot;Conceptual model&quot; / &quot;Existing model&quot;), &quot;Study&quot; (&quot;Deterministic&quot; / &quot;Probabilistic&quot; / &quot;Experimental design&quot;), then the &quot;Deck sections&quot; list. Click a section to edit it.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Left: the name of the DATA file when one was loaded, the &quot;Start from scratch&quot; button, then &quot;Study&quot; (&quot;Deterministic&quot; / &quot;Probabilistic&quot; / &quot;Experimental design&quot;) and the &quot;Deck sections&quot; list. Click a section to edit it.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Middle: the editor of the selected section.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Right: &quot;Produced ECLIPSE deck (.DATA)&quot; &mdash; the deck, updated live as you edit, with line numbers; the keyword of the selected section is highlighted. It is read-only (use &quot;Edit .DATA&quot; to hand-edit). The &#x2715; button hides the pane; it comes back when you open another section. When the ECLIPSE reference manual is available on the PC, a help strip under the deck explains the value under the mouse (&quot;Item n: ...&quot;, options, units, default).</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Right: the deck itself (.DATA), with line numbers. It is the file in the Simulation folder and you can edit it there: Ctrl+S saves. A value changed in a panel is written at once into its section of the deck, and the keywords you typed yourself are kept. Move the mouse over a value to see what it is (item, options, units, default). &quot;View a file...&quot; opens another file beside it without changing the model, &quot;Save as...&quot; writes a copy. The &#x2715; button hides the pane.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Bottom bar: the actions below.</span></p>
                 <div class="block0">
                   <table class="tbl3">
@@ -95,23 +96,7 @@ body {
                         <p class="ps9"><span class="ts6">Run settings</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">How the simulator is launched, the scenario's Simulation folder, the simulator manual, and the coupled-forecast settings (section 3.1).</span></p>
-                      </td>
-                    </tr>
-                    <tr class="row0">
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Generate .DATA</span></p>
-                      </td>
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Builds the deck from the inputs and writes it to the Simulation folder (section 6). On an existing model: &quot;Generate SCHEDULE and save DATA file&quot;.</span></p>
-                      </td>
-                    </tr>
-                    <tr class="row0">
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Edit .DATA</span></p>
-                      </td>
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Opens the deck in a separate editor (&quot;Edit - &lt;file&gt;&quot;). &quot;Save&quot; or Ctrl+S writes it. Conceptual model only.</span></p>
+                        <p class="ps9"><span class="ts6">The simulator, the scenario's Simulation folder, the simulator manual, and the coupled-forecast settings (section 3.1).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -119,23 +104,15 @@ body {
                         <p class="ps9"><span class="ts6">Run Deterministic</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Runs the deck with the selected simulator (section 7). Conceptual model only.</span></p>
+                        <p class="ps9"><span class="ts6">Runs the deck with the selected simulator (section 7), whether it was built in Precept or loaded from a file. Deterministic study only.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Run probabilistic / Experimental design</span></p>
+                        <p class="ps9"><span class="ts6">Generate ... DATA files / Run ... files</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">The study's button, shown for the Probabilistic and Experimental design studies. On an existing model: &quot;Generate probabilistic DATA files&quot; / &quot;Generate experimental design DATA files&quot;. See </span><a href="experimental-design.htm" class="hs0">Experimental design</a><span class="ts6">.</span></p>
-                      </td>
-                    </tr>
-                    <tr class="row0">
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Load results</span></p>
-                      </td>
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Reads the run's results into the scenario's forecast (section 8).</span></p>
+                        <p class="ps9"><span class="ts6">Shown for the Probabilistic and Experimental design studies instead of &quot;Run Deterministic&quot;. &quot;Generate probabilistic DATA files&quot; (or &quot;Generate experimental design DATA files&quot;) writes one deck per run; &quot;Run probabilistic files&quot; (or &quot;Run experimental design files&quot;) runs them, several at once. See </span><a href="experimental-design.htm" class="hs0">Experimental design</a><span class="ts6">.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -148,10 +125,18 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Charts</span></p>
+                        <p class="ps9"><span class="ts6">History match scoring</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Opens the scenario's forecast results charts.</span></p>
+                        <p class="ps9"><span class="ts6">Compares the run with the measured history. See </span><a href="sim-history-match.htm" class="hs0">History match scoring</a><span class="ts6">.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Plots</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Charts any field or well result of one or several runs. See </span><a href="sim-plots.htm" class="hs0">Simulation plots</a><span class="ts6">.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -164,25 +149,27 @@ body {
                     </tr>
                   </table>
                 </div>
-                <p class="ps4"><span class="ts6">Below the deck sections, &quot;PRT&quot; shows the run report of the last run (Ctrl+F to search, with &quot;Next&quot; / &quot;Prev&quot;), and &quot;MANUAL&quot; shows the simulator reference manual: the ECLIPSE HTML manual when it is installed (with MANUAL open, click a keyword in the deck to open its page), otherwise a PDF manual such as the OPM Flow one.</span></p>
-                <p class="ps4"><span class="ts6">Your inputs are saved per scenario when you generate the deck and when you close the window.</span></p>
+                <p class="ps4"><span class="ts6">Below the deck sections, &quot;PRT&quot; shows the report of the last run (Ctrl+F to search, with &quot;Next&quot; / &quot;Prev&quot;). For a run of the Precept simulator, &quot;Make PRT file anonymous&quot; writes a copy to send when a run has a problem, without your data (see </span><a href="precept-simulator.htm" class="hs0">Precept simulator</a><span class="ts6">, section 5). &quot;MANUAL&quot; shows the keyword reference: click a keyword in the deck to open its page.</span></p>
+                <p class="ps4"><span class="ts6">Your inputs are saved per scenario when you run the deck and when you close the window.</span></p>
                 <p class="ps11"><span class="ts9">3.1 Run settings &mdash; do this first</span></p>
-                <p class="ps4"><span class="ts6">Click &quot;Run settings&quot; (bottom left). The window &quot;Run settings - simulator command&quot; has:</span></p>
-                <p class="ps13"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts10">&quot;Local WSL (wsl.exe -&gt; flow)&quot; &mdash; the default: OPM Flow runs in WSL on this PC. Or &quot;Custom command (remote host / x86 box / cloud)&quot; &mdash; a command run through </span><span class="ts11">cmd /c</span><span class="ts10">, with the placeholders {wsldir} {dir} {wsldeck} {deck} {deckname}. It must leave &lt;deck name&gt;.RSM in the deck folder so that &quot;Load results&quot; can read it. This choice is saved for the PC, not per scenario.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulation folder (blank = app folder):&quot; &mdash; where the deck and all the simulation results of this scenario go (&quot;...&quot; to browse). A folder is required: without one, &quot;Generate .DATA&quot; and &quot;Run Deterministic&quot; stop with &quot;No Simulation folder is set for this scenario.&quot;.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulator manual (ECLIPSE install folder, e.g. C:\ecl, or a manual PDF):&quot; &mdash; optional; &quot;Folder...&quot; or &quot;PDF...&quot;. Used by the MANUAL section and the help strip.</span></p>
+                <p class="ps4"><span class="ts6">Click &quot;Run settings&quot; (bottom left). The window has:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulator&quot; &mdash; &quot;Precept&quot; (default, nothing to install), &quot;OPM Flow&quot;, or ECLIPSE / Intersect. With OPM Flow, the deck runs through &quot;Local WSL (wsl.exe -&gt; flow)&quot; on this PC, or through a &quot;Custom command (remote host / x86 box / cloud)&quot; run by cmd /c, with the placeholders {wsldir} {dir} {wsldeck} {deck} {deckname}; the command must leave &lt;deck name&gt;.RSM in the deck folder. The command is saved for the PC, not per scenario.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulation folder&quot; &mdash; where the deck and all the simulation files of this scenario go (&quot;...&quot; to browse). Use one folder per scenario. When you change it, Precept copies everything in the former folder (decks, include files, grid, map, results, study runs) to the new one and makes the copies point to each other; the former folder stays as it was. The probabilistic and experimental design runs follow the folder.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulator manual folder&quot; &mdash; optional, the folder where the ECLIPSE manual is installed. Used by the MANUAL section and the help under the mouse when the simulator is ECLIPSE.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Exp design / Probabilistic runs at once&quot; &mdash; how many runs of a study go at the same time; blank = chosen from the PC.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Coupled forecast (Settings &gt; Decline = Simulation):&quot; &mdash; &quot;Max passes per timestep:&quot; and &quot;Rate tolerance (%):&quot;, see </span><a href="sim-coupling.htm" class="hs0">coupling</a><span class="ts6">.</span></p>
                 <p class="ps4"><span class="ts6">Click &quot;Save&quot;. The folder and the coupling settings are stored per scenario.</span></p>
-                <p class="ps3"><span class="ts5">4. Conceptual model &mdash; the deck sections</span></p>
+                <p class="ps3"><span class="ts5">4. The deck sections of a model built in Precept</span></p>
                 <p class="ps4"><span class="ts6">The sections follow the order of an ECLIPSE deck: RUNSPEC, GRID, PROPS - PVT, PROPS - SCAL, SOLUTION, SUMMARY, SCHEDULE. The deck builder opens on GRID.</span></p>
                 <p class="ps11"><span class="ts9">4.1 RUNSPEC</span></p>
-                <p class="ps4"><span class="ts6">Written automatically: the dimensions come from GRID; the phases are oil, gas, water and dissolved gas; the deck units are FIELD for an oilfield asset and METRIC for a metric one; the START date is the scenario's forecast start.</span></p>
+                <p class="ps4"><span class="ts6">Written automatically: the dimensions come from GRID; the phases are oil, gas, water and dissolved gas; the deck units are FIELD for an oilfield asset and METRIC for a metric one; the START date is the scenario's forecast start, or the start of the history when there is one. In the Simulation module, the model takes the units of the grid file you import.</span></p>
                 <p class="ps11"><span class="ts9">4.2 GRID</span></p>
                 <p class="ps4"><span class="ts6">Choose the &quot;Method&quot;:</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Box model&quot; &mdash; a regular box of NX × NY × NZ cells with a flat top.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Isoclines map&quot; &mdash; a structured (corner-point) grid whose top surface is interpolated from depth contours you digitise on a structure-map image (section 4.3).</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Depth from colours&quot; &mdash; the same kind of grid, with the depth read from the colours of a colour-filled map instead of drawn contours (section 4.3).</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Crest from MB&quot; &mdash; a dome grid built from the material balance tables of the scenario's reservoir; the aquifer is modelled in cells. Type the reservoir top in the GRID &quot;Top depth&quot; box (it starts at the material balance datum); the initial pressure is at the datum.</span></p>
-                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Import grid file&quot; &mdash; pick a grid file (.GRDECL, .inc, .grid): it is copied to the Simulation folder and included in the deck as it is. If you cancel the file choice, the method goes back to &quot;Box model&quot;.</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Import grid file&quot; &mdash; a grid made elsewhere, for example exported from Petrel (section 4.4).</span></p>
                 <div class="block0">
                   <table class="tbl3">
                     <tr class="row0">
@@ -195,7 +182,7 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Cells in X (NX), Cells in Y (NY), Layers (NZ)</span></p>
+                        <p class="ps9"><span class="ts6">Cells in X (NX), Cells in Y (NY)</span></p>
                       </td>
                       <td class="cell0">
                         <p class="ps9"><span class="ts6">Number of cells in each direction.</span></p>
@@ -211,10 +198,10 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">DZ per layer (;)</span></p>
+                        <p class="ps9"><span class="ts6">Layers (top to bottom)</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Thickness of each layer, separated by semicolons (e.g. 20;30;50). The last value is used for any further layer.</span></p>
+                        <p class="ps9"><span class="ts6">The layer table: one row per layer, with its thickness, its number of cells in Z, porosity, NTG, kh and kv/kh. &quot;+ Add layer&quot; and &quot;&minus; Remove layer&quot; change the rows. Columns can be pasted from Excel, one at a time.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -227,35 +214,51 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Porosity, Permeability kh (mD), kv/kh ratio</span></p>
+                        <p class="ps9"><span class="ts6">Active, Barrier</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Uniform rock properties of every cell. Vertical permeability = kh × kv/kh. Right-click one of them to make it uncertain (&quot;Make uncertain / edit…&quot;, Probabilistic and Experimental design studies).</span></p>
+                        <p class="ps9"><span class="ts6">Two tick boxes of the layer table. &quot;Active&quot; unticked makes the layer's cells inactive, for a shale for example. &quot;Barrier&quot; stops all vertical flow through the base of the layer (MULTZ 0).</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">kh and kv/kh in the deck</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">The deck gives PERMX, copies it into PERMY and PERMZ with COPY, then multiplies PERMZ by kv/kh. When kh is made uncertain, only PERMX changes and the other two follow.</span></p>
                       </td>
                     </tr>
                   </table>
                 </div>
-                <p class="ps4"><span class="ts6">The &quot;3D preview&quot; on the right redraws the grid as you type.</span></p>
-                <p class="ps11"><span class="ts9">4.3 Building a grid from a structure map (&quot;Isoclines map&quot;)</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">1.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Load map&quot; &mdash; load the structure-map image (png, jpg, bmp).</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">2.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Set corners&quot; &mdash; click the map's top-left corner, then its bottom-right corner, and type their coordinates in &quot;TL X&quot;, &quot;TL Y&quot;, &quot;BR X&quot;, &quot;BR Y&quot;. UTM easting / northing (metres) or latitude / longitude in degrees both work; degrees are converted when the grid is built.</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Draw isocline&quot; &mdash; enter the contour's depth (TVDSS), click its points on the map, then &quot;Close isocline and save&quot;. Repeat for each contour (at least 3 points each). The contours are listed under &quot;Isoclines (TVDSS)&quot;; &quot;Delete isocline&quot; (or the Del key) removes the selected one.</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">4.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Draw model area&quot; &mdash; press at one corner of the model, drag and release at the opposite corner. The grid fills this rectangle: DX = width / NX, DY = height / NY. Without a model area the grid covers the contours plus a margin.</span></p>
-                <p class="ps14"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">5.</span><span style="display: inline-block; width: 20px"></span><span class="ts10">&quot;Build grid&quot; &mdash; interpolates the top surface from the contours and writes the corner-point geometry file </span><span class="ts11">MODEL_GRID.GRDECL</span><span class="ts10">&nbsp;to the Simulation folder; the deck includes it. The layers follow the top surface with the DZ thicknesses.</span></p>
+                <p class="ps4"><span class="ts6">To make a property uncertain, right-click its value in the table, or the title of its column for all the layers. The 3D preview follows every change, and can be coloured by property or by cell size (DX, DY, DZ).</span></p>
+                <p class="ps11"><span class="ts9">4.3 Building a grid from a structure map (&quot;Isoclines map&quot; and &quot;Depth from colours&quot;)</span></p>
+                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">1.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Load new map&quot; &mdash; load the map image (png, jpg, bmp) and place it in its &quot;Map setup&quot; window: either two reference points with their coordinates (two wells, or two corners of the map), or &quot;Set X / Y scale&quot;, where you click two labelled ticks of an axis or the two ends of the scale bar. UTM (metres) or latitude / longitude in degrees both work.</span></p>
+                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">2.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">In the same window, &quot;Draw model area&quot; &mdash; press at one corner of the model, drag and release at the opposite corner: the grid fills this rectangle. &quot;Draw outline&quot; limits the active cells to the reservoir, and &quot;Exclude area&quot; leaves out a part inside it.</span></p>
+                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Isoclines map: &quot;Draw isocline&quot; &mdash; enter the contour's depth (TVDSS), click its points on the map, then &quot;Close isocline and save&quot;. Repeat for each contour (at least 3 points each). &quot;Load isoclines...&quot; reads them from a CSV file instead (Contour, Depth, X, Y), and &quot;Isoclines from AI...&quot; gives the prompt to ask an AI for that file.</span></p>
+                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">4.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Depth from colours: &quot;Set colour scale&quot; &mdash; click the two ends of the map's colour bar, then give the depth of a few colours, for example at the ticks of the bar or at wells. Precept reads the depth of every pixel from its colour. Check the result at depths you know before you use it.</span></p>
+                <p class="ps6"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">5.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Build grid&quot; &mdash; makes the top surface and writes the corner-point geometry file &lt;deck&gt;_GRID.GRDECL in the Simulation folder; the deck includes it. The layers follow the top surface with the thicknesses of the layer table.</span></p>
                 <p class="ps4"><span class="ts6">&quot;+&quot;, &quot;-&quot; and &quot;Fit&quot; zoom the map; &quot;Show map&quot; shows or hides the image. A status line under the map says what to do next. On an isoclines grid, the map position of each placed well is written back to the well's X / Y in the network (one way: moving a well on the map in the deck builder updates the network, not the other way round).</span></p>
-                <p class="ps11"><span class="ts9">4.4 PROPS - PVT</span></p>
+                <p class="ps11"><span class="ts9">4.4 Importing a grid and its properties (&quot;Import grid file&quot;)</span></p>
+                <p class="ps4"><span class="ts6">Pick the grid file, or all the files of a grid that comes in several. Precept reads .GRDECL and text include files, .GRID and .EGRID files (binary or text, from a simulator or from Petrel), and the grid of a .DATA. A single GRDECL is included in the deck as it is; the others are written as one GRDECL in the Simulation folder. The geometry of an imported grid cannot be changed in the layer table.</span></p>
+                <p class="ps4"><span class="ts6">A grid file may or may not hold the rock properties. When it has porosity, NTG or permeability, they are used cell by cell. When it has none, either type one value per layer in the layer table, or load them:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Load properties...&quot; &mdash; reads porosity (PORO), NTG, permeability (PERMX, PERMY, PERMZ) and equilibration regions (EQLNUM) from GRDECL or text files, a .DATA, or the .INIT file of a run. You can load several files one after the other. A property loaded from a file is no longer shown in the layer table; the ones not loaded stay editable.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">From an .INIT file, Precept also reads the faults and the barriers between regions. They are kept as transmissibility multipliers, so you can still change the permeability, or make it uncertain, afterwards. Keep the .EGRID of the run beside the .INIT: it holds the connections across the faults.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">With several equilibration regions, SOLUTION shows one row per region for its contacts and pressure. An empty cell takes the value of the first region.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The loaded data are written beside the deck: &lt;deck&gt;_PROPS.GRDECL, &lt;deck&gt;_REGIONS.GRDECL and &lt;deck&gt;_MULT.GRDECL. To stop using one of them, delete its INCLUDE in the deck.</span></p>
+                <p class="ps4"><span class="ts6">Units: a grid in metres can be used in an oilfield asset and the other way round. For a scenario, the file is converted to the asset's units; in the Simulation module, the whole model changes to the units of the grid file. A message says which.</span></p>
+                <p class="ps11"><span class="ts9">4.5 PROPS - PVT</span></p>
                 <p class="ps4"><span class="ts6">A black-oil PVT generated from correlations, for this scenario's model (independent of the Material Balance PVT):</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Pb, Rs, Bo correlation&quot;: Glaso (default) or Standing.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Oil gravity (&deg;API)&quot;, &quot;Gas gravity (air = 1)&quot;, &quot;Solution GOR Rs&quot;, &quot;Reservoir temp&quot;, &quot;Water salinity (ppm)&quot;, &quot;Pressure min&quot;, &quot;Pressure max&quot; &mdash; in the asset's units.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Generate PVT&quot; regenerates the table (it is also regenerated when you leave a field). The table shows pressure, bubble point, GOR, oil / gas / water density, viscosity, formation volume factor and compressibility, and Z. It is written to the deck as PVTO, PVDG, PVTW and DENSITY.</span></p>
-                <p class="ps11"><span class="ts9">4.5 PROPS - SCAL</span></p>
+                <p class="ps11"><span class="ts9">4.6 PROPS - SCAL</span></p>
                 <p class="ps4"><span class="ts6">Two relative-permeability tables, each with its chart: &quot;Water / oil rel-perm (SWOF)&quot; (Sw, Krw, Kro) and &quot;Gas / oil rel-perm (SGOF)&quot; (Sg, Krg, Kro). Use &quot;+&quot; / &quot;&minus;&quot; to add or remove a point, edit the values in the table, or drag the points on the chart. The first (connate) point can only move vertically.</span></p>
-                <p class="ps11"><span class="ts9">4.6 SOLUTION</span></p>
+                <p class="ps11"><span class="ts9">4.7 SOLUTION</span></p>
                 <p class="ps4"><span class="ts6">The initial equilibrium (EQUIL): &quot;Datum depth (TVDSS)&quot;, &quot;Initial pressure at datum&quot;, &quot;Gas-oil contact GOC (TVDSS)&quot; and &quot;Oil-water contact OWC (TVDSS)&quot;, in the asset's units (pressure in gauge). The &quot;3D preview - OWC (blue) / GOC (red)&quot; shows the contacts on the grid. The initial pressure and the contacts can be made uncertain by right-click. The deck also asks the simulator to report the initial oil and gas in place and to save the 3D results monthly, for the 3D viewer.</span></p>
-                <p class="ps11"><span class="ts9">4.7 SUMMARY</span></p>
-                <p class="ps4"><span class="ts6">A default set of field and well results (rates, cumulatives, water cut, GOR, gas-lift, THP, BHP, pressure around each well, injection, oil and gas in place) &mdash; what Precept reads back with &quot;Load results&quot;. Nothing to enter.</span></p>
-                <p class="ps11"><span class="ts9">4.8 SCHEDULE</span></p>
-                <p class="ps4"><span class="ts6">The SCHEDULE is written from the scenario's own forecast inputs when you click &quot;Generate .DATA&quot;. The section gives access to the editors it uses:</span></p>
+                <p class="ps11"><span class="ts9">4.8 SUMMARY</span></p>
+                <p class="ps4"><span class="ts6">A default set of field and well results (rates, cumulatives, water cut, GOR, gas-lift, THP, BHP, pressure around each well, injection, oil and gas in place). Nothing to enter.</span></p>
+                <p class="ps11"><span class="ts9">4.9 SCHEDULE</span></p>
+                <p class="ps4"><span class="ts6">Each button writes an include file in the INCLUDE folder (COMPDAT, VLPs, history, forecast) and includes it in the deck's SCHEDULE. Nothing else of the SCHEDULE is changed. In a scenario:</span></p>
                 <div class="block0">
                   <table class="tbl3">
                     <tr class="row0">
@@ -284,10 +287,18 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
+                        <p class="ps9"><span class="ts6">History SCHEDULE</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">The wells' production history up to the forecast start, as WCONHIST / WCONINJH: for each well, control periods with their frequency and what is imposed (a rate, the BHP or the THP).</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
                         <p class="ps9"><span class="ts6">Well control</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Each well's control mode and targets (oil, water, gas, liquid, reservoir-fluid, BHP, THP), VFP table and artificial-lift quantity; injectors' type, control mode and targets.</span></p>
+                        <p class="ps9"><span class="ts6">Each well's control mode and targets at the start of the forecast. The mode is picked from a list (table below).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -300,31 +311,57 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Constraints vs time</span></p>
+                        <p class="ps9"><span class="ts6">Time-varying well control and constraints</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Time-varying constraints (see </span><a href="constraintsvstime.htm" class="hs0">Constraints changes vs time</a><span class="ts6">).</span></p>
-                      </td>
-                    </tr>
-                    <tr class="row0">
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Conversions / new profiles</span></p>
-                      </td>
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Well conversions and new profiles (see </span><a href="conversions.htm" class="hs0">Well conversion</a><span class="ts6">).</span></p>
+                        <p class="ps9"><span class="ts6">Changes later in the forecast: a new control mode, target or limit from a date (see </span><a href="constraintsvstime.htm" class="hs0">Constraints changes vs time</a><span class="ts6">).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Link VLP files</span></p>
+                        <p class="ps9"><span class="ts6">Zonal shifting</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Pick one or more VLP / VFP files (.vfp, .ecl, .inc, .txt); each is included at the top of the SCHEDULE so the wells can use their tables. The label lists the linked files; right-click it to clear the list.</span></p>
+                        <p class="ps9"><span class="ts6">Opens or shuts the zones of a well over time. The zones are K ranges, set in the &quot;Skin and zones table&quot; of the COMPDAT view.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Conversions</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Well conversions, for example a producer turned into an injector (see </span><a href="conversions.htm" class="hs0">Well conversion</a><span class="ts6">).</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Manual SCHEDULE events</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Your own keywords at their dates (RPTRST, WTEST, WEFAC ...), merged into the history and the forecast.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Generate Forecast SCHEDULE</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Writes the forecast from the inputs above to INCLUDE\&lt;deck&gt;_FORECAST.SCH. Click it again after a change of these inputs.</span></p>
                       </td>
                     </tr>
                   </table>
                 </div>
                 <p class="ps4"><span class="ts6">The wells of the deck are the wells of the scenario's network, with the same names. In the deck the injected gas does not re-dissolve into the oil.</span></p>
+                <p class="ps11"><span class="ts9">4.10 Well control modes</span></p>
+                <p class="ps4"><span class="ts6">The mode is what drives the well; the other values of its row stay as limits, and the simulator switches to a limit when the well reaches it.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Producers: &quot;ORAT&quot; oil rate, &quot;LRAT&quot; liquid rate, &quot;WRAT&quot; water rate, &quot;GRAT&quot; gas rate, &quot;RESV&quot; reservoir volume rate, &quot;BHP&quot; minimum bottom-hole pressure, &quot;Drawdown&quot;, &quot;THP&quot; tubing-head pressure (needs a VLP table).</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Injectors: &quot;RATE&quot; injection rate, &quot;RESV&quot; reservoir volume rate, &quot;BHP&quot; maximum bottom-hole pressure, &quot;dP above Pres&quot;, &quot;THP&quot;, and &quot;GRUP&quot; when the field sets the rate (the produced gas reinjected).</span></p>
+                <p class="ps4"><span class="ts6">With &quot;Drawdown&quot;, enter the drawdown in the &quot;BHP / Drawdown&quot; column. The well produces at a bottom-hole pressure equal to the reservoir pressure around it minus this value, so its BHP goes down as the reservoir depletes. For example, with 500 psi and a reservoir pressure of 4,800 psia, the well starts at 4,300 psia; when the pressure has dropped to 4,000 psia, it flows at 3,500 psia. With &quot;dP above Pres&quot;, an injector's value is how far its BHP may go above the reservoir pressure, for example to stay below the fracture pressure.</span></p>
+                <p class="ps4"><span class="ts6">ECLIPSE has no drawdown control, so &quot;Generate Forecast SCHEDULE&quot; writes it as a UDQ: a quantity the simulator calculates (WBP9, the pressure of the cells around the well, minus the drawdown), used as the BHP limit in WCONPROD or WCONINJE. The Precept simulator applies it inside every time step, so the drawdown is held exactly. OPM Flow and ECLIPSE calculate it at the end of a time step and use it in the next one: with monthly time steps and a pressure that changes by 200 psi a month, the real drawdown is about 200 psi away from the value entered. When the forecast starts on the first day of the deck, the wells stay shut for 0.01 day so that the first value exists.</span></p>
+                <p class="ps4"><span class="ts6">To change it later in the forecast, use &quot;Max Drawdown&quot; or &quot;Max dP above Pres&quot; in &quot;Time-varying well control and constraints&quot;.</span></p>
+                <p class="ps11"><span class="ts9">4.11 Dates and restarts of the forecast</span></p>
+                <p class="ps4"><span class="ts6">The forecast SCHEDULE has one date per time step of the scenario. A restart (the pressures and saturations of every cell, which the 3D view shows) is written on the forecast start, then once a year, to keep the result files small. For more 3D steps, add your own RPTRST in &quot;Manual SCHEDULE events&quot;, for example &quot;BASIC=5 FREQ=1&quot; for one a month.</span></p>
+                <p class="ps4"><span class="ts6">Before the forecast start, the file only holds the wells not drilled yet, as SHUT. The wells already producing are controlled by the history (WCONHIST) until that date, and get their WCONPROD on it.</span></p>
                 <p class="ps3"><span class="ts5">5. WELLS &mdash; placing wells and drawing trajectories</span></p>
                 <p class="ps4"><span class="ts6">Click &quot;COMPDAT&quot; in the SCHEDULE section. The view shows the &quot;Wells&quot; list on the left and three views: the top view of the grid (top left), the structure map (top right, isoclines grid only) and a cross-section (bottom). In every view the mouse wheel zooms, dragging empty space pans and a double-click fits the view.</span></p>
                 <p class="ps11"><span class="ts9">5.1 Placing a well</span></p>
@@ -348,12 +385,13 @@ body {
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Edit: drag an end handle, drag the interval to slide it, or right-click &gt; &quot;Edit this interval ...&quot;.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Remove: right-click &gt; &quot;Remove isolated interval (...)&quot;.</span></p>
                 <p class="ps11"><span class="ts9">5.5 Connections written to the deck (COMPDAT)</span></p>
-                <p class="ps4"><span class="ts6">Click &quot;Generate COMPDAT&quot; (it also runs with &quot;Generate .DATA&quot;) to write the wells' WELSPECS and COMPDAT to INCLUDE\&lt;deck&gt;_COMPDAT_EXISTING.INC and _COMPDAT_FUTURE.INC, on the current grid. Every COMPDAT record writes all its items: well, I, J, K1, K2, status, saturation table (1*), connection factor (item 8), wellbore diameter (item 9, 8.5 in / 0.216 m), Kh (item 10, 1*), skin (item 11) and penetration direction (item 13).</span></p>
+                <p class="ps4"><span class="ts6">Click &quot;Generate COMPDAT&quot; to write the wells' WELSPECS and COMPDAT to INCLUDE\&lt;deck&gt;_COMPDAT_EXISTING.INC and _COMPDAT_FUTURE.INC, on the current grid. Every COMPDAT record writes all its items: well, I, J, K1, K2, status, saturation table (1*), connection factor (item 8), wellbore diameter (item 9, 8.5 in / 0.216 m), Kh (item 10, 1*), skin (item 11) and penetration direction (item 13).</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A vertical well open over whole layers: one record for its layers K1 to K2, direction Z.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A vertical well open part-way into a layer, or with isolated intervals: one record per layer.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A deviated or horizontal well: one record per grid cell crossed, every cell it crosses (no threshold: a cell clipped over 1 % of its length gets 1 % of the factor), direction X, Y or Z along which it crosses the largest share of the cell. The connected stretches are drawn in Precept blue on the cross-section.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A cell (or layer) whose drilled part is all behind an isolated interval is written SHUT with its full factor, so it can be re-opened later.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">No connection in an inactive cell (outside the outer isocline, above the crest, a layer unticked in the layer table).</span></p>
+                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A comment above COMPDAT names the deviated and the horizontal wells whose connection factors Precept calculated, for example &quot;-- BP003: horizontal, connection factors from the length drilled in each cell&quot;. The other wells have 1* there (section 5.6).</span></p>
                 <p class="ps11"><span class="ts9">5.6 Connection factor and skin</span></p>
                 <p class="ps4"><span class="ts6">The connection factor (item 8) is the well index between the wellbore and the cell. It comes from the cell's permeability and geometry, Peaceman's formula: CF = c . 2&pi; . k.h / (ln(r0 / rw) + S), with k.h the permeability-thickness across the well, r0 the equivalent radius of the cell (from its size and its permeability anisotropy), rw the wellbore radius and S the skin. NTG scales the thickness. c is 0.001127 in FIELD units, 0.008527 in METRIC.</span></p>
                 <p class="ps4"><span class="ts6">Who computes it:</span></p>
@@ -362,37 +400,36 @@ body {
                 <p class="ps4"><span class="ts6">The rule both simulators apply: when item 8 holds a number, it is used as it is and item 11 is ignored - this is why Precept puts the skin INSIDE the factors it computes.</span></p>
                 <p class="ps4"><span class="ts6">Skin per well: right-click the well (top view or cross-section), type the value in the &quot;Skin&quot; box under the well type (Vertical / Deviated / Horizontal well) and press Enter (or just close the menu). A positive skin is formation damage, a negative one stimulation (acid, fracture). The well's information box shows it (Skin 5). Click &quot;Generate COMPDAT&quot; to write it. A well the deck defines itself (a deck opened as it is) has no Skin box: its COMPDAT is edited in the deck.</span></p>
                 <p class="ps4"><span class="ts6">When a computed item 8 is recalculated - a number in the deck does not follow a later change of permeability by itself:</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Generate COMPDAT / Generate .DATA: every factor computed again from the current grid.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Generate COMPDAT: every factor computed again from the current grid.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">An edit of the layer table (permeability, NTG, Kv/Kh, layers): the deck's _COMPDAT_*.INC files are rewritten at once.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Probabilistic and experimental design runs of a model built in Precept: each run writes its own COMPDAT include in its run folder, with the factors computed from THAT run's permeability and NTG (and the wells' skin); the model's own files are left as saved.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Probabilistic and experimental design runs of an existing (client) model: every COMPDAT record with a numeric item 8, in the deck and its SCHEDULE includes, is rescaled for each run by the ratio of Peaceman's term with the run's permeability over the base one, for its cell and direction, its skin (item 11) included. Records with item 8 defaulted are left to the simulator.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Probabilistic and experimental design runs of a model loaded from a DATA file: when the permeability is uncertain, every COMPDAT record with a numeric item 8, in the deck and its SCHEDULE includes, is rescaled for each run by the ratio of Peaceman's term with the run's permeability over the base one, for its cell and direction, its skin (item 11) included. Records with item 8 defaulted are left to the simulator.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A hand edit of PERMX / PERMY / PERMZ / NTG in the deck (or a MULTIPLY): NOT followed by the numeric factors - click Generate COMPDAT again.</span></p>
                 <p class="ps4"><span class="ts6">The cross-section can show the fluid zones, the grid and the contacts (&quot;Show fluids&quot;, &quot;Show grid&quot;, &quot;Show GOC&quot;, &quot;Show OWC&quot;); &quot;Vertical exaggeration&quot; sets its vertical scale (Auto fills the panel).</span></p>
-                <p class="ps3"><span class="ts5">6. Generate .DATA</span></p>
-                <p class="ps4"><span class="ts6">Click &quot;Generate .DATA&quot;. If no VLP file is linked, Precept warns that wells on THP control need VFP tables (&quot;Generate the deck anyway?&quot;). The progress window &quot;Generating .DATA&quot; shows the stages:</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">1.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Saving inputs ...&quot;</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">2.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Placing wells on the grid (COMPDAT) ...&quot;</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Building the SCHEDULE ...&quot;</span></p>
-                <p class="ps6"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">4.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">&quot;Writing &lt;scenario&gt;.DATA ...&quot;</span></p>
-                <p class="ps12"><span class="ts10">The deck is written to the Simulation folder as </span><span class="ts11">&lt;scenario&gt;.DATA</span><span class="ts10">&nbsp;(characters other than letters, digits, - and _ become _), and always overwrites the previous one &mdash; including hand edits made with &quot;Edit .DATA&quot;. To keep a hand-edited deck, run it without generating again.</span></p>
-                <p class="ps3"><span class="ts5">7. Running OPM Flow &mdash; &quot;Run Deterministic&quot;</span></p>
-                <p class="ps4"><span class="ts6">&quot;Run Deterministic&quot; runs the deck that is on disk, as it is &mdash; it never regenerates it. If there is no deck yet, Precept asks you to click &quot;Generate .DATA&quot; first. If OPM Flow cannot be found in WSL, the window &quot;Precept - OPM Flow setup&quot; gives the one-time installation steps (see </span><a href="simulation.htm" class="hs0">Reservoir simulation</a><span class="ts6">, requirements).</span></p>
-                <p class="ps4"><span class="ts6">The window &quot;Run simulation - &lt;scenario&gt;&quot; streams the simulator's output live. At the end its status reads &quot;Simulation finished. Click 'Load results' to import the profiles.&quot; or &quot;Simulation exited with code N - check the log.&quot;. When the error names a line of the deck, &quot;Show error line&quot; highlights it in red in the deck pane. Closing the window stops the run. The full run report is in the &quot;PRT&quot; section.</span></p>
-                <p class="ps3"><span class="ts5">8. Load results, charts and 3D</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">1.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Click &quot;Load results&quot; (in the run window or the bottom bar).</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">2.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">In &quot;Load simulation results&quot;, choose the forecast case to write into: &quot;Low&quot;, &quot;Mid&quot; (default) or &quot;High&quot;, then &quot;Load&quot;.</span></p>
-                <p class="ps6"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">The progress window &quot;Saving simulation results&quot; names each well. A summary lists every well loaded and its number of time steps.</span></p>
-                <p class="ps4"><span class="ts6">Each well's simulated rates are saved as the scenario's forecast and as its decline curves (potentials) for the chosen case, with its THP, BHP and reservoir pressure; the field total is saved with the field pressure. The initial oil and gas in place are saved as the case's hydrocarbon in place (Low = 1P, Mid = 2P, High = 3P). Then click &quot;Charts&quot; for the profiles, or &quot;3D model&quot; for the 3D viewer (pressure and saturations over time).</span></p>
-                <p class="ps4"><span class="ts6">The bottom bar holds &quot;History match scoring&quot; (see History match scoring), &quot;Plots&quot; (see Simulation plots) and &quot;Load results to Precept Db&quot;. Forecast charts stay in the main window.</span></p>
-                <p class="ps3"><span class="ts5">9. Existing model</span></p>
-                <p class="ps4"><span class="ts6">Choose &quot;Existing model&quot; in &quot;Model&quot;. Your model (grid, properties, fluids, history) stays as it is; Precept writes only the forecast part, in the format chosen in Settings (ECLIPSE 100, ECLIPSE 300 or Intersect IX). The sections become &quot;EXISTING MODEL&quot; and, in the Deterministic study, &quot;SCHEDULE&quot;.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">EXISTING MODEL: &quot;Simulation deck&quot; &mdash; &quot;Browse...&quot; to your .DATA (or Intersect .afi). Its grid is read from the deck (from its last run's grid file next to it, or from its GRID section); a line shows the grid size, active cells and extent, or why it could not be read. &quot;Compare with another deck...&quot; shows two decks side by side with the differences highlighted. The SCHEDULE is generated from the scenario's forecast start.</span></p>
-                <p class="ps13"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts10">The right pane becomes &quot;Your deck (.DATA)&quot;: you can edit it in place (Ctrl+S saves; the original is kept once as </span><span class="ts11">&lt;deck&gt;.DATA.bak</span><span class="ts10">). Right-click a line &gt; &quot;Include a file here...&quot; inserts INCLUDE statements; double-click an INCLUDE line to open that file.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">SCHEDULE: the same editors as in section 4.8; new wells are placed and drawn on your own grid (section 5), and their connections are computed on your cells.</span></p>
-                <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Generate SCHEDULE and save DATA file&quot; writes the forecast into your deck, between the markers &quot;-- ==== Precept forecast - BEGIN ...&quot; and &quot;-- ==== Precept forecast - END ====&quot;. Edit your deck above or below this block, not inside it: it is rewritten each time. You run the deck on your own cluster; &quot;Run Deterministic&quot; is not offered for an existing model.</span></p>
-                <p class="ps11"><span class="ts9">9.1 Keyword browser and locked sections (Simulation module)</span></p>
-                <p class="ps4"><span class="ts6">Beside the deck, the keyword browser shows the sections and keywords as a tree (SCHEDULE keywords under their DATES), with a search box: a click goes to the line. It follows the tab in front and collapses to a strip.</span></p>
-                <p class="ps4"><span class="ts6">For an existing deck opened in the Simulation module, right-click GRID, PROPS, SOLUTION or SCHEDULE in &quot;Deck sections&quot; and choose &quot;Lock&quot;: Precept then changes none of that section's keywords (for SCHEDULE, it writes no SCHEDULE file nor INCLUDE). The section's panel says it is locked. &quot;Unlock&quot; in the same menu lets you edit it from its panel again. The locks are kept in the deck's .precept settings file beside the deck.</span></p>
+                <p class="ps3"><span class="ts5">6. The deck file</span></p>
+                <p class="ps4"><span class="ts6">The deck is the file &lt;scenario&gt;.DATA in the Simulation folder (characters other than letters, digits, - and _ become _). There is no &quot;Generate .DATA&quot; step: Precept writes each section again when you change one of its inputs, and the SCHEDULE buttons write their include files. You can edit the same file on the right at any time. &quot;Run Deterministic&quot; asks to save your edits first.</span></p>
+                <p class="ps3"><span class="ts5">7. Running the deck &mdash; &quot;Run Deterministic&quot;</span></p>
+                <p class="ps4"><span class="ts6">&quot;Run Deterministic&quot; runs the deck that is on disk, as it is, with the selected simulator: the </span><a href="precept-simulator.htm" class="hs0">Precept simulator</a><span class="ts6">&nbsp;by default, or OPM Flow. If OPM Flow cannot be found in WSL, the window &quot;Precept - OPM Flow setup&quot; gives the one-time installation steps (see </span><a href="simulation.htm" class="hs0">Reservoir simulation</a><span class="ts6">, requirements).</span></p>
+                <p class="ps4"><span class="ts6">The run window shows the date reached and the progress, and &quot;Plots&quot; opens on the results written so far. When an error names a line of the deck, &quot;Show error line&quot; highlights it in red in the deck. Closing the window stops the run, after a confirmation. The full report is in the &quot;PRT&quot; section.</span></p>
+                <p class="ps3"><span class="ts5">8. Using the results in the forecast</span></p>
+                <p class="ps4"><span class="ts6">&quot;Run Deterministic&quot; in the deck builder is for checking the model: it saves nothing in the scenario's forecast. To use the simulated profiles in the forecast, set &quot;Decline&quot; to &quot;Simulation&quot; in Settings, then click &quot;Deterministic&quot; on the main ribbon. With &quot;Full coupling&quot; unticked (the default), Precept runs the deck once, saves each well's profiles as its decline curves for the chosen case, and runs the network forecast on them. With &quot;Full coupling&quot; ticked, the simulator runs at every time step (see </span><a href="sim-coupling.htm" class="hs0">coupling</a><span class="ts6">).</span></p>
+                <p class="ps4"><span class="ts6">The oil and gas initially in place are saved as the hydrocarbon in place of the case (Low = 1P, Mid = 2P, High = 3P). &quot;3D model&quot; opens the 3D viewer, with the pressures and saturations over time.</span></p>
+                <p class="ps3"><span class="ts5">9. Starting again, or loading a DATA file</span></p>
+                <p class="ps4"><span class="ts6">&quot;Start from scratch&quot; (top left) replaces the model of the scenario. Precept asks &quot;Do you really want to start from scratch?&quot;, then offers two choices:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Conceptual model&quot; &mdash; a new model built in Precept, from the default values.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Load a DATA file...&quot; &mdash; a model you already have (.DATA). Precept makes a copy named after the scenario, with the paths of its include files kept right; the file you picked is never changed. An Intersect .afi file is used where it is.</span></p>
+                <p class="ps4"><span class="ts6">Nothing is kept from the former model: grid, fluids, relative permeabilities, contacts, map, places and completions of the wells, history periods, uncertainties and settings are all cleared. Only the Simulation folder stays the same. The former files remain in that folder under the name &lt;deck&gt;_before_&lt;date and time&gt;, so they can be loaded again with &quot;Load a DATA file...&quot;. The wells, the network and the production data of the scenario are not touched; the wells have to be placed on the new grid.</span></p>
+                <p class="ps11"><span class="ts9">9.1 Locked sections</span></p>
+                <p class="ps4"><span class="ts6">In a model loaded from a DATA file, GRID, PROPS and SOLUTION are locked at first: Precept shows them, read-only, and changes none of their keywords. SCHEDULE is open, so the wells and the forecast can be added at once. To change the relative permeabilities, the contacts or another property, right-click the section in &quot;Deck sections&quot; and choose &quot;Unlock&quot;; &quot;Lock&quot; in the same menu protects it again. With SCHEDULE locked, Precept writes no SCHEDULE file and no INCLUDE. The choice is remembered with the model.</span></p>
+                <p class="ps4"><span class="ts6">The locks concern the panels. The text of the deck on the right can always be edited by hand.</span></p>
+                <p class="ps4"><span class="ts6">Relative permeability tables that sit in an include file are shown but not rewritten, because the file may be shared with the original model: edit them in that file.</span></p>
+                <p class="ps11"><span class="ts9">9.2 The deck pane</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The keyword browser beside the deck shows the sections and keywords as a tree (SCHEDULE keywords under their dates), with a search box: a click goes to the line.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Double-click an INCLUDE line to open that file. Right-click an empty line &gt; &quot;Include a file here...&quot; adds an INCLUDE.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Compare...&quot; shows two decks side by side with the differences highlighted.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Problems in the deck (a missing slash or quote, a keyword the simulator does not use) are listed under it: click one to go to the line.</span></p>
+                <p class="ps11"><span class="ts9">9.3 In the Simulation module</span></p>
+                <p class="ps4"><span class="ts6">&quot;Open an existing Deck&quot; opens a .DATA where it is, with no scenario and nothing written to the Precept database. The sections are locked in the same way. The settings of the deck (locks, uncertainties, study, folders) are kept in a small file beside it, with the extension .precept: send it with the deck to keep them.</span></p>
                 <p class="ps3"><span class="ts5">10. Files in the Simulation folder</span></p>
                 <div class="block0">
                   <table class="tbl3">
@@ -409,39 +446,55 @@ body {
                         <p class="ps15"><span class="ts11">&lt;scenario&gt;.DATA</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">The deck (conceptual model).</span></p>
+                        <p class="ps9"><span class="ts6">The deck: built in Precept, or the copy of the DATA file you loaded.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps15"><span class="ts11">MODEL_GRID.GRDECL</span></p>
+                        <p class="ps9"><span class="ts6">&lt;deck&gt;_GRID.GRDECL</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">The corner-point geometry of an isoclines grid, included by the deck.</span></p>
-                      </td>
-                    </tr>
-                    <tr class="row0">
-                      <td class="cell0">
-                        <p class="ps15"><span class="ts11">&lt;scenario&gt;.RSM, .PRT, .EGRID, .INIT, .UNRST</span></p>
-                      </td>
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">The run's outputs: summary read by &quot;Load results&quot;, run report, grid, initial properties and 3D results.</span></p>
+                        <p class="ps9"><span class="ts6">The corner-point geometry of a grid made from a map, included by the deck.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps15"><span class="ts11">mc\real_nnn, ed\run_nnn</span></p>
+                        <p class="ps9"><span class="ts6">&lt;deck&gt;_PROPS / _REGIONS / _MULT.GRDECL</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Probabilistic realizations and experimental-design runs (see </span><a href="experimental-design.htm" class="hs0">Experimental design</a><span class="ts6">).</span></p>
+                        <p class="ps9"><span class="ts6">Properties, equilibration regions, and faults and barriers loaded on an imported grid (section 4.4).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps15"><span class="ts11">&lt;scenario&gt;_COUPLED.DATA, COUPLING_LOG.txt</span></p>
+                        <p class="ps9"><span class="ts6">&lt;deck&gt;.MAP</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Written by a coupled forecast (see </span><a href="sim-coupling.htm" class="hs0">coupling</a><span class="ts6">).</span></p>
+                        <p class="ps9"><span class="ts6">The structure map and its colour scale.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">&lt;scenario&gt;.SMSPEC, .UNSMRY, .RSM, .PRT, .EGRID, .INIT, .UNRST</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">The results of the run: summary, report, grid, initial properties and 3D results.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Probabilistic, Exp design</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">The folders of the probabilistic and experimental design runs (see </span><a href="experimental-design.htm" class="hs0">Experimental design</a><span class="ts6">).</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">COUPLING_LOG.txt</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">The log of a coupled forecast (see </span><a href="sim-coupling.htm" class="hs0">coupling</a><span class="ts6">).</span></p>
                       </td>
                     </tr>
                   </table>

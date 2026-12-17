@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?9814f727"></script>
+<script type="text/javascript" src="../js/settings.js?3f3185f0"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -66,12 +66,15 @@ body {
                 <p><span class="ts3">N</span><span class="ts3">etwork &harr; reservoir simulator coupling</span></p>
                 <p><span class="ts4">&nbsp;</span></p>
                 <p class="ps3"><span class="ts5">1. Overview &mdash; what the coupling does</span></p>
-                <p class="ps4"><span class="ts6">In a coupled forecast the reservoir is a 3D simulation model run by OPM Flow, instead of a material-balance tank. Precept still does everything it does in a Material Balance forecast &mdash; well lift curves (VLP), the gathering network, the facility constraints and the optimiser &mdash; but at every forecast time step it asks the simulator how the reservoir answers to the wells' operating conditions, and uses that answer as each well's inflow.</span></p>
+                <p class="ps4"><span class="ts6">In a coupled forecast the reservoir is a 3D simulation model instead of a material-balance tank. Precept still does everything it does in a Material Balance forecast &mdash; well lift curves (VLP), the gathering network, the facility constraints and the optimiser &mdash; but at every forecast time step it asks the simulator how the reservoir answers to the wells' operating conditions, and uses that answer as each well's inflow.</span></p>
                 <p class="ps4"><span class="ts6">The two models are solved together, time step by time step, until they agree on every well's rate. The result is a forecast that honours both the surface network (back-pressures, capacities, choking, shut-ins) and the 3D reservoir physics (pressure depletion around each well, water and gas breakthrough, injection support).</span></p>
                 <p class="ps4"><span class="ts6">The simulation model is the deck built for the scenario in the 3D model builder (see </span><a href="sim-deck-builder.htm" class="hs0">Simulation deck builder</a><span class="ts6">). For the overall picture, see </span><a href="simulation.htm" class="hs0">Reservoir simulation</a><span class="ts6">.</span></p>
                 <p class="ps3"><span class="ts5">2. Turning it on</span></p>
                 <p class="ps4"><span class="ts6">Open </span><a href="settings.htm" class="hs0">Settings</a><span class="ts6">&nbsp;and, in the &quot;Potentials&quot; box, set &quot;Decline&quot; to &quot;Simulation&quot;. The setting is saved per scenario. A &quot;Simulation&quot; scenario uses the same well and network models as a &quot;Material Balance&quot; scenario (see </span><a href="material-balance.htm" class="hs0">Material Balance</a><span class="ts6">) &mdash; the simulator replaces only the tank.</span></p>
-                <p class="ps4"><span class="ts6">Then run the forecast as usual with &quot;Deterministic&quot; on the main ribbon.</span></p>
+                <p class="ps4"><span class="ts6">Below it, &quot;Full coupling&quot; chooses how the model is used:</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Unticked (the default): the deck is run once, on its own. The profiles of its wells are saved as their decline curves for the chosen case (Low, Mid or High), and the network forecast runs on these curves. It is fast, and enough when the network does not change the reservoir behaviour much. The wells follow the controls written in the deck.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Ticked: the simulator runs at each time step of the forecast, together with the network, as described on this page. It is slower, and needed when back-pressure, facility limits or shut-ins change what the reservoir does.</span></p>
+                <p class="ps4"><span class="ts6">Then run the forecast as usual with &quot;Deterministic&quot; on the main ribbon. Precept uses the scenario's simulator: the Precept simulator by default, or OPM Flow.</span></p>
                 <p class="ps3"><span class="ts5">3. Requirements</span></p>
                 <p class="ps4"><span class="ts6">Precept checks these when the forecast starts. A &quot;Simulation&quot; scenario never falls back to material balance: if one of them is not met, a message explains why and the forecast is stopped (&quot;The forecast was stopped.&quot;).</span></p>
                 <div class="block0">
@@ -118,7 +121,7 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">The scenario's .DATA deck, built in the 3D model builder (conceptual model): grid, PVT, relative permeabilities, initial conditions and the wells placed on the grid. Its SCHEDULE must use DATES (the builder always does) and contain the wells (WELSPECS).</span></p>
+                        <p class="ps9"><span class="ts6">The scenario's .DATA deck in the Simulation folder, built in the 3D model builder or loaded from a file. Its SCHEDULE must use DATES (Precept's always does) and contain the wells (WELSPECS).</span></p>
                       </td>
                       <td class="cell0">
                         <p class="ps9"><span class="ts6">&quot;No simulation deck found: ... Generate it in the 3D model builder first.&quot; or &quot;The simulation deck can't be used for the coupling: ...&quot;</span></p>
@@ -126,7 +129,7 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">OPM Flow installed in WSL on this PC. The coupling always runs flow through WSL, even when &quot;Run settings&quot; is set to a custom command.</span></p>
+                        <p class="ps9"><span class="ts6">Only if the scenario's simulator is OPM Flow: flow installed in WSL on this PC. The coupling then runs flow through WSL, even when &quot;Run settings&quot; is set to a custom command.</span></p>
                       </td>
                       <td class="cell0">
                         <p class="ps9"><span class="ts6">&quot;The simulator failed on &lt;date&gt; (pass n): ...&quot;</span></p>
@@ -135,16 +138,15 @@ body {
                   </table>
                 </div>
                 <p class="ps4"><span class="ts6">The wells are matched by name: a well of the Precept network is coupled only if the deck has a well of the same name. Network wells that are not in the deck keep Precept's own (material-balance) inflow.</span></p>
-                <p class="ps3"><span class="ts5">4. Before the first time step &mdash; the deck is regenerated</span></p>
-                <p class="ps4"><span class="ts6">When the forecast starts, Precept first regenerates the scenario's deck from the 3D model builder inputs, exactly as &quot;Generate .DATA&quot; does: the wells are placed again on the current grid (COMPDAT) and the SCHEDULE is rebuilt from the scenario's current drilling sequence, shutdowns and constraints. A progress window &quot;Generating .DATA&quot; shows the stages. This way a shutdown or a drilling-date change made since the deck was last generated is taken into account.</span></p>
-                <p class="ps4"><span class="ts7">Hand edits made to the .DATA (&quot;Edit .DATA&quot;) are overwritten at this point, as with &quot;Generate .DATA&quot;.</span><span class="ts6">&nbsp;If the deck cannot be regenerated, the message &quot;Could not regenerate the simulation deck (SCHEDULE) before the coupled run: ... The forecast was not started.&quot; appears.</span></p>
+                <p class="ps3"><span class="ts5">4. Before the first time step &mdash; the deck</span></p>
+                <p class="ps4"><span class="ts6">The forecast uses the deck that is in the Simulation folder, as it is: your edits by hand are kept. Precept does not write it again. If you changed the drilling sequence, the shutdowns or the constraints since, open the 3D model builder and click SCHEDULE &gt; &quot;Generate Forecast SCHEDULE&quot; first.</span></p>
                 <p class="ps3"><span class="ts5">5. What happens at each time step</span></p>
                 <p class="ps7"><img width="760" height="560" alt="" src="images/fig_sim_coupling_loop.png" /></p>
                 <p class="ps4"><span class="ts7">Figure 1 &mdash; The coupling loop for one forecast time step. Precept and the simulator pass controls and inflow back and forth until their rates agree; the accepted step becomes the restart point of the next one.</span></p>
                 <p class="ps4"><span class="ts6">For each forecast time step:</span></p>
                 <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">1.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Network solve. Precept computes the wells' potentials, solves the network pressures and runs the optimiser, exactly as in a Material Balance forecast (including the network pressure / allocation loop, see </span><a href="network-hydraulics.htm" class="hs0">Network hydraulics</a><span class="ts6">). The result is a choke opening and a rate for every well.</span></p>
                 <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">2.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Controls to the simulator. Each coupled well receives one control: a producer the optimiser leaves fully open runs on a bottom-hole pressure &mdash; Precept's own BHP, from its VLP at the solved manifold pressure; a producer choked back runs on its allocated oil rate (with the manifold pressure as THP limit); a well the optimiser closes is shut. Injectors run on their allocated water or gas injection rate, or are shut. The deck's own limits for the well (BHP limit, VFP table, artificial lift) are kept. Only controls that change are written.</span></p>
-                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Simulator run. OPM Flow runs this time step only, restarting from the end of the previous accepted step. The deck's own events at that date (new wells, shut-ins, control changes) are applied first.</span></p>
+                <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">3.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Simulator run. The simulator runs this time step only, restarting from the end of the previous accepted step. The deck's own events at that date (new wells, shut-ins, control changes) are applied first.</span></p>
                 <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">4.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Inflow back to Precept. For each well Precept reads the simulator's answer: the average rates over the step, the bottom-hole pressure and the pressure of the cells around the well. From them it derives the well's productivity index (liquid rate ÷ drawdown), its injectivity (water injectors) or its c factor with n = 1 (gas injectors), and its water cut and GOR. These replace the well's inflow and reservoir pressure in Precept.</span></p>
                 <p class="ps5"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">5.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Convergence check. Precept compares, well by well, its allocated rate (liquid for producers, injection for injectors) with the simulator's. The mismatch is the largest difference, in % of Precept's rate (a floor of 50 per day stops nearly-shut wells from dominating). If it is within the &quot;Rate tolerance (%)&quot;, the step is accepted.</span></p>
                 <p class="ps6"><span style="font-family: 'Segoe UI'; font-size: 10pt; color: Black">6.</span><span style="display: inline-block; width: 20px"></span><span class="ts6">Otherwise Precept re-solves the same time step with the new inflow (potentials, network, optimiser) and runs the simulator again &mdash; a new pass &mdash; until the rates agree or &quot;Max passes per timestep&quot; is reached. If a pass changes nothing (same mismatch as the previous one), more passes cannot help and the loop stops early.</span></p>
@@ -163,7 +165,7 @@ body {
                 <p class="ps3"><span class="ts5">7. Following the run &mdash; the &quot;Coupled run&quot; window</span></p>
                 <p class="ps4"><span class="ts6">When the coupling starts, a window &quot;Coupled run - &lt;scenario&gt;&quot; opens next to the forecast progress bar:</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The status line shows the date, the step (&quot;step i of n&quot;) and the pass being run.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The log lists the deck, the settings and the coupled wells, then one line per pass with its run time and mismatch &mdash; and, when the mismatch is above the tolerance, the worst well with Precept's rate, the simulator's rate and the simulator's BHP. OPM Flow's own output is streamed in between.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">The log lists the deck, the settings and the coupled wells, then one line per pass with its run time and mismatch &mdash; and, when the mismatch is above the tolerance, the worst well with Precept's rate, the simulator's rate and the simulator's BHP. The simulator's own output is shown in between.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">At the end the status reads &quot;Finished - N simulator runs, M steps not converged (log: COUPLING_LOG.txt)&quot;.</span></p>
                 <p class="ps4"><span class="ts6">&quot;Close&quot; closes the window only; it does not stop the forecast. To stop the run, click &quot;Stop&quot; on the forecast progress bar: the simulator is stopped too, and nothing is saved. A single simulator run that lasts more than 30 minutes is stopped and stops the forecast.</span></p>
                 <p class="ps3"><span class="ts5">8. Outputs</span></p>
@@ -188,10 +190,10 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps15"><span class="ts11">&lt;scenario&gt;_COUPLED.DATA</span></p>
+                        <p class="ps9"><span class="ts6">&lt;scenario&gt;.SMSPEC, .UNSMRY, .UNRST ...</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">The coupled run as one deck, in the Simulation folder, with its simulator outputs (.RSM, .PRT, .EGRID, .UNRST...). &quot;3D model visualization&quot; opens the most recent results, so after a coupled run it shows this one. The scenario name is made file-safe (characters other than letters, digits, - and _ become _).</span></p>
+                        <p class="ps9"><span class="ts6">The results of the coupled run as one continuous simulation, in the Simulation folder, under the name of the scenario: they replace the results of the last standalone run. &quot;3D model visualization&quot; and &quot;Plots&quot; open them. The scenario name is made file-safe (characters other than letters, digits, - and _ become _).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -229,7 +231,7 @@ body {
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;no change between passes, stopped&quot; in the log usually means the simulator honours a limit that Precept does not know about (for example a BHP limit, or a well that cannot deliver its allocation). Look at the worst well named on the line above.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Many steps not converged: raise &quot;Max passes per timestep&quot;, or loosen &quot;Rate tolerance (%)&quot; slightly. Each extra pass is one more simulator run, so the run time grows with them.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">A simulator failure stops the forecast with the date and pass, and points to the run report (.PRT) of the failing pass in the Simulation folder.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Before a long coupled run, generate the deck and run it once with &quot;Run Deterministic&quot; in the 3D model builder, to check that the model initialises and runs on its own.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Before a long coupled run, run the deck once with &quot;Run Deterministic&quot; in the 3D model builder, to check that the model initialises and runs on its own.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Gas lift stays Precept's: it is applied in Precept's well models, not simulated.</span></p>
                 <p class="ps2"><span class="ts2">&nbsp;</span></p>
               </td>

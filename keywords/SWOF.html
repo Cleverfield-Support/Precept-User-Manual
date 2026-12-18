@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SWOF - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612180735"></head>
+<title>SWOF - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612180745"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -180,7 +180,7 @@
 <main><div class="doc">
 <div class="eyebrow">PROPS section</div><h1>SWOF</h1><div class="sub">Water-oil saturation functions</div>
 <p>How easily water and oil flow when both are in the rock, versus the water saturation Sw. Relative permeability is the fraction of the rock&#x27;s permeability a phase gets: 1 = it flows as if alone, 0 = it does not flow. The first row is the connate water (Swl, water that never moves, krw 0); the last rows reach the residual oil (oil that stays behind, krow 0). The capillary pressure Pcow sets the water-oil transition zone above the contact.</p>
-<div class="precept"><b>In Precept.</b> PROPS - SCAL section, Water / oil (SWOF) table: the points you type, paste from Excel or drag on the chart (Sw, Krw, Kro), one table per rock type (Rock type list). Each layer&#x27;s rock type is set in the Rock type of each layer table. When your curve stops before Sw 1 (at the residual oil), Precept adds a last row at Sw 0.9999: krow 0, krw as at the end of your curve, so the water zone starts full of water. Pcow is written 0, except when the initial water comes from a file: then a reference curve, scaled in each cell (see SWATINIT). When SWOF and SGOF do not fit, a red warning shows under the gas / oil chart: click it to fit the SGOF to the SWOF. Pasting a SWOF that does not fit the SGOF offers the same.</div>
+<div class="precept"><b>In Precept.</b> PROPS - SCAL section, Water / oil (SWOF) table: the points you type, paste from Excel or drag on the chart (Sw, Krw, Kro, and Pcow), one table per rock type (Rock type list). Each layer&#x27;s rock type is set in the Rock type of each layer table. When your curve stops before Sw 1 (at the residual oil), Precept adds a last row at Sw 0.9999: krow 0, krw as at the end of your curve, so the water zone starts full of water. Pcow, the fourth column (psi or bar, the asset&#x27;s pressure unit), is optional: your capillary pressure, from the lab for example, shown in the chart to the right of the rel-perm chart and written as you give it. Left empty, Precept writes 0 (a sharp contact), or a reference curve when the initial water comes from a file (see SWATINIT). When SWOF and SGOF do not fit, a red warning shows under the gas / oil chart: click it to fit the SGOF to the SWOF. Pasting a SWOF that does not fit the SGOF offers the same.</div>
 <h2>Layout</h2><p>Rows of  Sw krw krow Pcow; one table per rock type, each ended by /.</p>
 <h2>Columns</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>FIELD units</th><th>METRIC units</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Sw</td><td>Water saturation, increasing from the connate value</td><td class="u"></td><td class="u"></td><td class="d"></td></tr>

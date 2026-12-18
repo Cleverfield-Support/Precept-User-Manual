@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HAFWL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612180827"></head>
+<title>HAFWL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612180829"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -182,7 +182,7 @@
 <div class="eyebrow">SOLUTION section</div><h1>HAFWL</h1><div class="sub">Height above free water level (geomodel property)</div>
 <p>Not a simulator keyword: a property a geomodel (Petrel, for example) exports, one value per cell, the height of the cell above the free water level, in the depth unit. Below the free water level it is 0 (or negative). Precept reads it to find the free water level of each compartment: each cell&#x27;s depth plus its height above the level gives the level itself, the same in every cell of a compartment when the geomodel used one level. The deck never holds HAFWL: the level found is written as the OWC of EQUIL (item 3).</p>
 <div class="precept"><b>In Precept.</b> SOLUTION section, next to the Free water level FWL box: From HAFWL... (shown for an imported grid). Pick the geomodel&#x27;s HAFWL file (.GRDECL, .INC, .PROP, .GRD or .TXT); Precept fills the FWL box, and with several compartments the FWL column of the compartment table, one level per compartment. The box keeps its value after: type over it to change it.</div>
-<h2>Layout</h2><p>The keyword HAFWL, then one value per cell in the grid&#x27;s order (I fastest, then J, then K), n*value repeats allowed, ending with /. The file has the same cells as the grid loaded in GRID (NX x NY x NZ values).</p>
+<h2>Layout</h2><p>A name, then one value per cell in the grid&#x27;s order (I fastest, then J, then K), n*value repeats allowed, ending with /. The file has the same cells as the grid loaded in GRID (NX x NY x NZ values). The name is the property&#x27;s name in the geomodel (Petrel writes it as the keyword): HAFWL is read first; with no HAFWL, a file holding one array of one value per cell is read whatever its name (HEIGHT_ABOVE_FWL, for example). Two or more such arrays and no HAFWL: export the height alone, or name it HAFWL.</p>
 <h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
           I=1  I=2  I=3               I=1  I=2  I=3
   J = 1     1    2    3       J = 1     7    8    9

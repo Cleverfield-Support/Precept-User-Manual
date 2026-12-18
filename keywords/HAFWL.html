@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HAFWL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612180829"></head>
+<title>HAFWL - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612180835"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -192,7 +192,7 @@ HAFWL
   120.5 118.2 115.0 111.7
    95.5  93.2  90.0  86.7
    2*0  1.4 0 /</pre>
-<h2>Notes</h2><ul><li>The free water level of a compartment is the median of its cells&#x27; depth + height, over the cells with a height above 0. If those values spread more than 15 ft (5 m), Precept still takes the median and warns: the heights may be in another unit, or the compartments have different levels and their EQLNUM is not loaded yet.</li><li>The free water level is where the oil and water pressures are equal. The contact seen in the wells is higher by the entry height of the rock (its Pcow at Sw 1 divided by the water - oil gradient): with no Pcow in the SWOF the two are the same depth.</li></ul>
+<h2>Notes</h2><ul><li>The free water level of a compartment is the median of its cells&#x27; depth + height, over the cells with a height above 0. Precept supports one flat contact per compartment: when those values spread more than 15 ft (5 m), the contact does not look flat, and Precept says so and replaces it with a flat level at the median. Check first that the heights are in the grid&#x27;s depth unit and that the compartments (EQLNUM) are loaded when their levels differ. A really tilted contact (a flowing aquifer, for example) is not modelled yet.</li><li>The free water level is where the oil and water pressures are equal. The contact seen in the wells is higher by the entry height of the rock (its Pcow at Sw 1 divided by the water - oil gradient): with no Pcow in the SWOF the two are the same depth.</li></ul>
 <h2>See also</h2><p class="rel"><a href="EQUIL.html">EQUIL</a><a href="SWATINIT.html">SWATINIT</a><a href="EQLNUM.html">EQLNUM</a><a href="SWOF.html">SWOF</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

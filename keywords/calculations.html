@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the simulator calculates - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612191031"></head>
+<body>
+<header><a class="brand" href="welcome.html">Deck keywords</a>
+<a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
+<nav><input id="q" type="search" placeholder="Find a keyword" aria-label="Find a keyword">
+<a href="welcome.html" data-k="" style="font-family:inherit">Welcome</a>
+<a href="calculations.html" data-k="" class="on" style="font-family:inherit">How it calculates</a>
+<a href="index.html" data-k="" style="font-family:inherit">Contents</a>
+<h4>RUNSPEC</h4>
+<a href="DIMENS.html" data-k="DIMENS">DIMENS</a>
+<a href="DISGAS.html" data-k="DISGAS">DISGAS</a>
+<a href="ENDSCALE.html" data-k="ENDSCALE">ENDSCALE</a>
+<a href="EQLDIMS.html" data-k="EQLDIMS">EQLDIMS</a>
+<a href="EQLOPTS.html" data-k="EQLOPTS">EQLOPTS</a>
+<a href="FIELD.html" data-k="FIELD">FIELD</a>
+<a href="GAS.html" data-k="GAS">GAS</a>
+<a href="GRIDOPTS.html" data-k="GRIDOPTS">GRIDOPTS</a>
+<a href="METRIC.html" data-k="METRIC">METRIC</a>
+<a href="NUPCOL.html" data-k="NUPCOL">NUPCOL</a>
+<a href="OIL.html" data-k="OIL">OIL</a>
+<a href="PARALLEL.html" data-k="PARALLEL">PARALLEL</a>
+<a href="START.html" data-k="START">START</a>
+<a href="TABDIMS.html" data-k="TABDIMS">TABDIMS</a>
+<a href="TITLE.html" data-k="TITLE">TITLE</a>
+<a href="TRACERS.html" data-k="TRACERS">TRACERS</a>
+<a href="UDADIMS.html" data-k="UDADIMS">UDADIMS</a>
+<a href="UDQDIMS.html" data-k="UDQDIMS">UDQDIMS</a>
+<a href="UNIFIN.html" data-k="UNIFIN">UNIFIN</a>
+<a href="UNIFOUT.html" data-k="UNIFOUT">UNIFOUT</a>
+<a href="VAPOIL.html" data-k="VAPOIL">VAPOIL</a>
+<a href="VFPIDIMS.html" data-k="VFPIDIMS">VFPIDIMS</a>
+<a href="VFPPDIMS.html" data-k="VFPPDIMS">VFPPDIMS</a>
+<a href="WATER.html" data-k="WATER">WATER</a>
+<a href="WELLDIMS.html" data-k="WELLDIMS">WELLDIMS</a>
+<a href="WSEGDIMS.html" data-k="WSEGDIMS">WSEGDIMS</a>
+<h4>GRID</h4>
+<a href="ACTNUM.html" data-k="ACTNUM">ACTNUM</a>
+<a href="ADD.html" data-k="ADD">ADD</a>
+<a href="ADDREG.html" data-k="ADDREG">ADDREG</a>
+<a href="ADDZCORN.html" data-k="ADDZCORN">ADDZCORN</a>
+<a href="BOX.html" data-k="BOX">BOX</a>
+<a href="COORD.html" data-k="COORD">COORD</a>
+<a href="COPY.html" data-k="COPY">COPY</a>
+<a href="COPYREG.html" data-k="COPYREG">COPYREG</a>
+<a href="DX.html" data-k="DX">DX</a>
+<a href="DXV.html" data-k="DXV">DXV</a>
+<a href="DY.html" data-k="DY">DY</a>
+<a href="DYV.html" data-k="DYV">DYV</a>
+<a href="DZ.html" data-k="DZ">DZ</a>
+<a href="DZV.html" data-k="DZV">DZV</a>
+<a href="ENDBOX.html" data-k="ENDBOX">ENDBOX</a>
+<a href="EQUALREG.html" data-k="EQUALREG">EQUALREG</a>
+<a href="EQUALS.html" data-k="EQUALS">EQUALS</a>
+<a href="FAULTS.html" data-k="FAULTS">FAULTS</a>
+<a href="FLUXNUM.html" data-k="FLUXNUM">FLUXNUM</a>
+<a href="GRIDUNIT.html" data-k="GRIDUNIT">GRIDUNIT</a>
+<a href="INIT.html" data-k="INIT">INIT</a>
+<a href="MAPAXES.html" data-k="MAPAXES">MAPAXES</a>
+<a href="MAPUNITS.html" data-k="MAPUNITS">MAPUNITS</a>
+<a href="MAXVALUE.html" data-k="MAXVALUE">MAXVALUE</a>
+<a href="MINPV.html" data-k="MINPV">MINPV</a>
+<a href="MINVALUE.html" data-k="MINVALUE">MINVALUE</a>
+<a href="MULTFLT.html" data-k="MULTFLT">MULTFLT</a>
+<a href="MULTIPLY.html" data-k="MULTIPLY">MULTIPLY</a>
+<a href="MULTIREG.html" data-k="MULTIREG">MULTIREG</a>
+<a href="MULTNUM.html" data-k="MULTNUM">MULTNUM</a>
+<a href="MULTPV.html" data-k="MULTPV">MULTPV</a>
+<a href="MULTX.html" data-k="MULTX">MULTX</a>
+<a href="MULTX-.html" data-k="MULTX-">MULTX-</a>
+<a href="MULTY.html" data-k="MULTY">MULTY</a>
+<a href="MULTY-.html" data-k="MULTY-">MULTY-</a>
+<a href="MULTZ.html" data-k="MULTZ">MULTZ</a>
+<a href="MULTZ-.html" data-k="MULTZ-">MULTZ-</a>
+<a href="NTG.html" data-k="NTG">NTG</a>
+<a href="OPERNUM.html" data-k="OPERNUM">OPERNUM</a>
+<a href="PERMX.html" data-k="PERMX">PERMX</a>
+<a href="PERMY.html" data-k="PERMY">PERMY</a>
+<a href="PERMZ.html" data-k="PERMZ">PERMZ</a>
+<a href="PINCH.html" data-k="PINCH">PINCH</a>
+<a href="PORO.html" data-k="PORO">PORO</a>
+<a href="SPECGRID.html" data-k="SPECGRID">SPECGRID</a>
+<a href="TOPS.html" data-k="TOPS">TOPS</a>
+<a href="ZCORN.html" data-k="ZCORN">ZCORN</a>
+<h4>EDIT</h4>
+<a href="ADD.html" data-k="ADD">ADD</a>
+<a href="ADDREG.html" data-k="ADDREG">ADDREG</a>
+<a href="EQUALREG.html" data-k="EQUALREG">EQUALREG</a>
+<a href="EQUALS.html" data-k="EQUALS">EQUALS</a>
+<a href="MAXVALUE.html" data-k="MAXVALUE">MAXVALUE</a>
+<a href="MINVALUE.html" data-k="MINVALUE">MINVALUE</a>
+<a href="MULTIPLY.html" data-k="MULTIPLY">MULTIPLY</a>
+<a href="MULTIREG.html" data-k="MULTIREG">MULTIREG</a>
+<a href="PORV.html" data-k="PORV">PORV</a>
+<a href="TRANX.html" data-k="TRANX">TRANX</a>
+<a href="TRANY.html" data-k="TRANY">TRANY</a>
+<a href="TRANZ.html" data-k="TRANZ">TRANZ</a>
+<h4>PROPS</h4>
+<a href="DENSITY.html" data-k="DENSITY">DENSITY</a>
+<a href="KRG.html" data-k="KRG">KRG</a>
+<a href="KRGR.html" data-k="KRGR">KRGR</a>
+<a href="KRO.html" data-k="KRO">KRO</a>
+<a href="KRORG.html" data-k="KRORG">KRORG</a>
+<a href="KRORW.html" data-k="KRORW">KRORW</a>
+<a href="KRW.html" data-k="KRW">KRW</a>
+<a href="KRWR.html" data-k="KRWR">KRWR</a>
+<a href="PPCWMAX.html" data-k="PPCWMAX">PPCWMAX</a>
+<a href="PVDG.html" data-k="PVDG">PVDG</a>
+<a href="PVTO.html" data-k="PVTO">PVTO</a>
+<a href="PVTW.html" data-k="PVTW">PVTW</a>
+<a href="ROCK.html" data-k="ROCK">ROCK</a>
+<a href="SCALECRS.html" data-k="SCALECRS">SCALECRS</a>
+<a href="SGCR.html" data-k="SGCR">SGCR</a>
+<a href="SGFN.html" data-k="SGFN">SGFN</a>
+<a href="SGL.html" data-k="SGL">SGL</a>
+<a href="SGOF.html" data-k="SGOF">SGOF</a>
+<a href="SGU.html" data-k="SGU">SGU</a>
+<a href="SOF3.html" data-k="SOF3">SOF3</a>
+<a href="SOGCR.html" data-k="SOGCR">SOGCR</a>
+<a href="SOWCR.html" data-k="SOWCR">SOWCR</a>
+<a href="SWATINIT.html" data-k="SWATINIT">SWATINIT</a>
+<a href="SWCR.html" data-k="SWCR">SWCR</a>
+<a href="SWFN.html" data-k="SWFN">SWFN</a>
+<a href="SWL.html" data-k="SWL">SWL</a>
+<a href="SWOF.html" data-k="SWOF">SWOF</a>
+<a href="SWU.html" data-k="SWU">SWU</a>
+<a href="TOLCRIT.html" data-k="TOLCRIT">TOLCRIT</a>
+<a href="TRACER.html" data-k="TRACER">TRACER</a>
+<h4>REGIONS</h4>
+<a href="EQLNUM.html" data-k="EQLNUM">EQLNUM</a>
+<a href="FIPNUM.html" data-k="FIPNUM">FIPNUM</a>
+<a href="PVTNUM.html" data-k="PVTNUM">PVTNUM</a>
+<a href="SATNUM.html" data-k="SATNUM">SATNUM</a>
+<h4>SOLUTION</h4>
+<a href="EQUIL.html" data-k="EQUIL">EQUIL</a>
+<a href="HAFWL.html" data-k="HAFWL">HAFWL</a>
+<a href="PBVD.html" data-k="PBVD">PBVD</a>
+<a href="RESTART.html" data-k="RESTART">RESTART</a>
+<a href="RPTRST.html" data-k="RPTRST">RPTRST</a>
+<a href="RPTSOL.html" data-k="RPTSOL">RPTSOL</a>
+<a href="RSVD.html" data-k="RSVD">RSVD</a>
+<a href="THPRES.html" data-k="THPRES">THPRES</a>
+<h4>SUMMARY</h4>
+<a href="RUNSUM.html" data-k="RUNSUM">RUNSUM</a>
+<a href="SEPARATE.html" data-k="SEPARATE">SEPARATE</a>
+<a href="SUMMARY_vectors.html" data-k="SUMMARY VECTORS">SUMMARY vectors</a>
+<h4>SCHEDULE</h4>
+<a href="COMPDAT.html" data-k="COMPDAT">COMPDAT</a>
+<a href="COMPORD.html" data-k="COMPORD">COMPORD</a>
+<a href="DATES.html" data-k="DATES">DATES</a>
+<a href="DRSDT.html" data-k="DRSDT">DRSDT</a>
+<a href="GCONINJE.html" data-k="GCONINJE">GCONINJE</a>
+<a href="GCONPROD.html" data-k="GCONPROD">GCONPROD</a>
+<a href="GRUPTREE.html" data-k="GRUPTREE">GRUPTREE</a>
+<a href="PRIORITY.html" data-k="PRIORITY">PRIORITY</a>
+<a href="RPTRST.html" data-k="RPTRST">RPTRST</a>
+<a href="SKIPREST.html" data-k="SKIPREST">SKIPREST</a>
+<a href="TSTEP.html" data-k="TSTEP">TSTEP</a>
+<a href="TUNING.html" data-k="TUNING">TUNING</a>
+<a href="UDQ.html" data-k="UDQ">UDQ</a>
+<a href="VFPINJ.html" data-k="VFPINJ">VFPINJ</a>
+<a href="VFPPROD.html" data-k="VFPPROD">VFPPROD</a>
+<a href="WCONHIST.html" data-k="WCONHIST">WCONHIST</a>
+<a href="WCONINJE.html" data-k="WCONINJE">WCONINJE</a>
+<a href="WCONINJH.html" data-k="WCONINJH">WCONINJH</a>
+<a href="WCONPROD.html" data-k="WCONPROD">WCONPROD</a>
+<a href="WECON.html" data-k="WECON">WECON</a>
+<a href="WEFAC.html" data-k="WEFAC">WEFAC</a>
+<a href="WELOPEN.html" data-k="WELOPEN">WELOPEN</a>
+<a href="WELSPECS.html" data-k="WELSPECS">WELSPECS</a>
+<a href="WELTARG.html" data-k="WELTARG">WELTARG</a>
+<a href="WHISTCTL.html" data-k="WHISTCTL">WHISTCTL</a>
+<a href="WPIMULT.html" data-k="WPIMULT">WPIMULT</a>
+<a href="WRFT.html" data-k="WRFT">WRFT</a>
+<a href="WRFTPLT.html" data-k="WRFTPLT">WRFTPLT</a>
+<a href="WTEST.html" data-k="WTEST">WTEST</a>
+<h4>Any section</h4>
+<a href="END.html" data-k="END">END</a>
+<a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
+</nav>
+<main><div class="doc">
+<div class="eyebrow">Precept simulator</div><h1 style="font-family:inherit">How the simulator calculates</h1>
+<p class="lead">What happens between two dates of the SCHEDULE: the equations the Precept simulator writes for every cell, how it solves them (Newton iterations, the linear solver) and how it picks its time steps. Knowing this helps to read the run log and to understand why a run slows down.</p>
+<h2>1. The model in one paragraph</h2>
+<p>The reservoir is cut into cells (the grid). In each cell the simulator follows three quantities: the oil pressure, the water saturation Sw, and either the gas saturation Sg (when the cell holds free gas) or the dissolved gas Rs (when the oil is undersaturated). It moves forward in time by <b>time steps</b>. At each step it looks for the pressures and saturations at the <b>end</b> of the step such that, in every cell, the water, the oil and the gas are all accounted for. That is the conservation of mass. A model of 100,000 active cells has 300,000 unknowns, found together at every step.</p>
+<h2>2. Conservation of mass</h2>
+<p>For each cell and each component (water, oil, gas), over one time step:</p>
+<pre>  what the cell holds at the end of the step
+- what it held at the start of the step
+= what flowed in from its neighbours - what flowed out to them
+- what the wells took out (or + what they injected)</pre>
+<p>The amounts are counted in surface volumes (stb of oil, Mscf of gas, stb of water), so that a barrel is the same barrel wherever it goes:</p>
+<div class="tablewrap"><table><thead><tr><th>Component</th><th>Held in a cell</th></tr></thead><tbody><tr><td>Water</td><td>PV x Sw / Bw</td></tr><tr><td>Oil</td><td>PV x So / Bo</td></tr><tr><td>Gas</td><td>PV x Sg / Bg (free gas) + Rs x PV x So / Bo (gas dissolved in the oil)</td></tr></tbody></table></div>
+<p>PV is the cell's pore volume: its bulk volume x PORO x NTG (x MULTPV), which grows a little with pressure through the rock compressibility (ROCK). So = 1 - Sw - Sg. Bo, Bg, Bw and Rs come from the PVT tables (PVTO, PVDG, PVTW) at the cell's pressure. The gas dissolved in the oil travels with the oil, so oil flowing out of a cell also carries gas.</p>
+<p>When the two sides of the balance differ, the difference is the cell's <b>residual</b>, its error. Solving a time step means bringing the residual of every cell, for every component, close to zero.</p>
+<h2>3. Flow between two cells (Darcy)</h2>
+<p>The flow of each phase between two neighbouring cells is:</p>
+<pre>  flow = T x (kr / (mu x B)) x (P1 - P2 - rho x g x (z1 - z2))</pre>
+<ul><li><b>T, the transmissibility</b>: how easily fluid passes between the two cells. It comes from the permeabilities (PERMX, PERMY, PERMZ), the cell sizes, NTG and the multipliers (MULTX, MULTY, MULTZ, faults with MULTFLT). It does not change during the run.</li><li><b>kr / (mu x B), the mobility</b>: the relative permeability (SWOF, SGOF) at the cell's saturation, over the viscosity and the formation volume factor at its pressure. It is taken from the cell the fluid comes from (<b>upstream</b>): water cannot flow out of a cell that has no mobile water.</li><li><b>P1 - P2 - rho g (z1 - z2)</b>: the pressure difference less the weight of the fluid column between the two cell centres. Water and gas pressures differ from the oil pressure by the capillary pressures (Pcow, Pcog of SWOF / SGOF).</li></ul>
+<p>A well takes fluid from each cell it is connected to (COMPDAT) the same way: connection factor x mobility x (cell pressure - well pressure at that depth).</p>
+<h2>4. Fully implicit</h2>
+<p>The flows and well rates are computed with the pressures and saturations at the end of the step, which are still unknown. This is called <b>fully implicit</b>, as in ECLIPSE and OPM Flow. It is stable: steps of a month or more are possible, where an explicit scheme (flows from the start of the step) would need steps of minutes. The price is that every step is a large set of non-linear equations (kr, B and mu all change with the unknowns), solved by Newton iterations.</p>
+<h2>5. Newton iterations</h2>
+<p>Newton's method finds where a function is zero by following its slope. On one equation, x&sup2; = 2:</p>
+<pre>  guess x = 1       error 1&sup2; - 2      = -1       slope 2 x 1 = 2      next x = 1 + 1/2     = 1.5
+  guess x = 1.5     error 1.5&sup2; - 2    = 0.25     slope 3              next x = 1.5 - 0.25/3 = 1.41667
+  guess x = 1.41667 error 0.00694                    slope 2.83333        next x = 1.41422  (exact: 1.41421)</pre>
+<p>The error shrinks very fast once the guess is close. The simulator does the same with all the cells at once:</p>
+<ol><li><b>Start</b> from the state at the start of the step.</li><li><b>Residuals</b>: compute every cell's error (section 2) and, for each well, its bottom-hole pressure from its controls (rate target, BHP limit, THP through the VFP table).</li><li><b>Jacobian</b>: how each residual changes when each unknown changes (the slopes). A cell's equations depend only on its own unknowns and those of its neighbours, so this matrix is mostly zeros.</li><li><b>Correction</b>: solve "Jacobian x correction = - residuals" (the linear solve, section 6) and add the correction to all unknowns.</li><li><b>Limits</b>: a correction is cut down in a cell where it would change a saturation by more than 0.2, or the pressure by more than 1,000 psi (69 bar), so that Newton does not jump far away. A cell where gas appears or dissolves switches its third unknown between Sg and Rs.</li><li><b>Check</b>: if the step has converged, it is done; otherwise go back to 2.</li></ol>
+<p><b>Converged</b> means both of these, the tolerances OPM Flow uses:</p>
+<ul><li><b>Each cell</b> (CNV): its residual over the step is less than 1 % of its pore volume, for water, oil and gas.</li><li><b>The whole field</b> (material balance): the residuals added over all the cells are less than 1e-7 of the total pore volume. Small errors cannot pile up from step to step.</li></ul>
+<p>A step gets up to 14 Newton iterations. Most converge in 2 to 6. If a step has every cell converged after 8 iterations but the field balance is stuck just above its limit, it is accepted at 1e-6.</p>
+<h2>6. The linear solver</h2>
+<p>Each Newton iteration needs one linear solve: a matrix with 3 rows per cell (300,000 rows for 100,000 cells), each row linking a cell to its up to six neighbours and the wells. Solving it exactly would take far too long, so it is solved by <b>iterations</b>: <b>BiCGSTAB</b> starts from a guess and improves it at each "linear iteration", until the remaining error is 10,000 times smaller than at the start (up to 400 iterations).</p>
+<p>To need few linear iterations, BiCGSTAB works with a <b>preconditioner</b>, an approximate solution of the matrix. The Precept simulator uses <b>CPR</b> (constrained pressure residual), as OPM Flow does, in two stages:</p>
+<ul><li><b>Pressure first</b>: a pressure change is felt across the whole field, so the pressure part is solved on its own with <b>algebraic multigrid (AMG)</b>, which works on the grid and on coarser and coarser copies of it, so that far-away cells are reached in a few operations.</li><li><b>Then the rest</b>: saturations change mostly between neighbours; <b>ILU(0)</b>, an incomplete factorisation that keeps the matrix's own pattern, handles that local part.</li></ul>
+<p>The cell properties, the matrix and the products are computed on several threads (up to 8) of the PC.</p>
+<h2>7. Time steps</h2>
+<ul><li>The first step is 1 day. Each next step depends on how easy the last one was: up to 3 times longer after a step converged in 1 or 2 Newton iterations, 2 times after 3 or 4, 1.5 after 5 or 6, 1.2 after 7 or 8, the same after 9 or 10, and shorter (x 0.7) after more.</li><li>Steps never pass a report date (DATES, TSTEP): the last step before a date is shortened to land on it. The longest step is 365 days.</li><li>A step that does not converge in 14 Newton iterations (or whose linear solve fails) is <b>cut</b>: the cells go back to the start of the step and it is tried again 3 times shorter. Then, for 20 steps, the steps stay under 75 % of the size that failed, and grow back by 10 % a step.</li><li>If the step falls under 0.0001 day, the run stops with "Time step too small".</li></ul>
+<h2>8. Wells in the equations</h2>
+<p>At each Newton iteration every well's bottom-hole pressure is found from its controls: a producer on an oil rate target gets the BHP that gives that rate, unless that BHP is below its BHP limit or its THP limit (through VFPPROD) - then the limit holds and the rate drops. For a well on a rate, the Jacobian includes how its BHP moves when the cells around it change, so Newton sees the whole well-reservoir system. Field limits (GCONPROD) and gas reinjection (GCONINJE REIN) are worked out at each iteration as well.</p>
+<h2>9. Reading the run log</h2>
+<div class="tablewrap"><table><thead><tr><th>Line</th><th>What it says</th></tr></thead><tbody><tr><td><code>Report step 3/24 at day 90/730, date = 01-Apr-2027</code></td><td>A report date reached; results written for it.</td></tr><tr><td><code>day 41.5: step of 12 d failed, cut to 4 d (worst cell (12,30,4) gas ...)</code></td><td>A step did not converge; the cell where Newton struggled most, and why, is named. Many cuts on the same cell point to a problem there: a PVT table that ends below the cell's pressure, a capillary pressure curve, a well on a limit it switches on and off.</td></tr><tr><td><code>(820 steps, 3100 Newton, 41000 linear)</code></td><td>At the end: the time steps, Newton iterations and linear iterations of the whole run. About 3 to 5 Newton per step and 10 to 20 linear per Newton is a healthy run.</td></tr></tbody></table></div>
+<p>Precept's Run initialization (SOLUTION - Initialization) uses the same engine for 30 days with no wells: a model at equilibrium shows no flow, which checks the initial state before a full run.</p>
+<footer>Cleverfield - December 2026</footer>
+</div></main>
+<script src="nav.js"></script>
+</body></html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ENDSCALE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612191031"></head>
+<title>ENDSCALE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612191423"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -57,6 +57,7 @@
 <a href="FLUXNUM.html" data-k="FLUXNUM">FLUXNUM</a>
 <a href="GRIDUNIT.html" data-k="GRIDUNIT">GRIDUNIT</a>
 <a href="INIT.html" data-k="INIT">INIT</a>
+<a href="JFUNC.html" data-k="JFUNC">JFUNC</a>
 <a href="MAPAXES.html" data-k="MAPAXES">MAPAXES</a>
 <a href="MAPUNITS.html" data-k="MAPUNITS">MAPUNITS</a>
 <a href="MAXVALUE.html" data-k="MAXVALUE">MAXVALUE</a>
@@ -180,9 +181,9 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">RUNSPEC section</div><h1>ENDSCALE<span class="tag">read by Precept</span></h1><div class="sub">End-point scaling</div>
+<div class="eyebrow">RUNSPEC section</div><h1>ENDSCALE</h1><div class="sub">End-point scaling</div>
 <p>Lets each cell have its own saturation end points and its own maximum relative permeabilities, instead of those of its saturation table. The table gives the shape of the curves; the arrays SWL, SWCR, SOWCR ... in PROPS stretch that shape to each cell. A field model uses it to give every cell the connate water of its porosity and permeability without one table per rock.</p>
-<div class="precept"><b>In Precept.</b> Never written by Precept&#x27;s own decks. In a deck opened with Open an existing Deck it stays as it is, and the Precept simulator runs it.</div>
+<div class="precept"><b>In Precept.</b> Written by Precept in two cases: SOLUTION&#x27;s End-point scaling per cell (SWL and SWCR from the Sw file, with SWATINIT), and SCAL&#x27;s Capillary pressure J-function (JFUNC needs it; nothing is scaled then).</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Direction</td><td>NODIR: the same end points in all directions</td><td class="d">NODIR</td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Reversible</td><td>REVERS: the same end points for flow in both directions</td><td class="d">REVERS</td></tr>
@@ -201,7 +202,7 @@ SWL
 KRW
   3600*0.6 /</pre>
 <h2>Notes</h2><ul><li>The Precept simulator scales the relative permeabilities and stretches the capillary pressures between SWL and SWU (SGL and SGU for gas). End points by direction, by depth (ENPTVD) or by capillary pressure height (PCW, SWLPC) are not supported.</li></ul>
-<h2>See also</h2><p class="rel"><a href="SCALECRS.html">SCALECRS</a><a href="SWL.html">SWL</a><a href="SWCR.html">SWCR</a><a href="SOWCR.html">SOWCR</a><a href="KRW.html">KRW</a><a href="SWOF.html">SWOF</a></p>
+<h2>See also</h2><p class="rel"><a href="SCALECRS.html">SCALECRS</a><a href="SWL.html">SWL</a><a href="SWCR.html">SWCR</a><a href="SOWCR.html">SOWCR</a><a href="KRW.html">KRW</a><a href="SWOF.html">SWOF</a><a href="JFUNC.html">JFUNC</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>
 <script src="nav.js"></script>

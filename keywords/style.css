@@ -107,3 +107,14 @@ svg.fig .mline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none
 .pgs{display:flex;flex-wrap:wrap;gap:28px;margin:8px 0 12px} table.pg{width:auto;margin-top:4px}
 table.pg td{border:1px solid var(--line);padding:8px 14px;text-align:right;font-variant-numeric:tabular-nums}
 .oil{color:#2f8a43;font-weight:600}.gas{color:#d0342c;font-weight:600}.wat{color:#2f6fd6;font-weight:600}
+svg.fig .gt{font-weight:600;text-anchor:middle}
+svg.fig .lay0,svg.fig .lay1,svg.fig .lay2,svg.fig .gl{stroke:var(--muted);stroke-width:1}
+svg.fig .lay0{fill:color-mix(in srgb,#e3b341 26%,var(--page))}
+svg.fig .lay1{fill:color-mix(in srgb,var(--blue) 26%,var(--page))}
+svg.fig .lay2{fill:color-mix(in srgb,#e3b341 48%,var(--page))}
+svg.fig .flt{stroke:#d0342c;stroke-width:2}
+svg.fig .fg,svg.fig .fo,svg.fig .fw{stroke:var(--page);stroke-width:.8}
+svg.fig .fg{fill:#d9574f} svg.fig .fo{fill:#3a9e4f} svg.fig .fw{fill:#3f7fd9}
+svg.fig .pgas{stroke:#d9574f;stroke-width:3} svg.fig .poil{stroke:#3a9e4f;stroke-width:3} svg.fig .pwat{stroke:#3f7fd9;stroke-width:3}
+svg.fig .ax{stroke:var(--muted);fill:none} svg.fig .ct{stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3}
+svg.fig .gl1{font-size:12px}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SWCR - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612251749"></head>
+<title>SWCR - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612251902"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -181,9 +181,9 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">PROPS section</div><h1>SWCR<span class="tag">read by Precept</span></h1><div class="sub">Critical water saturation</div>
+<div class="eyebrow">PROPS section</div><h1>SWCR</h1><div class="sub">Critical water saturation</div>
 <p>One value per cell: the water saturation above which water starts to flow. Used only with ENDSCALE in RUNSPEC. A cell without a value keeps the end point of its saturation table.</p>
-<div class="precept"><b>In Precept.</b> Never written by Precept&#x27;s own decks. In a deck opened with Open an existing Deck it stays as it is, and the Precept simulator runs it.</div>
+<div class="precept"><b>In Precept.</b> Written by Precept with &quot;End-point scaling per cell (SWL, SWCR)&quot; of the SOLUTION section, when the initial water comes from a Sw file: the Sw of the file above the free water level, where there is oil that can move, so that this water stays in place.</div>
 <h2>Order of the values</h2><p>The list starts with the cell I = 1, J = 1, K = 1, the corner cell of the top layer. It runs along the first row (I = 1, 2 ... NX), then along the next rows (J = 2 ... NY) until the whole top layer is done, then goes down to the next layer (K = 2) and does it the same way, down to the last cell, I = NX, J = NY, K = NZ.</p><p>For a grid of 3 x 2 cells and 2 layers (NX = 3, NY = 2, NZ = 2), the 12 values go to the cells in this order:</p><pre>  Top layer (K = 1)          Second layer (K = 2)
           I=1  I=2  I=3               I=1  I=2  I=3
   J = 1     1    2    3       J = 1     7    8    9

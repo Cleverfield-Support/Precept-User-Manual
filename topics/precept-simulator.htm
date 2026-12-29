@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?ede17897"></script>
+<script type="text/javascript" src="../js/settings.js?edeb11df"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -113,7 +113,7 @@ body {
                         <p class="ps9"><span class="ts6">Rock-fluid</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">SWOF / SGOF or SWFN / SGFN / SOF3 tables per rock type (SATNUM), three-phase oil relative permeability with the ECLIPSE default model, capillary pressure, rock compressibility (ROCK). End points given cell by cell (ENDSCALE with SWL, SWCR, SOWCR, KRW ..., two- or three-point with SCALECRS).</span></p>
+                        <p class="ps9"><span class="ts6">SWOF / SGOF or SWFN / SGFN / SOF3 tables per rock type (SATNUM), three-phase oil relative permeability with the ECLIPSE default model, capillary pressure (also as a J-function, JFUNC), rock compressibility (ROCK). End points given cell by cell (ENDSCALE with SWL, SWCR, SOWCR, KRW ..., two- or three-point with SCALECRS).</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -153,7 +153,7 @@ body {
                         <p class="ps9"><span class="ts6">Solver</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Newton with a CPR preconditioner (AMG on pressure), OPM's convergence tolerances, time steps from 1 day up to 365 days that grow when the steps converge easily and are cut when one fails. Runs on several threads.</span></p>
+                        <p class="ps9"><span class="ts6">Newton iterations, each solved by GMRES with a CPR preconditioner (AMG on pressure), OPM's convergence tolerances, time steps from 1 day up to 365 days that grow when the steps converge easily and are cut when one fails. Runs on several threads.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -168,10 +168,10 @@ body {
                 </div>
                 <p class="ps3"><span class="ts5">7. Keywords it reads</span></p>
                 <p class="ps4"><span class="ts6">The keywords of the decks Precept builds, and those many field decks need: end points per cell, region operations, edited pore volumes and transmissibilities, threshold pressures, WELOPEN, WEFAC, WECON, WTEST, UDQ and others. Every one of them, item by item, is in the </span><a href="https://cleverfield-support.github.io/Precept-User-Manual/keywords/welcome.html" class="hs0">Precept Deck Keywords reference</a><span class="ts6">.</span></p>
-                <p class="ps4"><span class="ts6">A keyword the simulator does not use is listed under the deck and in the run report, and the run goes on without it: for example the group tree (GRUPTREE), multisegment wells, TUNING or the analytical aquifers (AQUFETP, AQUCT). Check this list before you compare the results of a field deck. The same applies to a few options: GCONPROD RESV, GCONINJE modes other than REIN, WELOPEN on single completions, or an unknown UDQ quantity.</span></p>
+                <p class="ps4"><span class="ts6">A keyword the simulator does not use is listed under the deck and in the run report, and the run goes on without it: for example the group tree (GRUPTREE), multisegment wells, TUNING or the analytical aquifers (AQUFETP, AQUCT). Check this list before you compare the results of a field deck. The same applies to a few options: GCONPROD RESV, GCONINJE modes other than REIN, WELOPEN by completion number (it works on a whole well, or on connections given by I, J, K), or an unknown UDQ quantity.</span></p>
                 <p class="ps3"><span class="ts5">8. Limitations</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">FIELD or METRIC units. A deck in LAB or PVT-M units does not run.</span></p>
-                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Black oil only: no vaporised oil (VAPOIL / PVTG), no dead-oil tables (PVDO / PVCDO), no compositional, thermal, polymer, solvent or CO2 storage options.</span></p>
+                <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Black oil only: no vaporised oil (VAPOIL / PVTG), no dead-oil tables (PVDO / PVCDO), no compositional, thermal, polymer, solvent or CO2 storage options. The deck must have a live oil table (PVTO) and a gas table (PVDG): a dry gas, gas condensate or dead oil deck stops at the start. Run it with OPM Flow.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Relative permeability hysteresis and end points that depend on depth or direction are not modelled.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">Aquifers as grid cells only (as Precept builds them), no analytical aquifers.</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">No group tree: field limits and reinjection apply to the whole field.</span></p>
@@ -268,10 +268,10 @@ body {
                         <p class="ps9"><span class="ts6">Speed</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Block 8: 82 s. Exploration deck: 19 s</span></p>
+                        <p class="ps9"><span class="ts6">Block 8: 20 to 40 s on a laptop (8 cores)</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Block 8: 43 s from the Linux disk (about 2x faster); much slower from a Windows folder. Exploration deck: 800 - 1,000 s</span></p>
+                        <p class="ps9"><span class="ts6">Block 8: 43 s on the same laptop (2 cores), run from the Linux disk; much slower from a Windows folder</span></p>
                       </td>
                     </tr>
                     <tr class="row0">

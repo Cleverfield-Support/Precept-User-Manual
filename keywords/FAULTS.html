@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FAULTS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612260841"></head>
+<title>FAULTS - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612292215"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -183,7 +183,7 @@
 <main><div class="doc">
 <div class="eyebrow">GRID section</div><h1>FAULTS</h1><div class="sub">Fault definition</div>
 <p>Gives a fault a name and says which cell faces it follows. On its own it changes nothing: MULTFLT then sets how much flow crosses it (0 sealing). One record per straight stretch of faces; a fault that turns takes several records with the same name.</p>
-<div class="precept"><b>In Precept.</b> From the faults drawn on the map in the GRID section (fault table: Fault, Trans. mult., Throw, Down side, Faces): each fault&#x27;s cell faces, in every layer. An imported grid&#x27;s own faults are kept.</div>
+<div class="precept"><b>In Precept.</b> From the faults you draw in the GRID section: Modify grid &gt; What = Fault &gt; Draw fault. Each fault&#x27;s cell faces are written, in every layer. Compartment seal, in the same window, is written as a fault named CMPSEAL: the faces between the compartments of an imported grid. An imported grid&#x27;s own faults are kept.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Name</td><td>Fault name, up to 8 characters</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">IX1</td><td>First I</td><td class="d"></td></tr>

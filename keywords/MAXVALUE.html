@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAXVALUE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612260841"></head>
+<title>MAXVALUE - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612292215"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -181,9 +181,9 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID and EDIT sections</div><h1>MAXVALUE<span class="tag">read by Precept</span></h1><div class="sub">Set the highest value of an array</div>
+<div class="eyebrow">GRID and EDIT sections</div><h1>MAXVALUE</h1><div class="sub">Set the highest value of an array</div>
 <p>Puts a limit on an array in a block of cells or in the whole grid: it lowers every value above the limit to the limit and leaves the others as they are. In the GRID section it works on the rock arrays (PERMX, PORO, NTG ...); in the EDIT section on the calculated ones (PORV, TRANX, TRANY, TRANZ).</p>
-<div class="precept"><b>In Precept.</b> Never written by Precept&#x27;s own decks. In a deck opened with Open an existing Deck it stays as it is, and the Precept simulator runs it.</div>
+<div class="precept"><b>In Precept.</b> Written by Modify grid (GRID section) after a multiplier on PORO or NTG, so that no cell goes above 1.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Array</td><td>Name of the array</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Limit</td><td>The highest value allowed, in the array&#x27;s unit</td><td class="d"></td></tr>

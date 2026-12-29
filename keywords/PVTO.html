@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVTO - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612260841"></head>
+<title>PVTO - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612292215"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -200,7 +200,7 @@
         3000  1.165  1.32
         5000  1.150  1.48 /
 /</pre>
-<h2>Notes</h2><ul><li>The saturated rows (the first row of each record) should reach above the highest pressure of the run, initial reservoir pressure included: a cell holding free gas at a pressure above the last bubble point has no table to read. Precept simulator then holds Rs at the table&#x27;s last value and says so in the run log. One exception: when the deck&#x27;s own initial Rs (RSVD or PBVD) is above the last record, the table is extended up to that initial Rs and no further.</li></ul>
+<h2>Notes</h2><ul><li>The saturated rows (the first row of each record) should reach above the highest pressure of the run, initial reservoir pressure included: a cell holding free gas at a pressure above the last bubble point has no table to read. Precept simulator then holds Rs at the table&#x27;s last value and says so in the run log. One exception: when the deck&#x27;s own initial Rs (RSVD or PBVD) is above the last record, the table is extended up to that initial Rs and no further.</li><li>The Precept simulator needs PVTO: a deck without it (a dry gas reservoir, or a dead oil given with PVDO) stops with &quot;PVTO missing&quot;. Run such a deck on OPM Flow.</li></ul>
 <h2>See also</h2><p class="rel"><a href="PVDG.html">PVDG</a><a href="PVTW.html">PVTW</a><a href="DENSITY.html">DENSITY</a><a href="PVTNUM.html">PVTNUM</a></p>
 <footer>Cleverfield - December 2026</footer>
 </div></main>

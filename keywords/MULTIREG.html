@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MULTIREG - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612260841"></head>
+<title>MULTIREG - Deck keywords</title><link rel="stylesheet" href="style.css?v=202612292215"></head>
 <body>
 <header><a class="brand" href="welcome.html">Deck keywords</a>
 <a class="logo" href="https://cleverfield.fr" title="Precept by Cleverfield"><span class="pre">Pre</span><span class="cept">cept</span></a></header>
@@ -181,9 +181,9 @@
 <a href="INCLUDE.html" data-k="INCLUDE">INCLUDE</a>
 </nav>
 <main><div class="doc">
-<div class="eyebrow">GRID and EDIT sections</div><h1>MULTIREG<span class="tag">read by Precept</span></h1><div class="sub">Multiply an array by region</div>
+<div class="eyebrow">GRID and EDIT sections</div><h1>MULTIREG</h1><div class="sub">Multiply an array by region</div>
 <p>Multiplies an array by a factor in all the cells of a region, for example the permeability of one facies or one fault block. In the EDIT section it also works on PORV, TRANX, TRANY and TRANZ.</p>
-<div class="precept"><b>In Precept.</b> Never written by Precept&#x27;s own decks. In a deck opened with Open an existing Deck it stays as it is, and the Precept simulator runs it.</div>
+<div class="precept"><b>In Precept.</b> Written by Modify grid (GRID section) for a modification drawn as a polygon: its multiplier on the permeability, PORO, NTG or MULTPV, in the cells of that polygon (region set O, OPERNUM). A block of cells I, J, K uses MULTIPLY instead.</div>
 <h2>Items</h2><p>Each record lists these items in order and ends with <code>/</code>. A keyword with several records ends with an empty <code>/</code>. <code>1*</code> defaults one item, <code>n*</code> defaults n items in a row; items left off the end take their defaults.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th>Default</th></tr></thead><tbody>
 <tr id="item1"><td class="n">1</td><td class="nm">Array</td><td>Name of the array</td><td class="d"></td></tr>
 <tr id="item2"><td class="n">2</td><td class="nm">Factor</td><td>Multiplier</td><td class="d"></td></tr>

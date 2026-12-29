@@ -16,7 +16,7 @@ body {
   margin: 0;
 }
 </style>
-<script type="text/javascript" src="../js/settings.js?ede17897"></script>
+<script type="text/javascript" src="../js/settings.js?edeb11df"></script>
 <script type="text/javascript" src="../js/core.min.js?b628a3f8"></script>
 <script type="text/javascript" src="../js/topic.min.js?b628a3f8"></script>
 <script type="text/javascript">
@@ -110,7 +110,7 @@ body {
                         <p class="ps9"><span class="ts6">Map (plan view)</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Drag: draw the slice line used by the cross-section. Wheel: zoom. Shift-drag: pan. Double-click: reset the view. Right-click: cell value.</span></p>
+                        <p class="ps9"><span class="ts6">Click a well: the cross-section along it. After &quot;Create X-section&quot;: each click adds a point, double-click builds the section. Wheel: zoom. Shift-drag: pan. Double-click: reset the view. Right-click: cell value.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -139,7 +139,7 @@ body {
                         <p class="ps9"><span class="ts6">Property list</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">The property used to colour the grid. Static properties come from the grid or the .INIT file: porosity, permeabilities, net-to-gross, depth, initial water saturation and pore volume, when present. Dynamic results come from the .UNRST file: pressure, water saturation and gas saturation.</span></p>
+                        <p class="ps9"><span class="ts6">The property used to colour the grid. Static properties come from the grid or the .INIT file: porosity, permeabilities, net-to-gross, depth, initial water saturation and pore volume, when present. Dynamic results come from the .UNRST file: pressure, water, gas and oil saturation (SOIL), and OIL_THICKNESS.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -152,26 +152,58 @@ body {
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">&quot;Slice plane&quot;, &quot;Slice azimuth (&deg;)&quot;, &quot;Slice position&quot;</span></p>
+                        <p class="ps9"><span class="ts6">List &quot;Value&quot; / date</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Cut the grid with a vertical plane, set its direction and move it across the model.</span></p>
-                      </td>
-                    </tr>
-                    <tr class="row0">
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">&quot;Slice I / J / K&quot;</span></p>
-                      </td>
-                      <td class="cell0">
-                        <p class="ps9"><span class="ts6">Show a single row, column or layer of cells (&quot;Off&quot;, &quot;I&quot;, &quot;J&quot; or &quot;K&quot;, then the slider).</span></p>
+                        <p class="ps9"><span class="ts6">For a dynamic result: &quot;Value&quot; shows the property itself. Pick a date to show the change since that date instead: blue where it went down, red where it went up.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">&quot;I / J / K range&quot;</span></p>
+                        <p class="ps9"><span class="ts6">&quot;Slice&quot;</span></p>
                       </td>
                       <td class="cell0">
-                        <p class="ps9"><span class="ts6">Keep only a box of cells (min and max I, J and K). &quot;Reset&quot; restores the full grid.</span></p>
+                        <p class="ps9"><span class="ts6">&quot;I&quot;, &quot;J&quot; or &quot;K&quot;: one row, column or layer of cells, chosen with the slider. &quot;Depth&quot;: the cells that cross one depth (TVDSS), seen from the top. &quot;Compartment&quot;: the cells of the compartments you tick, when the model has several. &quot;Off&quot;: the whole grid.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">&quot;View&quot;: &quot;Top&quot;, &quot;Front&quot;, &quot;Side&quot;, &quot;3D&quot;</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Turn the model to a fixed view; &quot;3D&quot; goes back to the view at the start.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">&quot;All Z&quot;</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">All the layers at once, one small map each, with the same colour scale. They follow the property, the time step and the filter. Tick the layers you want in the list. Click a map to see that layer in 3D. &quot;All Z&quot; again, or Esc, goes back.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">&quot;All dates&quot;</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">The same map at several dates, side by side, with the same colour scale. It starts with 12 dates from the first to the last; tick the ones you want in the list. Set &quot;Slice&quot; to &quot;K&quot; or &quot;Depth&quot; for one layer, or to &quot;Off&quot; for the top visible layer. Click a map to see that date in 3D.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">&quot;Create X-section&quot;</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Click the points of a line on the top view, then &quot;Generate X-section&quot;: the section is shown in 3D and in the cross-section panel. Right-click removes the last point, Esc stops, &quot;Clear&quot; removes the section.</span></p>
+                      </td>
+                    </tr>
+                    <tr class="row0">
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">&quot;Measure&quot;</span></p>
+                      </td>
+                      <td class="cell0">
+                        <p class="ps9"><span class="ts6">Click points on the model to measure horizontal distances. &quot;Clear&quot; removes the line.</span></p>
                       </td>
                     </tr>
                     <tr class="row0">
@@ -216,8 +248,10 @@ body {
                     </tr>
                   </table>
                 </div>
+                <p class="ps4"><span class="ts6">OIL_THICKNESS is the oil column under each point of the map: cell thickness x NTG x porosity x oil saturation, added over all the layers. It shows in one map where the oil is, and where it is left at the end of the run. It is offered when the model has porosity and saturations.</span></p>
+                <p class="ps4"><span class="ts6">Click a cell (right-click in 3D), then &quot;History&quot; in its box, to plot its values against time. &quot;Add run...&quot; on the ribbon loads other runs of the same grid: pick the one shown in the list beside &quot;Play&quot;; the property, the time step and the colour scale stay the same.</span></p>
                 <p class="ps11"><span class="ts9">5.1 Wells and cross-sections along a well</span></p>
-                <p class="ps4"><span class="ts6">Wells are read from the simulation results (.UNRST): each well is drawn through its completed cells, labelled with its name and coloured by type (producer, water injector or gas injector). In the &quot;Section :&quot; list above the cross-section, choose &quot;Straight (slice line)&quot; to follow the line drawn on the map, or &quot;Along &lt;well&gt;&quot; to follow a well's completions.</span></p>
+                <p class="ps4"><span class="ts6">Wells are read from the simulation results (.UNRST): each well is drawn through its completed cells, labelled with its name and coloured by type (producer, water injector or gas injector). In the &quot;Section :&quot; list above the cross-section, choose &quot;Along &lt;well&gt;&quot; to follow a well's completions, or &quot;Straight (slice line)&quot; for a straight section across the model.</span></p>
                 <p class="ps3"><span class="ts5">6. Data needed</span></p>
                 <div class="block0">
                   <table class="tbl3">
@@ -267,8 +301,9 @@ body {
                 <p class="ps3"><span class="ts5">6b. Simulation charts and HM score</span></p>
                 <p class="ps5"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;Simulation charts&quot; opens Simulation plots on the runs loaded in the viewer (the .SMSPEC beside each grid). With no model loaded, you pick the runs' summaries.</span></p>
                 <p class="ps6"><span style="font-size: 14pt; line-height: 0; vertical-align: middle; color: Black">&bull;</span><span style="display: inline-block; width: 24px"></span><span class="ts6">&quot;HM score&quot; opens History match scoring. From a 3D model builder or a scenario it opens that model's scoring; from Field Monitoring or Production monitoring it scores the deck of the loaded run (the .DATA of the same name as the grid, else the folder's only .DATA, else picked). With no model loaded, you pick the deck.</span></p>
-                <p class="ps3"><span class="ts5">7. Exporting images</span></p>
-                <p class="ps4"><span class="ts6">Click &quot;Export image&quot; on the ribbon. In the &quot;Export image&quot; window, tick what to save &mdash; &quot;3D view (with compass + colour bar)&quot;, &quot;Map (plan view)&quot;, &quot;Cross-section&quot; &mdash; and choose the resolution (1x, 2x or 4x), then click &quot;Save ...&quot;. One image is saved through a save dialog; several are written to a folder you choose. Images are saved as PNG files.</span></p>
+                <p class="ps3"><span class="ts5">7. Exporting images and videos</span></p>
+                <p class="ps4"><span class="ts6">Click &quot;Export image&quot; on the ribbon. In the &quot;Export image&quot; window, tick what to save &mdash; &quot;3D view (with compass + colour bar)&quot;, &quot;Map (plan view)&quot;, &quot;Cross-section&quot; &mdash; and choose the resolution (1x, 2x or 4x), then click &quot;Save ...&quot;. &quot;Title&quot; is optional: it is written above each image. When &quot;All Z&quot; or &quot;All dates&quot; is open, its maps can be exported too. One image is saved through a save dialog; several are written to a folder you choose. Images are saved as PNG files.</span></p>
+                <p class="ps4"><span class="ts6">&quot;Export video&quot; plays a dynamic result from the first date to the last and saves it as an MP4 file. Turn and zoom the 3D view first, and choose the property and the slice: the video shows the view as you left it. It needs a model with more than one date.</span></p>
                 <p class="ps2"><span class="ts2">&nbsp;</span></p>
               </td>
               <td class="cell2">
